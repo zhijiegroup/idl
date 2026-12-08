@@ -1266,6 +1266,10 @@ service glory_api {
   rpc UpdateCourse(UpdateCourseRequest) returns (UpdateCourseResponse) {
     option (api.post) = '/api/course/update_course';
   }
+  // 仅更新课程推荐星级（平台后台课程列表行内快捷调整）
+  rpc UpdateCourseRecommendStar(UpdateCourseRecommendStarRequest) returns (UpdateCourseRecommendStarResponse) {
+    option (api.post) = '/api/course/update_course_recommend_star';
+  }
   // 删除模块化课程
   rpc DeleteCourse(DeleteCourseRequest) returns (DeleteCourseResponse) {
     option (api.post) = '/api/course/delete_course';
