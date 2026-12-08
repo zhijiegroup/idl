@@ -1442,6 +1442,11 @@ CreateLivePlanProduct create live plan product */
     request: course.UpdateCourseRequest
   ): Promise<course.UpdateCourseResponse>;
 
+  /** 仅更新课程推荐星级（平台后台课程列表行内快捷调整） */
+  UpdateCourseRecommendStar(
+    request: course.UpdateCourseRecommendStarRequest
+  ): Promise<course.UpdateCourseRecommendStarResponse>;
+
   /** 删除模块化课程 */
   DeleteCourse(
     request: course.DeleteCourseRequest

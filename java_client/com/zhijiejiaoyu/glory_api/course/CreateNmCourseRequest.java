@@ -160,6 +160,11 @@ private static final long serialVersionUID = 0L;
             courseSquareCoverPath = s;
             break;
           }
+          case 136: {
+
+            recommendStar = input.readInt32();
+            break;
+          }
           default: {
             if (!parseUnknownField(
                 input, unknownFields, extensionRegistry, tag)) {
@@ -678,6 +683,21 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int RECOMMEND_STAR_FIELD_NUMBER = 17;
+  private int recommendStar ;
+  /**
+   * <pre>
+   * 推荐星级：0 未设置，1-5 星；新增字段
+   * </pre>
+   *
+   * <code>int32 recommend_star = 17;</code>
+   * @return The recommendStar.
+   */
+  @java.lang.Override
+  public int getRecommendStar() {
+    return recommendStar ;
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -739,6 +759,9 @@ private static final long serialVersionUID = 0L;
     }
     if (!getCourseSquareCoverPathBytes().isEmpty()) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 16, courseSquareCoverPath );
+    }
+    if (recommendStar != 0) {
+      output.writeInt32(17, recommendStar );
     }
     unknownFields.writeTo(output);
   }
@@ -804,6 +827,10 @@ private static final long serialVersionUID = 0L;
     if (!getCourseSquareCoverPathBytes().isEmpty()) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(16, courseSquareCoverPath );
     }
+    if (recommendStar != 0) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt32Size(17, recommendStar );
+    }
     size += unknownFields.getSerializedSize();
     memoizedSize = size;
     return size;
@@ -855,6 +882,8 @@ private static final long serialVersionUID = 0L;
         != other.getCourseAttribute()) return false;
     if (!getCourseSquareCoverPath()
         .equals(other.getCourseSquareCoverPath())) return false;
+    if (getRecommendStar()
+        != other.getRecommendStar()) return false;
     if (!unknownFields.equals(other.unknownFields)) return false;
     return true;
   }
@@ -906,6 +935,8 @@ private static final long serialVersionUID = 0L;
     hash = (53 * hash) + getCourseAttribute();
     hash = (37 * hash) + COURSE_SQUARE_COVER_PATH_FIELD_NUMBER;
     hash = (53 * hash) + getCourseSquareCoverPath().hashCode();
+    hash = (37 * hash) + RECOMMEND_STAR_FIELD_NUMBER;
+    hash = (53 * hash) + getRecommendStar();
     hash = (29 * hash) + unknownFields.hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -1080,6 +1111,8 @@ private static final long serialVersionUID = 0L;
 
       courseSquareCoverPath = "";
 
+      recommendStar = 0;
+
       return this;
     }
 
@@ -1135,6 +1168,7 @@ private static final long serialVersionUID = 0L;
       result.language = language ;
       result.courseAttribute = courseAttribute ;
       result.courseSquareCoverPath = courseSquareCoverPath ;
+      result.recommendStar = recommendStar ;
       onBuilt();
       return result;
     }
@@ -1262,6 +1296,9 @@ private static final long serialVersionUID = 0L;
       if (!other.getCourseSquareCoverPath().isEmpty()) {
         courseSquareCoverPath = other.courseSquareCoverPath ;
         onChanged();
+      }
+      if (other.getRecommendStar() != 0) {
+        setRecommendStar(other.getRecommendStar());
       }
       this.mergeUnknownFields(other.unknownFields);
       onChanged();
@@ -2543,6 +2580,49 @@ private static final long serialVersionUID = 0L;
   checkByteStringIsUtf8(value);
       
       courseSquareCoverPath = value;
+      onChanged();
+      return this;
+    }
+
+    private int recommendStar ;
+    /**
+     * <pre>
+     * 推荐星级：0 未设置，1-5 星；新增字段
+     * </pre>
+     *
+     * <code>int32 recommend_star = 17;</code>
+     * @return The recommendStar.
+     */
+    @java.lang.Override
+    public int getRecommendStar() {
+      return recommendStar ;
+    }
+    /**
+     * <pre>
+     * 推荐星级：0 未设置，1-5 星；新增字段
+     * </pre>
+     *
+     * <code>int32 recommend_star = 17;</code>
+     * @param value The recommendStar to set.
+     * @return This builder for chaining.
+     */
+    public Builder setRecommendStar(int value) {
+      
+      recommendStar = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 推荐星级：0 未设置，1-5 星；新增字段
+     * </pre>
+     *
+     * <code>int32 recommend_star = 17;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearRecommendStar() {
+      
+      recommendStar = 0;
       onChanged();
       return this;
     }

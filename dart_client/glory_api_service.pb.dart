@@ -1020,6 +1020,9 @@ class glory_apiApi {
   $async.Future<$41.UpdateCourseResponse> updateCourse($pb.ClientContext? ctx, $41.UpdateCourseRequest request) =>
     _client.invoke<$41.UpdateCourseResponse>(ctx, 'glory_api', 'UpdateCourse', request, $41.UpdateCourseResponse())
   ;
+  $async.Future<$41.UpdateCourseRecommendStarResponse> updateCourseRecommendStar($pb.ClientContext? ctx, $41.UpdateCourseRecommendStarRequest request) =>
+    _client.invoke<$41.UpdateCourseRecommendStarResponse>(ctx, 'glory_api', 'UpdateCourseRecommendStar', request, $41.UpdateCourseRecommendStarResponse())
+  ;
   $async.Future<$41.DeleteCourseResponse> deleteCourse($pb.ClientContext? ctx, $41.DeleteCourseRequest request) =>
     _client.invoke<$41.DeleteCourseResponse>(ctx, 'glory_api', 'DeleteCourse', request, $41.DeleteCourseResponse())
   ;

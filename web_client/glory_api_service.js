@@ -2542,6 +2542,14 @@ export class glory_api {
     );
   }
 
+  UpdateCourseRecommendStar(request) {
+    const uri = `${this.uriPrefix}/api/course/update_course_recommend_star`;
+    const body = JSONbigint.stringify(request);
+    return fetch(uri, { method: "POST", headers, body, credentials }).then(
+      handleResponse
+    );
+  }
+
   DeleteCourse(request) {
     const uri = `${this.uriPrefix}/api/course/delete_course`;
     const body = JSONbigint.stringify(request);

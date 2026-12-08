@@ -198,6 +198,12 @@ nonisolated struct GloryApi_Course: @unchecked Sendable {
     set {_uniqueStorage()._courseSquareCoverURL = newValue}
   }
 
+  /// 推荐星级：0 未设置，1-5 星（前端课程列表默认据此倒序）；新增字段
+  var recommendStar: Int32 {
+    get {_storage._recommendStar}
+    set {_uniqueStorage()._recommendStar = newValue}
+  }
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
@@ -378,6 +384,55 @@ nonisolated struct GloryApi_UpdateCourseResponse: Sendable {
   mutating func clearBaseResp() {self._baseResp = nil}
 
   var courseID: Int64 = 0
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _baseResp: Base_BaseResponse? = nil
+}
+
+/// 仅更新课程推荐星级（平台后台课程列表行内快捷调整）
+nonisolated struct GloryApi_UpdateCourseRecommendStarRequest: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var baseRequest: Base_BaseRequest {
+    get {_baseRequest ?? Base_BaseRequest()}
+    set {_baseRequest = newValue}
+  }
+  /// Returns true if `baseRequest` has been explicitly set.
+  var hasBaseRequest: Bool {self._baseRequest != nil}
+  /// Clears the value of `baseRequest`. Subsequent reads from it will return its default value.
+  mutating func clearBaseRequest() {self._baseRequest = nil}
+
+  /// 课程ID
+  var courseID: Int64 = 0
+
+  /// 推荐星级：0-5，0 表示清空
+  var recommendStar: Int32 = 0
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _baseRequest: Base_BaseRequest? = nil
+}
+
+nonisolated struct GloryApi_UpdateCourseRecommendStarResponse: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var baseResp: Base_BaseResponse {
+    get {_baseResp ?? Base_BaseResponse()}
+    set {_baseResp = newValue}
+  }
+  /// Returns true if `baseResp` has been explicitly set.
+  var hasBaseResp: Bool {self._baseResp != nil}
+  /// Clears the value of `baseResp`. Subsequent reads from it will return its default value.
+  mutating func clearBaseResp() {self._baseResp = nil}
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -920,7 +975,7 @@ nonisolated extension GloryApi_Occupation: SwiftProtobuf.Message, SwiftProtobuf.
 
 nonisolated extension GloryApi_Course: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".Course"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}course_id\0\u{3}course_name\0\u{3}course_organization\0\u{3}course_teacher_name\0\u{3}knowledge_hours\0\u{3}skill_hours\0\u{3}course_description\0\u{3}course_occupation\0\u{3}course_cover_path\0\u{3}course_cover_url\0\u{3}course_classification\0\u{3}course_level\0\u{3}course_major\0\u{3}course_industry\0\u{3}course_type\0\u{3}course_module\0\u{3}course_modules\0\u{3}created_at\0\u{1}assigned\0\u{1}language\0\u{3}major_category\0\u{3}course_attribute\0\u{3}is_joined\0\u{3}course_square_cover_path\0\u{3}course_square_cover_url\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}course_id\0\u{3}course_name\0\u{3}course_organization\0\u{3}course_teacher_name\0\u{3}knowledge_hours\0\u{3}skill_hours\0\u{3}course_description\0\u{3}course_occupation\0\u{3}course_cover_path\0\u{3}course_cover_url\0\u{3}course_classification\0\u{3}course_level\0\u{3}course_major\0\u{3}course_industry\0\u{3}course_type\0\u{3}course_module\0\u{3}course_modules\0\u{3}created_at\0\u{1}assigned\0\u{1}language\0\u{3}major_category\0\u{3}course_attribute\0\u{3}is_joined\0\u{3}course_square_cover_path\0\u{3}course_square_cover_url\0\u{3}recommend_star\0")
 
   fileprivate class _StorageClass {
     var _courseID: Int64 = 0
@@ -948,6 +1003,7 @@ nonisolated extension GloryApi_Course: SwiftProtobuf.Message, SwiftProtobuf._Mes
     var _isJoined: Bool = false
     var _courseSquareCoverPath: String = String()
     var _courseSquareCoverURL: String = String()
+    var _recommendStar: Int32 = 0
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.
@@ -983,6 +1039,7 @@ nonisolated extension GloryApi_Course: SwiftProtobuf.Message, SwiftProtobuf._Mes
       _isJoined = source._isJoined
       _courseSquareCoverPath = source._courseSquareCoverPath
       _courseSquareCoverURL = source._courseSquareCoverURL
+      _recommendStar = source._recommendStar
     }
   }
 
@@ -1026,6 +1083,7 @@ nonisolated extension GloryApi_Course: SwiftProtobuf.Message, SwiftProtobuf._Mes
         case 23: try { try decoder.decodeSingularBoolField(value: &_storage._isJoined) }()
         case 24: try { try decoder.decodeSingularStringField(value: &_storage._courseSquareCoverPath) }()
         case 25: try { try decoder.decodeSingularStringField(value: &_storage._courseSquareCoverURL) }()
+        case 26: try { try decoder.decodeSingularInt32Field(value: &_storage._recommendStar) }()
         default: break
         }
       }
@@ -1109,6 +1167,9 @@ nonisolated extension GloryApi_Course: SwiftProtobuf.Message, SwiftProtobuf._Mes
       if !_storage._courseSquareCoverURL.isEmpty {
         try visitor.visitSingularStringField(value: _storage._courseSquareCoverURL, fieldNumber: 25)
       }
+      if _storage._recommendStar != 0 {
+        try visitor.visitSingularInt32Field(value: _storage._recommendStar, fieldNumber: 26)
+      }
     }
     try unknownFields.traverse(visitor: &visitor)
   }
@@ -1143,6 +1204,7 @@ nonisolated extension GloryApi_Course: SwiftProtobuf.Message, SwiftProtobuf._Mes
         if _storage._isJoined != rhs_storage._isJoined {return false}
         if _storage._courseSquareCoverPath != rhs_storage._courseSquareCoverPath {return false}
         if _storage._courseSquareCoverURL != rhs_storage._courseSquareCoverURL {return false}
+        if _storage._recommendStar != rhs_storage._recommendStar {return false}
         return true
       }
       if !storagesAreEqual {return false}
@@ -1396,6 +1458,84 @@ nonisolated extension GloryApi_UpdateCourseResponse: SwiftProtobuf.Message, Swif
   static func ==(lhs: GloryApi_UpdateCourseResponse, rhs: GloryApi_UpdateCourseResponse) -> Bool {
     if lhs._baseResp != rhs._baseResp {return false}
     if lhs.courseID != rhs.courseID {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_UpdateCourseRecommendStarRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".UpdateCourseRecommendStarRequest"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}base_request\0\u{3}course_id\0\u{3}recommend_star\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularMessageField(value: &self._baseRequest) }()
+      case 2: try { try decoder.decodeSingularInt64Field(value: &self.courseID) }()
+      case 3: try { try decoder.decodeSingularInt32Field(value: &self.recommendStar) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
+    try { if let v = self._baseRequest {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+    } }()
+    if self.courseID != 0 {
+      try visitor.visitSingularInt64Field(value: self.courseID, fieldNumber: 2)
+    }
+    if self.recommendStar != 0 {
+      try visitor.visitSingularInt32Field(value: self.recommendStar, fieldNumber: 3)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_UpdateCourseRecommendStarRequest, rhs: GloryApi_UpdateCourseRecommendStarRequest) -> Bool {
+    if lhs._baseRequest != rhs._baseRequest {return false}
+    if lhs.courseID != rhs.courseID {return false}
+    if lhs.recommendStar != rhs.recommendStar {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_UpdateCourseRecommendStarResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".UpdateCourseRecommendStarResponse"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}base_resp\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularMessageField(value: &self._baseResp) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
+    try { if let v = self._baseResp {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+    } }()
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_UpdateCourseRecommendStarResponse, rhs: GloryApi_UpdateCourseRecommendStarResponse) -> Bool {
+    if lhs._baseResp != rhs._baseResp {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

@@ -63,6 +63,8 @@ export interface Course {
   course_square_cover_path?: string;
   /** 方形封面签名访问URL（无方形封面时为空，前端回退横版封面）；新增字段 */
   course_square_cover_url?: string;
+  /** 推荐星级：0 未设置，1-5 星（前端课程列表默认据此倒序）；新增字段 */
+  recommend_star?: number;
 }
 
 /** 创建模块化课程 */
@@ -101,6 +103,19 @@ export interface UpdateCourseRequest {
 export interface UpdateCourseResponse {
   base_resp?: base.BaseResponse;
   course_id?: string;
+}
+
+/** 仅更新课程推荐星级（平台后台课程列表行内快捷调整） */
+export interface UpdateCourseRecommendStarRequest {
+  base_request?: base.BaseRequest;
+  /** 课程ID */
+  course_id?: string;
+  /** 推荐星级：0-5，0 表示清空 */
+  recommend_star?: number;
+}
+
+export interface UpdateCourseRecommendStarResponse {
+  base_resp?: base.BaseResponse;
 }
 
 /** 删除模块化课程 */

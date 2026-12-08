@@ -109,7 +109,7 @@ public final class Nmodule {
   static {
     java.lang.String[] descriptorData = {
       "\n\024course/nmodule.proto\022\tglory_api\032\nbase." +
-      "proto\032\023course/module.proto\"\251\004\n\010NmCourse\022" +
+      "proto\032\023course/module.proto\"\301\004\n\010NmCourse\022" +
       "\021\n\tcourse_id\030\001 \001(\003\022\023\n\013course_name\030\002 \001(\t\022" +
       "\033\n\023course_organization\030\003 \001(\t\022\033\n\023course_t" +
       "eacher_name\030\004 \001(\t\022\023\n\013skill_hours\030\005 \001(\001\022\027" +
@@ -123,75 +123,77 @@ public final class Nmodule {
       "assigned\030\021 \001(\010\022\020\n\010language\030\022 \001(\t\022\026\n\016majo" +
       "r_category\030\023 \001(\005\022\030\n\020course_attribute\030\024 \001" +
       "(\005\022 \n\030course_square_cover_path\030\025 \001(\t\022\030\n\020" +
-      "square_cover_url\030\026 \001(\t\"\224\001\n$CreateNmCours" +
-      "eChapterResourceRequest\022\'\n\014base_request\030" +
-      "\001 \001(\0132\021.base.BaseRequest\022\025\n\rresource_nam" +
-      "e\030\002 \001(\t\022\025\n\rresource_type\030\003 \001(\003\022\025\n\rresour" +
-      "ce_path\030\004 \001(\t\"c\n%CreateNmCourseChapterRe" +
-      "sourceResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base" +
-      ".BaseResponse\022\023\n\013resource_id\030\002 \001(\003\"\205\001\n\034C" +
-      "reateNmCourseChapterRequest\022\'\n\014base_requ" +
-      "est\030\001 \001(\0132\021.base.BaseRequest\022\024\n\014chapter_" +
-      "name\030\002 \001(\t\022\021\n\tparent_id\030\003 \001(\003\022\023\n\013resourc" +
-      "e_id\030\004 \001(\003\"Z\n\035CreateNmCourseChapterRespo" +
-      "nse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespon" +
-      "se\022\022\n\nchapter_id\030\002 \001(\003\"\304\003\n\025CreateNmCours" +
-      "eRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.Ba" +
-      "seRequest\022\023\n\013course_name\030\002 \001(\t\022\033\n\023course" +
-      "_organization\030\003 \001(\t\022\024\n\014teacher_name\030\004 \001(" +
-      "\t\022\024\n\014course_hours\030\005 \001(\001\022\032\n\022course_descri" +
-      "ption\030\006 \001(\t\022\031\n\021course_cover_path\030\007 \001(\t\022\035" +
-      "\n\025course_classification\030\010 \001(\003\022\024\n\014course_" +
-      "level\030\t \001(\003\022\024\n\014course_major\030\n \001(\t\022\023\n\013cou" +
-      "rse_type\030\013 \001(\003\022\027\n\017course_industry\030\014 \001(\t\022" +
-      "&\n\010chapters\030\r \003(\0132\024.glory_api.NmChapter\022" +
-      "\020\n\010language\030\016 \001(\t\022\030\n\020course_attribute\030\017 " +
-      "\001(\005\022 \n\030course_square_cover_path\030\020 \001(\t\"\243\001" +
-      "\n\tNmChapter\022\022\n\nchapter_id\030\001 \001(\003\022\024\n\014chapt" +
-      "er_name\030\002 \001(\t\022\025\n\rchapter_index\030\003 \001(\t\022+\n\r" +
-      "child_chapter\030\004 \003(\0132\024.glory_api.NmChapte" +
-      "r\022(\n\tresources\030\005 \003(\0132\025.glory_api.NmResou" +
-      "rce\"\326\001\n\nNmResource\022\023\n\013resource_id\030\001 \001(\003\022" +
-      "\025\n\rresource_name\030\002 \001(\t\022\025\n\rresource_type\030" +
-      "\003 \001(\003\022\025\n\rresource_path\030\004 \001(\t\022\024\n\014resource" +
-      "_url\030\005 \001(\t\022\021\n\tfile_type\030\006 \001(\t\022\020\n\010node_ke" +
-      "y\030\007 \001(\t\022\023\n\013is_favorite\030\010 \001(\010\022\036\n\026resource" +
-      "_play_position\030\t \001(\003\"R\n\026CreateNmCourseRe" +
-      "sponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRes" +
-      "ponse\022\021\n\tcourse_id\030\002 \001(\003\"\327\003\n\025UpdateNmCou" +
-      "rseRequest\022\'\n\014base_request\030\001 \001(\0132\021.base." +
-      "BaseRequest\022\023\n\013course_name\030\002 \001(\t\022\033\n\023cour" +
-      "se_organization\030\003 \001(\t\022\024\n\014teacher_name\030\004 " +
-      "\001(\t\022\024\n\014course_hours\030\005 \001(\001\022\032\n\022course_desc" +
-      "ription\030\006 \001(\t\022\031\n\021course_cover_path\030\007 \001(\t" +
-      "\022\035\n\025course_classification\030\010 \001(\003\022\024\n\014cours" +
-      "e_level\030\t \001(\003\022\024\n\014course_major\030\n \001(\t\022\023\n\013c" +
-      "ourse_type\030\013 \001(\003\022\027\n\017course_industry\030\014 \001(" +
-      "\t\022&\n\010chapters\030\r \003(\0132\024.glory_api.NmChapte" +
-      "r\022\021\n\tcourse_id\030\016 \001(\003\022\020\n\010language\030\017 \001(\t\022\030" +
-      "\n\020course_attribute\030\020 \001(\005\022 \n\030course_squar" +
-      "e_cover_path\030\021 \001(\t\"?\n\026UpdateNmCourseResp" +
-      "onse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespo" +
-      "nse\"S\n\025NmCourseDetailRequest\022\'\n\014base_req" +
-      "uest\030\001 \001(\0132\021.base.BaseRequest\022\021\n\tcourse_" +
-      "id\030\002 \001(\003\"\276\001\n\026NmCourseDetailResponse\022%\n\tb" +
-      "ase_resp\030\001 \001(\0132\022.base.BaseResponse\022#\n\006co" +
-      "urse\030\002 \001(\0132\023.glory_api.NmCourse\022\021\n\tis_jo" +
-      "ined\030\004 \001(\010\022\027\n\017course_progress\030\003 \001(\005\022,\n\tl" +
-      "ast_play\030\005 \001(\0132\031.glory_api.CourseLastPla" +
-      "y\"\222\001\n\023ListNmCourseRequest\022\'\n\014base_reques" +
-      "t\030\001 \001(\0132\021.base.BaseRequest\022\026\n\016classifica" +
-      "tion\030\002 \001(\005\022\r\n\005value\030\003 \001(\t\022+\n\npagination\030" +
-      "d \001(\0132\027.base.PaginationRequest\"\221\001\n\024ListN" +
-      "mCourseResponse\022%\n\tbase_resp\030\001 \001(\0132\022.bas" +
-      "e.BaseResponse\022$\n\007courses\030\002 \003(\0132\023.glory_" +
-      "api.NmCourse\022,\n\npagination\030d \001(\0132\030.base." +
-      "PaginationResponse\"S\n\025DeleteNmCourseRequ" +
-      "est\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReq" +
-      "uest\022\021\n\tcourse_id\030\002 \001(\003\"?\n\026DeleteNmCours" +
-      "eResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Base" +
-      "ResponseB%\n!com.zhijiejiaoyu.glory_api.c" +
-      "ourseP\001b\006proto3"
+      "square_cover_url\030\026 \001(\t\022\026\n\016recommend_star" +
+      "\030\027 \001(\005\"\224\001\n$CreateNmCourseChapterResource" +
+      "Request\022\'\n\014base_request\030\001 \001(\0132\021.base.Bas" +
+      "eRequest\022\025\n\rresource_name\030\002 \001(\t\022\025\n\rresou" +
+      "rce_type\030\003 \001(\003\022\025\n\rresource_path\030\004 \001(\t\"c\n" +
+      "%CreateNmCourseChapterResourceResponse\022%" +
+      "\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022\023\n" +
+      "\013resource_id\030\002 \001(\003\"\205\001\n\034CreateNmCourseCha" +
+      "pterRequest\022\'\n\014base_request\030\001 \001(\0132\021.base" +
+      ".BaseRequest\022\024\n\014chapter_name\030\002 \001(\t\022\021\n\tpa" +
+      "rent_id\030\003 \001(\003\022\023\n\013resource_id\030\004 \001(\003\"Z\n\035Cr" +
+      "eateNmCourseChapterResponse\022%\n\tbase_resp" +
+      "\030\001 \001(\0132\022.base.BaseResponse\022\022\n\nchapter_id" +
+      "\030\002 \001(\003\"\334\003\n\025CreateNmCourseRequest\022\'\n\014base" +
+      "_request\030\001 \001(\0132\021.base.BaseRequest\022\023\n\013cou" +
+      "rse_name\030\002 \001(\t\022\033\n\023course_organization\030\003 " +
+      "\001(\t\022\024\n\014teacher_name\030\004 \001(\t\022\024\n\014course_hour" +
+      "s\030\005 \001(\001\022\032\n\022course_description\030\006 \001(\t\022\031\n\021c" +
+      "ourse_cover_path\030\007 \001(\t\022\035\n\025course_classif" +
+      "ication\030\010 \001(\003\022\024\n\014course_level\030\t \001(\003\022\024\n\014c" +
+      "ourse_major\030\n \001(\t\022\023\n\013course_type\030\013 \001(\003\022\027" +
+      "\n\017course_industry\030\014 \001(\t\022&\n\010chapters\030\r \003(" +
+      "\0132\024.glory_api.NmChapter\022\020\n\010language\030\016 \001(" +
+      "\t\022\030\n\020course_attribute\030\017 \001(\005\022 \n\030course_sq" +
+      "uare_cover_path\030\020 \001(\t\022\026\n\016recommend_star\030" +
+      "\021 \001(\005\"\243\001\n\tNmChapter\022\022\n\nchapter_id\030\001 \001(\003\022" +
+      "\024\n\014chapter_name\030\002 \001(\t\022\025\n\rchapter_index\030\003" +
+      " \001(\t\022+\n\rchild_chapter\030\004 \003(\0132\024.glory_api." +
+      "NmChapter\022(\n\tresources\030\005 \003(\0132\025.glory_api" +
+      ".NmResource\"\326\001\n\nNmResource\022\023\n\013resource_i" +
+      "d\030\001 \001(\003\022\025\n\rresource_name\030\002 \001(\t\022\025\n\rresour" +
+      "ce_type\030\003 \001(\003\022\025\n\rresource_path\030\004 \001(\t\022\024\n\014" +
+      "resource_url\030\005 \001(\t\022\021\n\tfile_type\030\006 \001(\t\022\020\n" +
+      "\010node_key\030\007 \001(\t\022\023\n\013is_favorite\030\010 \001(\010\022\036\n\026" +
+      "resource_play_position\030\t \001(\003\"R\n\026CreateNm" +
+      "CourseResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base" +
+      ".BaseResponse\022\021\n\tcourse_id\030\002 \001(\003\"\357\003\n\025Upd" +
+      "ateNmCourseRequest\022\'\n\014base_request\030\001 \001(\013" +
+      "2\021.base.BaseRequest\022\023\n\013course_name\030\002 \001(\t" +
+      "\022\033\n\023course_organization\030\003 \001(\t\022\024\n\014teacher" +
+      "_name\030\004 \001(\t\022\024\n\014course_hours\030\005 \001(\001\022\032\n\022cou" +
+      "rse_description\030\006 \001(\t\022\031\n\021course_cover_pa" +
+      "th\030\007 \001(\t\022\035\n\025course_classification\030\010 \001(\003\022" +
+      "\024\n\014course_level\030\t \001(\003\022\024\n\014course_major\030\n " +
+      "\001(\t\022\023\n\013course_type\030\013 \001(\003\022\027\n\017course_indus" +
+      "try\030\014 \001(\t\022&\n\010chapters\030\r \003(\0132\024.glory_api." +
+      "NmChapter\022\021\n\tcourse_id\030\016 \001(\003\022\020\n\010language" +
+      "\030\017 \001(\t\022\030\n\020course_attribute\030\020 \001(\005\022 \n\030cour" +
+      "se_square_cover_path\030\021 \001(\t\022\026\n\016recommend_" +
+      "star\030\022 \001(\005\"?\n\026UpdateNmCourseResponse\022%\n\t" +
+      "base_resp\030\001 \001(\0132\022.base.BaseResponse\"S\n\025N" +
+      "mCourseDetailRequest\022\'\n\014base_request\030\001 \001" +
+      "(\0132\021.base.BaseRequest\022\021\n\tcourse_id\030\002 \001(\003" +
+      "\"\276\001\n\026NmCourseDetailResponse\022%\n\tbase_resp" +
+      "\030\001 \001(\0132\022.base.BaseResponse\022#\n\006course\030\002 \001" +
+      "(\0132\023.glory_api.NmCourse\022\021\n\tis_joined\030\004 \001" +
+      "(\010\022\027\n\017course_progress\030\003 \001(\005\022,\n\tlast_play" +
+      "\030\005 \001(\0132\031.glory_api.CourseLastPlay\"\222\001\n\023Li" +
+      "stNmCourseRequest\022\'\n\014base_request\030\001 \001(\0132" +
+      "\021.base.BaseRequest\022\026\n\016classification\030\002 \001" +
+      "(\005\022\r\n\005value\030\003 \001(\t\022+\n\npagination\030d \001(\0132\027." +
+      "base.PaginationRequest\"\221\001\n\024ListNmCourseR" +
+      "esponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRe" +
+      "sponse\022$\n\007courses\030\002 \003(\0132\023.glory_api.NmCo" +
+      "urse\022,\n\npagination\030d \001(\0132\030.base.Paginati" +
+      "onResponse\"S\n\025DeleteNmCourseRequest\022\'\n\014b" +
+      "ase_request\030\001 \001(\0132\021.base.BaseRequest\022\021\n\t" +
+      "course_id\030\002 \001(\003\"?\n\026DeleteNmCourseRespons" +
+      "e\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse" +
+      "B%\n!com.zhijiejiaoyu.glory_api.courseP\001b" +
+      "\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -204,7 +206,7 @@ public final class Nmodule {
     internal_static_glory_api_NmCourse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_NmCourse_descriptor,
-        new java.lang.String[] { "CourseId", "CourseName", "CourseOrganization", "CourseTeacherName", "SkillHours", "KnowledgeHours", "CourseDescription", "CoverUrl", "CourseClassification", "CourseMajor", "CourseLevel", "CourseType", "CourseIndustry", "CourseHours", "CourseModule", "Chapters", "Assigned", "Language", "MajorCategory", "CourseAttribute", "CourseSquareCoverPath", "SquareCoverUrl", });
+        new java.lang.String[] { "CourseId", "CourseName", "CourseOrganization", "CourseTeacherName", "SkillHours", "KnowledgeHours", "CourseDescription", "CoverUrl", "CourseClassification", "CourseMajor", "CourseLevel", "CourseType", "CourseIndustry", "CourseHours", "CourseModule", "Chapters", "Assigned", "Language", "MajorCategory", "CourseAttribute", "CourseSquareCoverPath", "SquareCoverUrl", "RecommendStar", });
     internal_static_glory_api_CreateNmCourseChapterResourceRequest_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_glory_api_CreateNmCourseChapterResourceRequest_fieldAccessorTable = new
@@ -234,7 +236,7 @@ public final class Nmodule {
     internal_static_glory_api_CreateNmCourseRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_CreateNmCourseRequest_descriptor,
-        new java.lang.String[] { "BaseRequest", "CourseName", "CourseOrganization", "TeacherName", "CourseHours", "CourseDescription", "CourseCoverPath", "CourseClassification", "CourseLevel", "CourseMajor", "CourseType", "CourseIndustry", "Chapters", "Language", "CourseAttribute", "CourseSquareCoverPath", });
+        new java.lang.String[] { "BaseRequest", "CourseName", "CourseOrganization", "TeacherName", "CourseHours", "CourseDescription", "CourseCoverPath", "CourseClassification", "CourseLevel", "CourseMajor", "CourseType", "CourseIndustry", "Chapters", "Language", "CourseAttribute", "CourseSquareCoverPath", "RecommendStar", });
     internal_static_glory_api_NmChapter_descriptor =
       getDescriptor().getMessageTypes().get(6);
     internal_static_glory_api_NmChapter_fieldAccessorTable = new
@@ -258,7 +260,7 @@ public final class Nmodule {
     internal_static_glory_api_UpdateNmCourseRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdateNmCourseRequest_descriptor,
-        new java.lang.String[] { "BaseRequest", "CourseName", "CourseOrganization", "TeacherName", "CourseHours", "CourseDescription", "CourseCoverPath", "CourseClassification", "CourseLevel", "CourseMajor", "CourseType", "CourseIndustry", "Chapters", "CourseId", "Language", "CourseAttribute", "CourseSquareCoverPath", });
+        new java.lang.String[] { "BaseRequest", "CourseName", "CourseOrganization", "TeacherName", "CourseHours", "CourseDescription", "CourseCoverPath", "CourseClassification", "CourseLevel", "CourseMajor", "CourseType", "CourseIndustry", "Chapters", "CourseId", "Language", "CourseAttribute", "CourseSquareCoverPath", "RecommendStar", });
     internal_static_glory_api_UpdateNmCourseResponse_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_glory_api_UpdateNmCourseResponse_fieldAccessorTable = new

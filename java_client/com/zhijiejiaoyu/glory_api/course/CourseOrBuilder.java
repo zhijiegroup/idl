@@ -440,4 +440,14 @@ public interface CourseOrBuilder extends
    */
   com.google.protobuf.ByteString
       getCourseSquareCoverUrlBytes();
+
+  /**
+   * <pre>
+   * 推荐星级：0 未设置，1-5 星（前端课程列表默认据此倒序）；新增字段
+   * </pre>
+   *
+   * <code>int32 recommend_star = 26;</code>
+   * @return The recommendStar.
+   */
+  int getRecommendStar();
 }

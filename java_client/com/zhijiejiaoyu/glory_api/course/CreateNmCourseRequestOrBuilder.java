@@ -203,4 +203,14 @@ public interface CreateNmCourseRequestOrBuilder extends
    */
   com.google.protobuf.ByteString
       getCourseSquareCoverPathBytes();
+
+  /**
+   * <pre>
+   * 推荐星级：0 未设置，1-5 星；新增字段
+   * </pre>
+   *
+   * <code>int32 recommend_star = 17;</code>
+   * @return The recommendStar.
+   */
+  int getRecommendStar();
 }

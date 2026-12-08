@@ -34,6 +34,8 @@ export interface NmCourse {
   course_square_cover_path?: string;
   /** 方形封面签名访问URL（无方形封面时为空，前端回退横版封面）；新增字段 */
   square_cover_url?: string;
+  /** 推荐星级：0 未设置，1-5 星；新增字段 */
+  recommend_star?: number;
 }
 
 export interface CreateNmCourseChapterResourceRequest {
@@ -81,6 +83,8 @@ export interface CreateNmCourseRequest {
   course_attribute?: number;
   /** 方形封面OSS路径（选填；空串=未设置）；新增字段 */
   course_square_cover_path?: string;
+  /** 推荐星级：0 未设置，1-5 星；新增字段 */
+  recommend_star?: number;
 }
 
 export interface NmChapter {
@@ -135,6 +139,8 @@ export interface UpdateNmCourseRequest {
   course_attribute?: number;
   /** 方形封面OSS路径（选填；空串=保持原值，不修改）；新增字段 */
   course_square_cover_path?: string;
+  /** 推荐星级：0-5（0 表示清空）；新增字段 */
+  recommend_star?: number;
 }
 
 export interface UpdateNmCourseResponse {

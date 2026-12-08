@@ -41,6 +41,7 @@ class NmCourse extends $pb.GeneratedMessage {
     $core.int? courseAttribute,
     $core.String? courseSquareCoverPath,
     $core.String? squareCoverUrl,
+    $core.int? recommendStar,
   }) {
     final $result = create();
     if (courseId != null) {
@@ -109,6 +110,9 @@ class NmCourse extends $pb.GeneratedMessage {
     if (squareCoverUrl != null) {
       $result.squareCoverUrl = squareCoverUrl;
     }
+    if (recommendStar != null) {
+      $result.recommendStar = recommendStar;
+    }
     return $result;
   }
   NmCourse._() : super();
@@ -138,6 +142,7 @@ class NmCourse extends $pb.GeneratedMessage {
     ..a<$core.int>(20, _omitFieldNames ? '' : 'courseAttribute', $pb.PbFieldType.O3)
     ..aOS(21, _omitFieldNames ? '' : 'courseSquareCoverPath')
     ..aOS(22, _omitFieldNames ? '' : 'squareCoverUrl')
+    ..a<$core.int>(23, _omitFieldNames ? '' : 'recommendStar', $pb.PbFieldType.O3)
     ..hasRequiredFields = false
   ;
 
@@ -353,6 +358,15 @@ class NmCourse extends $pb.GeneratedMessage {
   $core.bool hasSquareCoverUrl() => $_has(21);
   @$pb.TagNumber(22)
   void clearSquareCoverUrl() => clearField(22);
+
+  @$pb.TagNumber(23)
+  $core.int get recommendStar => $_getIZ(22);
+  @$pb.TagNumber(23)
+  set recommendStar($core.int v) { $_setSignedInt32(22, v); }
+  @$pb.TagNumber(23)
+  $core.bool hasRecommendStar() => $_has(22);
+  @$pb.TagNumber(23)
+  void clearRecommendStar() => clearField(23);
 }
 
 class CreateNmCourseChapterResourceRequest extends $pb.GeneratedMessage {
@@ -693,6 +707,7 @@ class CreateNmCourseRequest extends $pb.GeneratedMessage {
     $core.String? language,
     $core.int? courseAttribute,
     $core.String? courseSquareCoverPath,
+    $core.int? recommendStar,
   }) {
     final $result = create();
     if (baseRequest != null) {
@@ -743,6 +758,9 @@ class CreateNmCourseRequest extends $pb.GeneratedMessage {
     if (courseSquareCoverPath != null) {
       $result.courseSquareCoverPath = courseSquareCoverPath;
     }
+    if (recommendStar != null) {
+      $result.recommendStar = recommendStar;
+    }
     return $result;
   }
   CreateNmCourseRequest._() : super();
@@ -766,6 +784,7 @@ class CreateNmCourseRequest extends $pb.GeneratedMessage {
     ..aOS(14, _omitFieldNames ? '' : 'language')
     ..a<$core.int>(15, _omitFieldNames ? '' : 'courseAttribute', $pb.PbFieldType.O3)
     ..aOS(16, _omitFieldNames ? '' : 'courseSquareCoverPath')
+    ..a<$core.int>(17, _omitFieldNames ? '' : 'recommendStar', $pb.PbFieldType.O3)
     ..hasRequiredFields = false
   ;
 
@@ -929,6 +948,15 @@ class CreateNmCourseRequest extends $pb.GeneratedMessage {
   $core.bool hasCourseSquareCoverPath() => $_has(15);
   @$pb.TagNumber(16)
   void clearCourseSquareCoverPath() => clearField(16);
+
+  @$pb.TagNumber(17)
+  $core.int get recommendStar => $_getIZ(16);
+  @$pb.TagNumber(17)
+  set recommendStar($core.int v) { $_setSignedInt32(16, v); }
+  @$pb.TagNumber(17)
+  $core.bool hasRecommendStar() => $_has(16);
+  @$pb.TagNumber(17)
+  void clearRecommendStar() => clearField(17);
 }
 
 class NmChapter extends $pb.GeneratedMessage {
@@ -1272,6 +1300,7 @@ class UpdateNmCourseRequest extends $pb.GeneratedMessage {
     $core.String? language,
     $core.int? courseAttribute,
     $core.String? courseSquareCoverPath,
+    $core.int? recommendStar,
   }) {
     final $result = create();
     if (baseRequest != null) {
@@ -1325,6 +1354,9 @@ class UpdateNmCourseRequest extends $pb.GeneratedMessage {
     if (courseSquareCoverPath != null) {
       $result.courseSquareCoverPath = courseSquareCoverPath;
     }
+    if (recommendStar != null) {
+      $result.recommendStar = recommendStar;
+    }
     return $result;
   }
   UpdateNmCourseRequest._() : super();
@@ -1349,6 +1381,7 @@ class UpdateNmCourseRequest extends $pb.GeneratedMessage {
     ..aOS(15, _omitFieldNames ? '' : 'language')
     ..a<$core.int>(16, _omitFieldNames ? '' : 'courseAttribute', $pb.PbFieldType.O3)
     ..aOS(17, _omitFieldNames ? '' : 'courseSquareCoverPath')
+    ..a<$core.int>(18, _omitFieldNames ? '' : 'recommendStar', $pb.PbFieldType.O3)
     ..hasRequiredFields = false
   ;
 
@@ -1521,6 +1554,15 @@ class UpdateNmCourseRequest extends $pb.GeneratedMessage {
   $core.bool hasCourseSquareCoverPath() => $_has(16);
   @$pb.TagNumber(17)
   void clearCourseSquareCoverPath() => clearField(17);
+
+  @$pb.TagNumber(18)
+  $core.int get recommendStar => $_getIZ(17);
+  @$pb.TagNumber(18)
+  set recommendStar($core.int v) { $_setSignedInt32(17, v); }
+  @$pb.TagNumber(18)
+  $core.bool hasRecommendStar() => $_has(17);
+  @$pb.TagNumber(18)
+  void clearRecommendStar() => clearField(18);
 }
 
 class UpdateNmCourseResponse extends $pb.GeneratedMessage {

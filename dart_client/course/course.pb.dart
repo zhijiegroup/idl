@@ -140,6 +140,7 @@ class Course extends $pb.GeneratedMessage {
     $core.bool? isJoined,
     $core.String? courseSquareCoverPath,
     $core.String? courseSquareCoverUrl,
+    $core.int? recommendStar,
   }) {
     final $result = create();
     if (courseId != null) {
@@ -217,6 +218,9 @@ class Course extends $pb.GeneratedMessage {
     if (courseSquareCoverUrl != null) {
       $result.courseSquareCoverUrl = courseSquareCoverUrl;
     }
+    if (recommendStar != null) {
+      $result.recommendStar = recommendStar;
+    }
     return $result;
   }
   Course._() : super();
@@ -249,6 +253,7 @@ class Course extends $pb.GeneratedMessage {
     ..aOB(23, _omitFieldNames ? '' : 'isJoined')
     ..aOS(24, _omitFieldNames ? '' : 'courseSquareCoverPath')
     ..aOS(25, _omitFieldNames ? '' : 'courseSquareCoverUrl')
+    ..a<$core.int>(26, _omitFieldNames ? '' : 'recommendStar', $pb.PbFieldType.O3)
     ..hasRequiredFields = false
   ;
 
@@ -485,6 +490,15 @@ class Course extends $pb.GeneratedMessage {
   $core.bool hasCourseSquareCoverUrl() => $_has(24);
   @$pb.TagNumber(25)
   void clearCourseSquareCoverUrl() => clearField(25);
+
+  @$pb.TagNumber(26)
+  $core.int get recommendStar => $_getIZ(25);
+  @$pb.TagNumber(26)
+  set recommendStar($core.int v) { $_setSignedInt32(25, v); }
+  @$pb.TagNumber(26)
+  $core.bool hasRecommendStar() => $_has(25);
+  @$pb.TagNumber(26)
+  void clearRecommendStar() => clearField(26);
 }
 
 /// 创建模块化课程
@@ -934,6 +948,139 @@ class UpdateCourseResponse extends $pb.GeneratedMessage {
   $core.bool hasCourseId() => $_has(1);
   @$pb.TagNumber(2)
   void clearCourseId() => clearField(2);
+}
+
+/// 仅更新课程推荐星级（平台后台课程列表行内快捷调整）
+class UpdateCourseRecommendStarRequest extends $pb.GeneratedMessage {
+  factory UpdateCourseRecommendStarRequest({
+    $1.BaseRequest? baseRequest,
+    $fixnum.Int64? courseId,
+    $core.int? recommendStar,
+  }) {
+    final $result = create();
+    if (baseRequest != null) {
+      $result.baseRequest = baseRequest;
+    }
+    if (courseId != null) {
+      $result.courseId = courseId;
+    }
+    if (recommendStar != null) {
+      $result.recommendStar = recommendStar;
+    }
+    return $result;
+  }
+  UpdateCourseRecommendStarRequest._() : super();
+  factory UpdateCourseRecommendStarRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory UpdateCourseRecommendStarRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UpdateCourseRecommendStarRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'glory_api'), createEmptyInstance: create)
+    ..aOM<$1.BaseRequest>(1, _omitFieldNames ? '' : 'baseRequest', subBuilder: $1.BaseRequest.create)
+    ..aInt64(2, _omitFieldNames ? '' : 'courseId')
+    ..a<$core.int>(3, _omitFieldNames ? '' : 'recommendStar', $pb.PbFieldType.O3)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  UpdateCourseRecommendStarRequest clone() => UpdateCourseRecommendStarRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  UpdateCourseRecommendStarRequest copyWith(void Function(UpdateCourseRecommendStarRequest) updates) => super.copyWith((message) => updates(message as UpdateCourseRecommendStarRequest)) as UpdateCourseRecommendStarRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static UpdateCourseRecommendStarRequest create() => UpdateCourseRecommendStarRequest._();
+  UpdateCourseRecommendStarRequest createEmptyInstance() => create();
+  static $pb.PbList<UpdateCourseRecommendStarRequest> createRepeated() => $pb.PbList<UpdateCourseRecommendStarRequest>();
+  @$core.pragma('dart2js:noInline')
+  static UpdateCourseRecommendStarRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UpdateCourseRecommendStarRequest>(create);
+  static UpdateCourseRecommendStarRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $1.BaseRequest get baseRequest => $_getN(0);
+  @$pb.TagNumber(1)
+  set baseRequest($1.BaseRequest v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasBaseRequest() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBaseRequest() => clearField(1);
+  @$pb.TagNumber(1)
+  $1.BaseRequest ensureBaseRequest() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get courseId => $_getI64(1);
+  @$pb.TagNumber(2)
+  set courseId($fixnum.Int64 v) { $_setInt64(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasCourseId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCourseId() => clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.int get recommendStar => $_getIZ(2);
+  @$pb.TagNumber(3)
+  set recommendStar($core.int v) { $_setSignedInt32(2, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasRecommendStar() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRecommendStar() => clearField(3);
+}
+
+class UpdateCourseRecommendStarResponse extends $pb.GeneratedMessage {
+  factory UpdateCourseRecommendStarResponse({
+    $1.BaseResponse? baseResp,
+  }) {
+    final $result = create();
+    if (baseResp != null) {
+      $result.baseResp = baseResp;
+    }
+    return $result;
+  }
+  UpdateCourseRecommendStarResponse._() : super();
+  factory UpdateCourseRecommendStarResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory UpdateCourseRecommendStarResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'UpdateCourseRecommendStarResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'glory_api'), createEmptyInstance: create)
+    ..aOM<$1.BaseResponse>(1, _omitFieldNames ? '' : 'baseResp', subBuilder: $1.BaseResponse.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  UpdateCourseRecommendStarResponse clone() => UpdateCourseRecommendStarResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  UpdateCourseRecommendStarResponse copyWith(void Function(UpdateCourseRecommendStarResponse) updates) => super.copyWith((message) => updates(message as UpdateCourseRecommendStarResponse)) as UpdateCourseRecommendStarResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static UpdateCourseRecommendStarResponse create() => UpdateCourseRecommendStarResponse._();
+  UpdateCourseRecommendStarResponse createEmptyInstance() => create();
+  static $pb.PbList<UpdateCourseRecommendStarResponse> createRepeated() => $pb.PbList<UpdateCourseRecommendStarResponse>();
+  @$core.pragma('dart2js:noInline')
+  static UpdateCourseRecommendStarResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<UpdateCourseRecommendStarResponse>(create);
+  static UpdateCourseRecommendStarResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $1.BaseResponse get baseResp => $_getN(0);
+  @$pb.TagNumber(1)
+  set baseResp($1.BaseResponse v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasBaseResp() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBaseResp() => clearField(1);
+  @$pb.TagNumber(1)
+  $1.BaseResponse ensureBaseResp() => $_ensure(0);
 }
 
 /// 删除模块化课程

@@ -65,6 +65,7 @@ const Course$json = {
     {'1': 'is_joined', '3': 23, '4': 1, '5': 8, '10': 'isJoined'},
     {'1': 'course_square_cover_path', '3': 24, '4': 1, '5': 9, '10': 'courseSquareCoverPath'},
     {'1': 'course_square_cover_url', '3': 25, '4': 1, '5': 9, '10': 'courseSquareCoverUrl'},
+    {'1': 'recommend_star', '3': 26, '4': 1, '5': 5, '10': 'recommendStar'},
   ],
 };
 
@@ -88,7 +89,8 @@ final $typed_data.Uint8List courseDescriptor = $convert.base64Decode(
     'Fqb3JfY2F0ZWdvcnkYFSABKAVSDW1ham9yQ2F0ZWdvcnkSKQoQY291cnNlX2F0dHJpYnV0ZRgW'
     'IAEoBVIPY291cnNlQXR0cmlidXRlEhsKCWlzX2pvaW5lZBgXIAEoCFIIaXNKb2luZWQSNwoYY2'
     '91cnNlX3NxdWFyZV9jb3Zlcl9wYXRoGBggASgJUhVjb3Vyc2VTcXVhcmVDb3ZlclBhdGgSNQoX'
-    'Y291cnNlX3NxdWFyZV9jb3Zlcl91cmwYGSABKAlSFGNvdXJzZVNxdWFyZUNvdmVyVXJs');
+    'Y291cnNlX3NxdWFyZV9jb3Zlcl91cmwYGSABKAlSFGNvdXJzZVNxdWFyZUNvdmVyVXJsEiUKDn'
+    'JlY29tbWVuZF9zdGFyGBogASgFUg1yZWNvbW1lbmRTdGFy');
 
 @$core.Deprecated('Use createCourseRequestDescriptor instead')
 const CreateCourseRequest$json = {
@@ -181,6 +183,35 @@ const UpdateCourseResponse$json = {
 final $typed_data.Uint8List updateCourseResponseDescriptor = $convert.base64Decode(
     'ChRVcGRhdGVDb3Vyc2VSZXNwb25zZRIvCgliYXNlX3Jlc3AYASABKAsyEi5iYXNlLkJhc2VSZX'
     'Nwb25zZVIIYmFzZVJlc3ASGwoJY291cnNlX2lkGAIgASgDUghjb3Vyc2VJZA==');
+
+@$core.Deprecated('Use updateCourseRecommendStarRequestDescriptor instead')
+const UpdateCourseRecommendStarRequest$json = {
+  '1': 'UpdateCourseRecommendStarRequest',
+  '2': [
+    {'1': 'base_request', '3': 1, '4': 1, '5': 11, '6': '.base.BaseRequest', '10': 'baseRequest'},
+    {'1': 'course_id', '3': 2, '4': 1, '5': 3, '10': 'courseId'},
+    {'1': 'recommend_star', '3': 3, '4': 1, '5': 5, '10': 'recommendStar'},
+  ],
+};
+
+/// Descriptor for `UpdateCourseRecommendStarRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List updateCourseRecommendStarRequestDescriptor = $convert.base64Decode(
+    'CiBVcGRhdGVDb3Vyc2VSZWNvbW1lbmRTdGFyUmVxdWVzdBI0CgxiYXNlX3JlcXVlc3QYASABKA'
+    'syES5iYXNlLkJhc2VSZXF1ZXN0UgtiYXNlUmVxdWVzdBIbCgljb3Vyc2VfaWQYAiABKANSCGNv'
+    'dXJzZUlkEiUKDnJlY29tbWVuZF9zdGFyGAMgASgFUg1yZWNvbW1lbmRTdGFy');
+
+@$core.Deprecated('Use updateCourseRecommendStarResponseDescriptor instead')
+const UpdateCourseRecommendStarResponse$json = {
+  '1': 'UpdateCourseRecommendStarResponse',
+  '2': [
+    {'1': 'base_resp', '3': 1, '4': 1, '5': 11, '6': '.base.BaseResponse', '10': 'baseResp'},
+  ],
+};
+
+/// Descriptor for `UpdateCourseRecommendStarResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List updateCourseRecommendStarResponseDescriptor = $convert.base64Decode(
+    'CiFVcGRhdGVDb3Vyc2VSZWNvbW1lbmRTdGFyUmVzcG9uc2USLwoJYmFzZV9yZXNwGAEgASgLMh'
+    'IuYmFzZS5CYXNlUmVzcG9uc2VSCGJhc2VSZXNw');
 
 @$core.Deprecated('Use deleteCourseRequestDescriptor instead')
 const DeleteCourseRequest$json = {

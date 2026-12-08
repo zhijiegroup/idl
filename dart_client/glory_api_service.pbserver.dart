@@ -397,6 +397,7 @@ abstract class glory_apiServiceBase extends $pb.GeneratedService {
   $async.Future<$41.CreateCourseResponse> createCourse($pb.ServerContext ctx, $41.CreateCourseRequest request);
   $async.Future<$41.GetCourseResponse> getCourse($pb.ServerContext ctx, $41.GetCourseRequest request);
   $async.Future<$41.UpdateCourseResponse> updateCourse($pb.ServerContext ctx, $41.UpdateCourseRequest request);
+  $async.Future<$41.UpdateCourseRecommendStarResponse> updateCourseRecommendStar($pb.ServerContext ctx, $41.UpdateCourseRecommendStarRequest request);
   $async.Future<$41.DeleteCourseResponse> deleteCourse($pb.ServerContext ctx, $41.DeleteCourseRequest request);
   $async.Future<$41.ListCourseResponse> listCourse($pb.ServerContext ctx, $41.ListCourseRequest request);
   $async.Future<$45.CreateKnowledgeGraphResponse> createKnowledgeGraph($pb.ServerContext ctx, $45.CreateKnowledgeGraphRequest request);
@@ -889,6 +890,7 @@ abstract class glory_apiServiceBase extends $pb.GeneratedService {
       case 'CreateCourse': return $41.CreateCourseRequest();
       case 'GetCourse': return $41.GetCourseRequest();
       case 'UpdateCourse': return $41.UpdateCourseRequest();
+      case 'UpdateCourseRecommendStar': return $41.UpdateCourseRecommendStarRequest();
       case 'DeleteCourse': return $41.DeleteCourseRequest();
       case 'ListCourse': return $41.ListCourseRequest();
       case 'CreateKnowledgeGraph': return $45.CreateKnowledgeGraphRequest();
@@ -1384,6 +1386,7 @@ abstract class glory_apiServiceBase extends $pb.GeneratedService {
       case 'CreateCourse': return this.createCourse(ctx, request as $41.CreateCourseRequest);
       case 'GetCourse': return this.getCourse(ctx, request as $41.GetCourseRequest);
       case 'UpdateCourse': return this.updateCourse(ctx, request as $41.UpdateCourseRequest);
+      case 'UpdateCourseRecommendStar': return this.updateCourseRecommendStar(ctx, request as $41.UpdateCourseRecommendStarRequest);
       case 'DeleteCourse': return this.deleteCourse(ctx, request as $41.DeleteCourseRequest);
       case 'ListCourse': return this.listCourse(ctx, request as $41.ListCourseRequest);
       case 'CreateKnowledgeGraph': return this.createKnowledgeGraph(ctx, request as $45.CreateKnowledgeGraphRequest);
