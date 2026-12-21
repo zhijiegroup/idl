@@ -1,10 +1,12 @@
 /* eslint-disable */
 // @ts-nocheck
-// 修改日期: 2026-06-25
+// 修改日期: 2026-12-21
 // 修改人: qiweizhe
-// 修改目的: 扩展 Language 请求头支持全部6种语言（中文、泰语、俄语、英语、印尼语、越南语）
+// 修改目的: 单端登录——为全部请求注入客户端标识请求头（X-Client-Type / X-Device-Id / X-Device-Name），
+//           服务端按 client_type 划分互斥桶并记录设备审计信息
 // 本文件作用: 为 web_client 生成代码提供公共工具函数，包括请求头构造、查询字符串序列化及响应处理
 import { getDefaultLocale } from '@/hooks/useChangeLocale';
+import { getOrCreateDeviceId, getDeviceName } from '@/utils/device';
 
 /**
  * 根据前端当前语言设置，映射为后端可识别的 Language 请求头值
@@ -23,7 +25,14 @@ if (cur_lang === "th-TH") {
 } else if (cur_lang === "vi-VN") {
   language = "vi";
 }
-export const headers = { "Content-Type": "application/json","Language": language };
+export const headers = {
+  "Content-Type": "application/json",
+  "Language": language,
+  // 单端登录：客户端标识（登录与全部业务请求统一携带；设备 ID 首次访问生成并持久化）
+  "X-Client-Type": "web",
+  "X-Device-Id": getOrCreateDeviceId(),
+  "X-Device-Name": getDeviceName(),
+};
 export const method = "GET";
 export const credentials = "same-origin";
 
