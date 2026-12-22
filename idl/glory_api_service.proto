@@ -129,6 +129,11 @@ service glory_api {
     option (api.post) = '/api/user/update_password';
   }
 
+  // 单端登录新增：忘记密码重置（公开接口，凭 reset_ticket 鉴权，无需登录态）
+  rpc ResetPassword(ResetPasswordRequest) returns (ResetPasswordResponse) {
+    option (api.post) = '/api/user/reset_password';
+  }
+
   rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
     option (api.post) = '/api/user/update_user';
   }
