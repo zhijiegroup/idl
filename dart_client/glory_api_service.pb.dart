@@ -129,6 +129,9 @@ class glory_apiApi {
   $async.Future<$1.UpdatePasswordResponse> updatePassword($pb.ClientContext? ctx, $1.UpdatePasswordRequest request) =>
     _client.invoke<$1.UpdatePasswordResponse>(ctx, 'glory_api', 'UpdatePassword', request, $1.UpdatePasswordResponse())
   ;
+  $async.Future<$1.ResetPasswordResponse> resetPassword($pb.ClientContext? ctx, $1.ResetPasswordRequest request) =>
+    _client.invoke<$1.ResetPasswordResponse>(ctx, 'glory_api', 'ResetPassword', request, $1.ResetPasswordResponse())
+  ;
   $async.Future<$1.UpdateUserResponse> updateUser($pb.ClientContext? ctx, $1.UpdateUserRequest request) =>
     _client.invoke<$1.UpdateUserResponse>(ctx, 'glory_api', 'UpdateUser', request, $1.UpdateUserResponse())
   ;

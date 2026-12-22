@@ -23,11 +23,19 @@ public interface CheckVerifyCodeResponseOrBuilder extends
   com.zhijiejiaoyu.base.BaseResponseOrBuilder getBaseRespOrBuilder();
 
   /**
+   * <pre>
+   * deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
+   * </pre>
+   *
    * <code>string token = 2;</code>
    * @return The token.
    */
   java.lang.String getToken();
   /**
+   * <pre>
+   * deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
+   * </pre>
+   *
    * <code>string token = 2;</code>
    * @return The bytes for token.
    */
@@ -39,4 +47,24 @@ public interface CheckVerifyCodeResponseOrBuilder extends
    * @return The pass.
    */
   boolean getPass();
+
+  /**
+   * <pre>
+   * 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+   * </pre>
+   *
+   * <code>string reset_ticket = 4;</code>
+   * @return The resetTicket.
+   */
+  java.lang.String getResetTicket();
+  /**
+   * <pre>
+   * 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+   * </pre>
+   *
+   * <code>string reset_ticket = 4;</code>
+   * @return The bytes for resetTicket.
+   */
+  com.google.protobuf.ByteString
+      getResetTicketBytes();
 }

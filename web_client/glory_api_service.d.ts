@@ -198,6 +198,11 @@ export class glory_api {
     request: user.UpdatePasswordRequest
   ): Promise<user.UpdatePasswordResponse>;
 
+  /** 单端登录新增：忘记密码重置（公开接口，凭 reset_ticket 鉴权，无需登录态） */
+  ResetPassword(
+    request: user.ResetPasswordRequest
+  ): Promise<user.ResetPasswordResponse>;
+
   UpdateUser(request: user.UpdateUserRequest): Promise<user.UpdateUserResponse>;
 
   UpdatePhone(

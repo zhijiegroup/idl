@@ -275,6 +275,10 @@ private static final long serialVersionUID = 0L;
   public static final int TOKEN_FIELD_NUMBER = 3;
   private volatile java.lang.Object token ;
   /**
+   * <pre>
+   * deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
+   * </pre>
+   *
    * <code>string token = 3;</code>
    * @return The token.
    */
@@ -292,6 +296,10 @@ private static final long serialVersionUID = 0L;
     }
   }
   /**
+   * <pre>
+   * deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
+   * </pre>
+   *
    * <code>string token = 3;</code>
    * @return The bytes for token.
    */
@@ -1620,6 +1628,10 @@ private static final long serialVersionUID = 0L;
 
     private java.lang.Object token = "";
     /**
+     * <pre>
+     * deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
+     * </pre>
+     *
      * <code>string token = 3;</code>
      * @return The token.
      */
@@ -1636,6 +1648,10 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
+     * <pre>
+     * deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
+     * </pre>
+     *
      * <code>string token = 3;</code>
      * @return The bytes for token.
      */
@@ -1653,6 +1669,10 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
+     * <pre>
+     * deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
+     * </pre>
+     *
      * <code>string token = 3;</code>
      * @param value The token to set.
      * @return This builder for chaining.
@@ -1668,6 +1688,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
+     * </pre>
+     *
      * <code>string token = 3;</code>
      * @return This builder for chaining.
      */
@@ -1678,6 +1702,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
+     * </pre>
+     *
      * <code>string token = 3;</code>
      * @param value The bytes for token to set.
      * @return This builder for chaining.

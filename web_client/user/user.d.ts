@@ -23,6 +23,7 @@ export interface TenantDept {
 export interface User {
   id?: string;
   phone?: string;
+  /** deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端） */
   token?: string;
   token_expiry?: string;
   created_at?: string;
@@ -108,8 +109,26 @@ export interface CheckVerifyCodeRequest {
 
 export interface CheckVerifyCodeResponse {
   base_resp?: base.BaseResponse;
+  /** deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端 */
   token?: string;
   pass?: boolean;
+  /** 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用 */
+  reset_ticket?: string;
+}
+
+/** 单端登录新增：忘记密码重置（公开接口，凭 check_verify_code 返回的 reset_ticket 鉴权） */
+export interface ResetPasswordRequest {
+  base_request?: base.BaseRequest;
+  /** required 手机号 */
+  phone?: string;
+  /** required check_verify_code 返回的一次性凭证 */
+  reset_ticket?: string;
+  /** required 新密码 */
+  password?: string;
+}
+
+export interface ResetPasswordResponse {
+  base_resp?: base.BaseResponse;
 }
 
 export interface LoginWithPasswordRequest {

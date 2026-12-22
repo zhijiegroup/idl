@@ -219,6 +219,7 @@ const CheckVerifyCodeResponse$json = {
     {'1': 'base_resp', '3': 1, '4': 1, '5': 11, '6': '.base.BaseResponse', '10': 'baseResp'},
     {'1': 'token', '3': 2, '4': 1, '5': 9, '10': 'token'},
     {'1': 'pass', '3': 3, '4': 1, '5': 8, '10': 'pass'},
+    {'1': 'reset_ticket', '3': 4, '4': 1, '5': 9, '10': 'resetTicket'},
   ],
 };
 
@@ -226,7 +227,37 @@ const CheckVerifyCodeResponse$json = {
 final $typed_data.Uint8List checkVerifyCodeResponseDescriptor = $convert.base64Decode(
     'ChdDaGVja1ZlcmlmeUNvZGVSZXNwb25zZRIvCgliYXNlX3Jlc3AYASABKAsyEi5iYXNlLkJhc2'
     'VSZXNwb25zZVIIYmFzZVJlc3ASFAoFdG9rZW4YAiABKAlSBXRva2VuEhIKBHBhc3MYAyABKAhS'
-    'BHBhc3M=');
+    'BHBhc3MSIQoMcmVzZXRfdGlja2V0GAQgASgJUgtyZXNldFRpY2tldA==');
+
+@$core.Deprecated('Use resetPasswordRequestDescriptor instead')
+const ResetPasswordRequest$json = {
+  '1': 'ResetPasswordRequest',
+  '2': [
+    {'1': 'base_request', '3': 1, '4': 1, '5': 11, '6': '.base.BaseRequest', '10': 'baseRequest'},
+    {'1': 'phone', '3': 2, '4': 1, '5': 9, '10': 'phone'},
+    {'1': 'reset_ticket', '3': 3, '4': 1, '5': 9, '10': 'resetTicket'},
+    {'1': 'password', '3': 4, '4': 1, '5': 9, '10': 'password'},
+  ],
+};
+
+/// Descriptor for `ResetPasswordRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List resetPasswordRequestDescriptor = $convert.base64Decode(
+    'ChRSZXNldFBhc3N3b3JkUmVxdWVzdBI0CgxiYXNlX3JlcXVlc3QYASABKAsyES5iYXNlLkJhc2'
+    'VSZXF1ZXN0UgtiYXNlUmVxdWVzdBIUCgVwaG9uZRgCIAEoCVIFcGhvbmUSIQoMcmVzZXRfdGlj'
+    'a2V0GAMgASgJUgtyZXNldFRpY2tldBIaCghwYXNzd29yZBgEIAEoCVIIcGFzc3dvcmQ=');
+
+@$core.Deprecated('Use resetPasswordResponseDescriptor instead')
+const ResetPasswordResponse$json = {
+  '1': 'ResetPasswordResponse',
+  '2': [
+    {'1': 'base_resp', '3': 1, '4': 1, '5': 11, '6': '.base.BaseResponse', '10': 'baseResp'},
+  ],
+};
+
+/// Descriptor for `ResetPasswordResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List resetPasswordResponseDescriptor = $convert.base64Decode(
+    'ChVSZXNldFBhc3N3b3JkUmVzcG9uc2USLwoJYmFzZV9yZXNwGAEgASgLMhIuYmFzZS5CYXNlUm'
+    'VzcG9uc2VSCGJhc2VSZXNw');
 
 @$core.Deprecated('Use loginWithPasswordRequestDescriptor instead')
 const LoginWithPasswordRequest$json = {

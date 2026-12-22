@@ -100,6 +100,7 @@ abstract class glory_apiServiceBase extends $pb.GeneratedService {
   $async.Future<$1.GetUserByPhoneResponse> getUserByPhone($pb.ServerContext ctx, $1.GetUserByPhoneRequest request);
   $async.Future<$1.LoginWithPasswordResponse> loginWithPassword($pb.ServerContext ctx, $1.LoginWithPasswordRequest request);
   $async.Future<$1.UpdatePasswordResponse> updatePassword($pb.ServerContext ctx, $1.UpdatePasswordRequest request);
+  $async.Future<$1.ResetPasswordResponse> resetPassword($pb.ServerContext ctx, $1.ResetPasswordRequest request);
   $async.Future<$1.UpdateUserResponse> updateUser($pb.ServerContext ctx, $1.UpdateUserRequest request);
   $async.Future<$1.UpdatePhoneResponse> updatePhone($pb.ServerContext ctx, $1.UpdatePhoneRequest request);
   $async.Future<$1.GetUserMajorResponse> getUserMajor($pb.ServerContext ctx, $1.GetUserMajorRequest request);
@@ -593,6 +594,7 @@ abstract class glory_apiServiceBase extends $pb.GeneratedService {
       case 'GetUserByPhone': return $1.GetUserByPhoneRequest();
       case 'LoginWithPassword': return $1.LoginWithPasswordRequest();
       case 'UpdatePassword': return $1.UpdatePasswordRequest();
+      case 'ResetPassword': return $1.ResetPasswordRequest();
       case 'UpdateUser': return $1.UpdateUserRequest();
       case 'UpdatePhone': return $1.UpdatePhoneRequest();
       case 'GetUserMajor': return $1.GetUserMajorRequest();
@@ -1089,6 +1091,7 @@ abstract class glory_apiServiceBase extends $pb.GeneratedService {
       case 'GetUserByPhone': return this.getUserByPhone(ctx, request as $1.GetUserByPhoneRequest);
       case 'LoginWithPassword': return this.loginWithPassword(ctx, request as $1.LoginWithPasswordRequest);
       case 'UpdatePassword': return this.updatePassword(ctx, request as $1.UpdatePasswordRequest);
+      case 'ResetPassword': return this.resetPassword(ctx, request as $1.ResetPasswordRequest);
       case 'UpdateUser': return this.updateUser(ctx, request as $1.UpdateUserRequest);
       case 'UpdatePhone': return this.updatePhone(ctx, request as $1.UpdatePhoneRequest);
       case 'GetUserMajor': return this.getUserMajor(ctx, request as $1.GetUserMajorRequest);

@@ -480,6 +480,37 @@ public final class glory_apiGrpc {
     return getUpdatePasswordMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest,
+      com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse> getResetPasswordMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "ResetPassword",
+      requestType = com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest.class,
+      responseType = com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest,
+      com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse> getResetPasswordMethod() {
+    io.grpc.MethodDescriptor<com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest, com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse> getResetPasswordMethod;
+    if ((getResetPasswordMethod = glory_apiGrpc.getResetPasswordMethod) == null) {
+      synchronized (glory_apiGrpc.class) {
+        if ((getResetPasswordMethod = glory_apiGrpc.getResetPasswordMethod) == null) {
+          glory_apiGrpc.getResetPasswordMethod = getResetPasswordMethod =
+              io.grpc.MethodDescriptor.<com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest, com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "ResetPassword"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new glory_apiMethodDescriptorSupplier("ResetPassword"))
+              .build();
+        }
+      }
+    }
+    return getResetPasswordMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<com.zhijiejiaoyu.glory_api.user.UpdateUserRequest,
       com.zhijiejiaoyu.glory_api.user.UpdateUserResponse> getUpdateUserMethod;
 
@@ -15377,6 +15408,16 @@ public final class glory_apiGrpc {
     }
 
     /**
+     * <pre>
+     * 单端登录新增：忘记密码重置（公开接口，凭 reset_ticket 鉴权，无需登录态）
+     * </pre>
+     */
+    default void resetPassword(com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest request,
+        io.grpc.stub.StreamObserver<com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getResetPasswordMethod(), responseObserver);
+    }
+
+    /**
      */
     default void updateUser(com.zhijiejiaoyu.glory_api.user.UpdateUserRequest request,
         io.grpc.stub.StreamObserver<com.zhijiejiaoyu.glory_api.user.UpdateUserResponse> responseObserver) {
@@ -19419,6 +19460,17 @@ public final class glory_apiGrpc {
         io.grpc.stub.StreamObserver<com.zhijiejiaoyu.glory_api.user.UpdatePasswordResponse> responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getUpdatePasswordMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
+     * <pre>
+     * 单端登录新增：忘记密码重置（公开接口，凭 reset_ticket 鉴权，无需登录态）
+     * </pre>
+     */
+    public void resetPassword(com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest request,
+        io.grpc.stub.StreamObserver<com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getResetPasswordMethod(), getCallOptions()), request, responseObserver);
     }
 
     /**
@@ -23916,6 +23968,16 @@ public final class glory_apiGrpc {
     }
 
     /**
+     * <pre>
+     * 单端登录新增：忘记密码重置（公开接口，凭 reset_ticket 鉴权，无需登录态）
+     * </pre>
+     */
+    public com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse resetPassword(com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getResetPasswordMethod(), getCallOptions(), request);
+    }
+
+    /**
      */
     public com.zhijiejiaoyu.glory_api.user.UpdateUserResponse updateUser(com.zhijiejiaoyu.glory_api.user.UpdateUserRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
@@ -27947,6 +28009,17 @@ public final class glory_apiGrpc {
         com.zhijiejiaoyu.glory_api.user.UpdatePasswordRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getUpdatePasswordMethod(), getCallOptions()), request);
+    }
+
+    /**
+     * <pre>
+     * 单端登录新增：忘记密码重置（公开接口，凭 reset_ticket 鉴权，无需登录态）
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse> resetPassword(
+        com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getResetPasswordMethod(), getCallOptions()), request);
     }
 
     /**
@@ -32319,481 +32392,482 @@ public final class glory_apiGrpc {
   private static final int METHODID_GET_USER_BY_PHONE = 12;
   private static final int METHODID_LOGIN_WITH_PASSWORD = 13;
   private static final int METHODID_UPDATE_PASSWORD = 14;
-  private static final int METHODID_UPDATE_USER = 15;
-  private static final int METHODID_UPDATE_PHONE = 16;
-  private static final int METHODID_GET_USER_MAJOR = 17;
-  private static final int METHODID_UPDATE_USER_TENANT = 18;
-  private static final int METHODID_LIST_USER = 19;
-  private static final int METHODID_USER_BIND_WECHAT = 20;
-  private static final int METHODID_USER_UNBIND_WECHAT = 21;
-  private static final int METHODID_FOLLOW_USER = 22;
-  private static final int METHODID_LIST_MY_FOLLOWING = 23;
-  private static final int METHODID_LIST_MY_FOLLOWER = 24;
-  private static final int METHODID_LIST_MY_FRIEND = 25;
-  private static final int METHODID_GET_MY_SOCIAL_SUMMARY = 26;
-  private static final int METHODID_GET_USER_PAGE_PERMISSION = 27;
-  private static final int METHODID_CREATE_ROLE_PAGE_PERMISSION = 28;
-  private static final int METHODID_UPDATE_ROLE_PAGE_PERMISSION = 29;
-  private static final int METHODID_GET_ROLE_PAGE_PERMISSION = 30;
-  private static final int METHODID_ADD_ADDRESS = 31;
-  private static final int METHODID_DELETE_ADDRESS = 32;
-  private static final int METHODID_UPDATE_ADDRESS = 33;
-  private static final int METHODID_GET_ADDRESS = 34;
-  private static final int METHODID_LIST_ADDRESS = 35;
-  private static final int METHODID_LIST_USER_BY_ROLE = 36;
-  private static final int METHODID_LIST_PERMISSION = 37;
-  private static final int METHODID_LIST_ROLE = 38;
-  private static final int METHODID_GIVE_ROLE_PERMISSION = 39;
-  private static final int METHODID_REMOVE_ROLE_PERMISSION = 40;
-  private static final int METHODID_CREATE_ROLE = 41;
-  private static final int METHODID_DELETE_ROLE = 42;
-  private static final int METHODID_LIST_RESOURCE = 43;
-  private static final int METHODID_GET_ROLE_TYPE = 44;
-  private static final int METHODID_GET_ROLE_TEMPLATE = 45;
-  private static final int METHODID_UPDATE_ROLE_TEMPLATE = 46;
-  private static final int METHODID_CREATE_SHOP = 47;
-  private static final int METHODID_GET_SHOP = 48;
-  private static final int METHODID_UPDATE_SHOP = 49;
-  private static final int METHODID_LIST_SHOP = 50;
-  private static final int METHODID_DELETE_SHOP = 51;
-  private static final int METHODID_REOPEN_SHOP = 52;
-  private static final int METHODID_LIST_OPERATION_METRICS = 53;
-  private static final int METHODID_UPDATE_SHOP_MANAGER = 54;
-  private static final int METHODID_UPDATE_SHOP_STATUS = 55;
-  private static final int METHODID_GET_SHOP_BUSINESS_DATA = 56;
-  private static final int METHODID_ADD_SHOP_ACCESS = 57;
-  private static final int METHODID_REMOVE_SHOP_ACCESS = 58;
-  private static final int METHODID_VERIFY_FIELD = 59;
-  private static final int METHODID_LIST_SHOP_ACCESS = 60;
-  private static final int METHODID_ADD_SHOP_CATEGORY = 61;
-  private static final int METHODID_GET_SHOP_CATEGORY = 62;
-  private static final int METHODID_REMOVE_SHOP_CATEGORY = 63;
-  private static final int METHODID_ADD_FREIGHT_TEMPLATE = 64;
-  private static final int METHODID_GET_FREIGHT_TEMPLATE = 65;
-  private static final int METHODID_UPDATE_FREIGHT_TEMPLATE = 66;
-  private static final int METHODID_DELETE_FREIGHT_TEMPLATE = 67;
-  private static final int METHODID_LIST_FREIGHT_TEMPLATE = 68;
-  private static final int METHODID_LIST_QUALIFICATION = 69;
-  private static final int METHODID_GET_MALL_INDEX = 70;
-  private static final int METHODID_CREATE_CATEGORY = 71;
-  private static final int METHODID_GET_CATEGORY = 72;
-  private static final int METHODID_UPDATE_CATEGORY = 73;
-  private static final int METHODID_LIST_CATEGORY = 74;
-  private static final int METHODID_DELETE_CATEGORY = 75;
-  private static final int METHODID_LIST_CATEGORY_QUALIFICATION = 76;
-  private static final int METHODID_CREATE_PRODUCT = 77;
-  private static final int METHODID_GET_PRODUCT = 78;
-  private static final int METHODID_UPDATE_PRODUCT = 79;
-  private static final int METHODID_LIST_PRODUCT = 80;
-  private static final int METHODID_LIST_PRODUCT_BY_IDS = 81;
-  private static final int METHODID_DELETE_PRODUCT = 82;
-  private static final int METHODID_UPLOAD_MULTI_IMAGE = 83;
-  private static final int METHODID_DELETE_IMAGE_BY_ID = 84;
-  private static final int METHODID_BIND_ATTRIBUTE = 85;
-  private static final int METHODID_PUBLISH_PRODUCT = 86;
-  private static final int METHODID_OFF_SHELF_PRODUCT_IN_BATCHES = 87;
-  private static final int METHODID_DELETE_PRODUCT_IN_BATCHES = 88;
-  private static final int METHODID_CHANGE_PRODUCTS_STATE = 89;
-  private static final int METHODID_SAVE_PRODUCT_IMAGE_INFO = 90;
-  private static final int METHODID_CREATE_SKU = 91;
-  private static final int METHODID_GET_SKU = 92;
-  private static final int METHODID_UPDATE_SKU = 93;
-  private static final int METHODID_LIST_SKU = 94;
-  private static final int METHODID_DELETE_SKU = 95;
-  private static final int METHODID_CREATE_ATTRIBUTE = 96;
-  private static final int METHODID_GET_ATTRIBUTE = 97;
-  private static final int METHODID_LIST_ATTRIBUTE = 98;
-  private static final int METHODID_DELETE_ATTRIBUTE = 99;
-  private static final int METHODID_ADD_ATTRIBUTE_VALUE = 100;
-  private static final int METHODID_DELETE_ATTRIBUTE_VALUE = 101;
-  private static final int METHODID_CREATE_ORDER = 102;
-  private static final int METHODID_GET_ORDER = 103;
-  private static final int METHODID_UPDATE_ORDER = 104;
-  private static final int METHODID_LIST_ORDER = 105;
-  private static final int METHODID_DELETE_ORDER = 106;
-  private static final int METHODID_SHIP_GOODS = 107;
-  private static final int METHODID_CONFIRM_RECEIPT_GOODS = 108;
-  private static final int METHODID_GET_ORDER_STATUS = 109;
-  private static final int METHODID_CANCEL_ORDER = 110;
-  private static final int METHODID_SHIP_GOODS_IN_BATCHES = 111;
-  private static final int METHODID_FREE_SHIPPING_IN_BATCHES = 112;
-  private static final int METHODID_LIST_SHOP_SUMMARY = 113;
-  private static final int METHODID_LIST_SHOP_BY_SELLER_ID = 114;
-  private static final int METHODID_CREATE_CART = 115;
-  private static final int METHODID_GET_CART = 116;
-  private static final int METHODID_UPDATE_CART = 117;
-  private static final int METHODID_DELETE_CART = 118;
-  private static final int METHODID_CREATE_SHOP_BILL = 119;
-  private static final int METHODID_LIST_SHOP_BILL = 120;
-  private static final int METHODID_SETTLE_SHOP_BILL = 121;
-  private static final int METHODID_GET_SHOP_BILL_DETAIL = 122;
-  private static final int METHODID_SHOP_SALES_STATISTICS = 123;
-  private static final int METHODID_SHOP_SETTLED_AMOUNT = 124;
-  private static final int METHODID_SET_SETTLEMENT_CYCLE = 125;
-  private static final int METHODID_GET_SETTLEMENT_CYCLE = 126;
-  private static final int METHODID_UPLOAD_ATTACHMENT = 127;
-  private static final int METHODID_SAVE_ATTACHMENT = 128;
-  private static final int METHODID_LIST_ATTACHMENT = 129;
-  private static final int METHODID_DELETE_ATTACHMENT = 130;
-  private static final int METHODID_CREATE_SELLER = 131;
-  private static final int METHODID_CREATE_PAYMENT = 132;
-  private static final int METHODID_GET_PAYMENT = 133;
-  private static final int METHODID_UPDATE_PAYMENT = 134;
-  private static final int METHODID_DELETE_PAYMENT = 135;
-  private static final int METHODID_WECHAT_PAYMENT_NOTIFY = 136;
-  private static final int METHODID_CREATE_CONFIG = 137;
-  private static final int METHODID_UPDATE_CONFIG = 138;
-  private static final int METHODID_DELETE_CONFIG = 139;
-  private static final int METHODID_GET_CONFIG = 140;
-  private static final int METHODID_GET_STS = 141;
-  private static final int METHODID_GENERATE_WEBOFFICE_TOKEN = 142;
-  private static final int METHODID_REFRESH_WEBOFFICE_TOKEN = 143;
-  private static final int METHODID_LIST_TENANT_ORG = 144;
-  private static final int METHODID_GET_ADMIN_TENANT = 145;
-  private static final int METHODID_LIST_ADMIN_USER = 146;
-  private static final int METHODID_CREATE_ADMIN_USER = 147;
-  private static final int METHODID_UPDATE_ADMIN_USER = 148;
-  private static final int METHODID_DELETE_ADMIN_USER = 149;
-  private static final int METHODID_WX_PREPAY = 150;
-  private static final int METHODID_CLOSE_ORDER = 151;
-  private static final int METHODID_QUERY_ORDER_BY_ID = 152;
-  private static final int METHODID_QUERY_ORDER_BY_OUT_TRADE = 153;
-  private static final int METHODID_ADD_VCURRENCY = 154;
-  private static final int METHODID_RECHARGE_CURRENCY = 155;
-  private static final int METHODID_RECHARGE_CURRENCY_IN_BATCHES = 156;
-  private static final int METHODID_GET_VCURRENCY = 157;
-  private static final int METHODID_LIST_VCURRENCY = 158;
-  private static final int METHODID_CANCEL_RECHARGE = 159;
-  private static final int METHODID_LIST_ACCOUNT_OPERATION = 160;
-  private static final int METHODID_CREATE_ROOM = 161;
-  private static final int METHODID_GET_ROOM = 162;
-  private static final int METHODID_UPDATE_ROOM = 163;
-  private static final int METHODID_LIST_ROOM = 164;
-  private static final int METHODID_DELETE_ROOM = 165;
-  private static final int METHODID_LIST_FINISHED_ROOM = 166;
-  private static final int METHODID_GET_FINISHED_ROOM = 167;
-  private static final int METHODID_RECORD = 168;
-  private static final int METHODID_CREATE_LIVE_USER_TOKEN = 169;
-  private static final int METHODID_CREATE_NEW_LIVE_USER_TOKEN = 170;
-  private static final int METHODID_USER_ENTER_ROOM = 171;
-  private static final int METHODID_USER_EXIT_ROOM = 172;
-  private static final int METHODID_LIST_ACTIVE_ROOM_USER = 173;
-  private static final int METHODID_LIVE_SSE = 174;
-  private static final int METHODID_CLOSE_SHOP_ALL_LIVE = 175;
-  private static final int METHODID_UPDATE_LIVE_COMMENT_COUNT = 176;
-  private static final int METHODID_CREATE_LIVE_PLAN = 177;
-  private static final int METHODID_GET_LIVE_PLAN = 178;
-  private static final int METHODID_UPDATE_LIVE_PLAN = 179;
-  private static final int METHODID_LIST_LIVE_PLAN = 180;
-  private static final int METHODID_DELETE_LIVE_PLAN = 181;
-  private static final int METHODID_CREATE_LIVE_PLAN_PRODUCT = 182;
-  private static final int METHODID_UPDATE_LIVE_PLAN_PRODUCT = 183;
-  private static final int METHODID_LIST_LIVE_PLAN_PRODUCT = 184;
-  private static final int METHODID_DELETE_LIVE_PLAN_PRODUCT = 185;
-  private static final int METHODID_LOAD_LIVE_PLAN_PRODUCT = 186;
-  private static final int METHODID_UPDATE_LIVE_PRODUCT_STATUS = 187;
-  private static final int METHODID_LIST_LIVE_PRODUCT_STATUS = 188;
-  private static final int METHODID_DELETE_LIVE_PRODUCT_STATUS = 189;
-  private static final int METHODID_CREATE_LIVE_PRODUCT_STATUS = 190;
-  private static final int METHODID_GET_LIVING_PRODUCT_STATUS = 191;
-  private static final int METHODID_UPDATE_LIVE_PRODUCT_INTRODUCT_STATUS = 192;
-  private static final int METHODID_CREATE_LIVE_TEXT = 193;
-  private static final int METHODID_UPDATE_LIVE_TEXT = 194;
-  private static final int METHODID_LIST_LIVE_TEXT = 195;
-  private static final int METHODID_GET_LIVE_TEXT = 196;
-  private static final int METHODID_DELETE_LIVE_TEXTS = 197;
-  private static final int METHODID_TEACHER_LIST_STUDENT_SHORT_VIDEO_TEXT = 198;
-  private static final int METHODID_GET_LIVE_CHART_DATA = 199;
-  private static final int METHODID_GET_EVALUATE_SELECTOR = 200;
-  private static final int METHODID_LIST_PERSONAL_EVALUATE = 201;
-  private static final int METHODID_GET_EVALUATE_DETAIL = 202;
-  private static final int METHODID_SUBMIT_EVALUATE = 203;
-  private static final int METHODID_LIST_UNEVALUATED_ROOM = 204;
-  private static final int METHODID_LIST_STUDENT_EVALUATIONS = 205;
-  private static final int METHODID_IGNORE_EVALUATION = 206;
-  private static final int METHODID_GET_RANK = 207;
-  private static final int METHODID_RECORD_LIVE_CALLBACK = 208;
-  private static final int METHODID_VIDEO_TO_TEXT_CALLBACK = 209;
-  private static final int METHODID_LIVE_STREAM_CALLBACK = 210;
-  private static final int METHODID_REGENERATION_AI_FEEDBACK = 211;
-  private static final int METHODID_SUBMIT_USER_ATTITUDE_FOR_AI_RESULT = 212;
-  private static final int METHODID_PREHEAT_PRODUCT = 213;
-  private static final int METHODID_PUBLIC_PRICE = 214;
-  private static final int METHODID_LIST_TENANT_SYSTEM = 215;
-  private static final int METHODID_CREATE_TENANT = 216;
-  private static final int METHODID_GET_TENANT = 217;
-  private static final int METHODID_UPDATE_TENANT = 218;
-  private static final int METHODID_DELETE_TENANT = 219;
-  private static final int METHODID_LIST_TENANT = 220;
-  private static final int METHODID_GET_TENANT_ORG = 221;
-  private static final int METHODID_ENTER_TENANT = 222;
-  private static final int METHODID_EXIT_TENANT = 223;
-  private static final int METHODID_IS_ENTER_TENANT = 224;
-  private static final int METHODID_INIT_TENANT = 225;
-  private static final int METHODID_CREATE_TENANT_COURSE = 226;
-  private static final int METHODID_LIST_TENANT_COURSE = 227;
-  private static final int METHODID_CREATE_TENANT_DEPT = 228;
-  private static final int METHODID_UPDATE_TENANT_DEPT = 229;
-  private static final int METHODID_DELETE_TENANT_DEPT = 230;
-  private static final int METHODID_GET_TENANT_DEPT = 231;
-  private static final int METHODID_GET_TENANT_DEPT_TYPE = 232;
-  private static final int METHODID_LIST_TENANT_DEPT = 233;
-  private static final int METHODID_CREATE_TENANT_USER = 234;
-  private static final int METHODID_DELETE_TENANT_USER = 235;
-  private static final int METHODID_UPDATE_TENANT_USER = 236;
-  private static final int METHODID_GET_TENANT_USER = 237;
-  private static final int METHODID_LIST_TENANT_USER = 238;
-  private static final int METHODID_LIST_TENANT_STUDENT = 239;
-  private static final int METHODID_UPDATE_TENANT_USER_PASSWORD = 240;
-  private static final int METHODID_LIST_TEACHER_CLASS = 241;
-  private static final int METHODID_UPDATE_TENANT_CONFIG = 242;
-  private static final int METHODID_LIST_TENANT_CONFIG = 243;
-  private static final int METHODID_CREATE_SHORT_VIDEO = 244;
-  private static final int METHODID_STAGE_SHORT_VIDEO = 245;
-  private static final int METHODID_LIST_MY_SHORT_VIDEO = 246;
-  private static final int METHODID_LIST_MY_STAGE_VIDEO = 247;
-  private static final int METHODID_LIST_MY_LIKE_VIDEO = 248;
-  private static final int METHODID_LIST_MY_FAVORITE_VIDEO = 249;
-  private static final int METHODID_GET_SHORT_VIDEO = 250;
-  private static final int METHODID_UPDATE_SHORT_VIDEO = 251;
-  private static final int METHODID_DELETE_SHORT_VIDEO = 252;
-  private static final int METHODID_GET_STAGE_VIDEO = 253;
-  private static final int METHODID_DELETE_STAGE_VIDEO = 254;
-  private static final int METHODID_UPDATE_STAGE_VIDEO = 255;
-  private static final int METHODID_MANAGEMENT_LIST_SHORT_VIDEO = 256;
-  private static final int METHODID_MANAGEMENT_CENSOR_SHORT_VIDEO = 257;
-  private static final int METHODID_MANAGEMENT_DELETE_SHORT_VIDEO = 258;
-  private static final int METHODID_LIST_SHORT_VIDEO = 259;
-  private static final int METHODID_LIKE_SHORT_VIDEO = 260;
-  private static final int METHODID_FAVORITE_SHORT_VIDEO = 261;
-  private static final int METHODID_CREATE_SHORT_VIDEO_COMMENT = 262;
-  private static final int METHODID_DELETE_SHORT_VIDEO_COMMENT = 263;
-  private static final int METHODID_LIST_SHORT_VIDEO_COMMENT = 264;
-  private static final int METHODID_TEACHER_LIST_STUDENT_SHORT_VIDEO = 265;
-  private static final int METHODID_CREATE_COUPON = 266;
-  private static final int METHODID_LIST_COUPON = 267;
-  private static final int METHODID_COUPON_DETAIL = 268;
-  private static final int METHODID_UPDATE_COUPON = 269;
-  private static final int METHODID_DELETE_COUPON = 270;
-  private static final int METHODID_ABOLISH_COUPON = 271;
-  private static final int METHODID_UPDATE_COUPON_DISTRIBUTION_STATUS = 272;
-  private static final int METHODID_CLAIM_COUPON = 273;
-  private static final int METHODID_LIST_MY_COUPON = 274;
-  private static final int METHODID_CREATE_ACTIVITY = 275;
-  private static final int METHODID_LIST_ACTIVITY = 276;
-  private static final int METHODID_ACTIVITY_DETAIL = 277;
-  private static final int METHODID_UPDATE_ACTIVITY = 278;
-  private static final int METHODID_DELETE_ACTIVITY = 279;
-  private static final int METHODID_DISABLE_ACTIVITY = 280;
-  private static final int METHODID_GET_COUPON_AND_INTRODUCING_PRODUCT = 281;
-  private static final int METHODID_CREATE_COURSE_MATERIAL_BOX = 282;
-  private static final int METHODID_UPDATE_COURSE_MATERIAL_BOX = 283;
-  private static final int METHODID_LIST_COURSE_MATERIAL_BOX = 284;
-  private static final int METHODID_DELETE_COURSE_MATERIAL_BOX = 285;
-  private static final int METHODID_UPLOAD_COURSE_MATERIAL = 286;
-  private static final int METHODID_LIST_COURSE_MATERIAL = 287;
-  private static final int METHODID_DELETE_COURSE_MATERIAL = 288;
-  private static final int METHODID_GET_COURSE_TYPE_TREE = 289;
-  private static final int METHODID_GET_COURSE_TYPE_LIST = 290;
-  private static final int METHODID_GET_COURSE_MODULE_CODE = 291;
-  private static final int METHODID_GET_COURSE_CHAPTER_CODE = 292;
-  private static final int METHODID_CREATE_COURSE_MODULE = 293;
-  private static final int METHODID_GET_COURSE_MODULE = 294;
-  private static final int METHODID_UPDATE_COURSE_MODULE = 295;
-  private static final int METHODID_DELETE_COURSE_MODULE = 296;
-  private static final int METHODID_LIST_COURSE_MODULE = 297;
-  private static final int METHODID_LIST_LATEST_COURSE = 298;
-  private static final int METHODID_LIST_HOTTEST_COURSE = 299;
-  private static final int METHODID_CREATE_CM_COURSE = 300;
-  private static final int METHODID_PREVIEW_CM_COURSE = 301;
-  private static final int METHODID_CREATE_NM_COURSE_RESOURCE = 302;
-  private static final int METHODID_CREATE_NM_COURSE_CHAPTER = 303;
-  private static final int METHODID_CREATE_NM_COURSE = 304;
-  private static final int METHODID_UPDATE_NM_COURSE = 305;
-  private static final int METHODID_LIST_NM_COURSE = 306;
-  private static final int METHODID_NM_COURSE_DETAIL = 307;
-  private static final int METHODID_DELETE_NM_COURSE = 308;
-  private static final int METHODID_CREATE_COURSE = 309;
-  private static final int METHODID_GET_COURSE = 310;
-  private static final int METHODID_UPDATE_COURSE = 311;
-  private static final int METHODID_UPDATE_COURSE_RECOMMEND_STAR = 312;
-  private static final int METHODID_DELETE_COURSE = 313;
-  private static final int METHODID_LIST_COURSE = 314;
-  private static final int METHODID_CREATE_KNOWLEDGE_GRAPH = 315;
-  private static final int METHODID_GET_KNOWLEDGE_GRAPH = 316;
-  private static final int METHODID_GET_KNOWLEDGE_GRAPH_NODE = 317;
-  private static final int METHODID_GET_COURSE_IDS = 318;
-  private static final int METHODID_ENROLL_COURSE = 319;
-  private static final int METHODID_DELETE_MY_COURSE = 320;
-  private static final int METHODID_UPDATE_COURSE_PROGRESS = 321;
-  private static final int METHODID_REPORT_COURSE_PROGRESS = 322;
-  private static final int METHODID_LIST_MY_COURSE = 323;
-  private static final int METHODID_FAVORITE_LESSON = 324;
-  private static final int METHODID_LIST_MY_FAVORITE_LESSON = 325;
-  private static final int METHODID_PROGRESS_STAT_OVERVIEW = 326;
-  private static final int METHODID_LIST_PROGRESS_CLASS_STUDENT = 327;
-  private static final int METHODID_LIST_CLASS_COURSE_PROGRESS = 328;
-  private static final int METHODID_LIST_STUDENT_LESSON_PROGRESS = 329;
-  private static final int METHODID_LIST_TEACHING_PLAN = 330;
-  private static final int METHODID_CREATE_TEACHING_PLAN = 331;
-  private static final int METHODID_UPDATE_TEACHING_PLAN = 332;
-  private static final int METHODID_DELETE_TEACHING_PLAN = 333;
-  private static final int METHODID_UPDATE_TEACHING_COURSE_PROGRESS = 334;
-  private static final int METHODID_LIST_TEACHING_TASK = 335;
-  private static final int METHODID_CREATE_TEACHING_TASK = 336;
-  private static final int METHODID_DELETE_TEACHING_TASK = 337;
-  private static final int METHODID_CREATE_EDU_SCHEME = 338;
-  private static final int METHODID_UPDATE_EDU_SCHEME = 339;
-  private static final int METHODID_LIST_EDU_SCHEME = 340;
-  private static final int METHODID_EDU_SCHEME_DETAIL = 341;
-  private static final int METHODID_DELETE_EDU_SCHEME = 342;
-  private static final int METHODID_DISTRIBUTE_EDU_SCHEME = 343;
-  private static final int METHODID_GET_EDU_SCHEME_LIKE_COURSE = 344;
-  private static final int METHODID_LIST_SCHOOL_DOC = 345;
-  private static final int METHODID_CREATE_SCHOOL_DOC = 346;
-  private static final int METHODID_UPDATE_SCHOOL_DOC = 347;
-  private static final int METHODID_DELETE_SCHOOL_DOC = 348;
-  private static final int METHODID_FAVORITE_SCHOOL_DOC = 349;
-  private static final int METHODID_LIST_MY_FAVORITE_SCHOOL_DOC = 350;
-  private static final int METHODID_DOWNLOAD_SCHOOL_DOC = 351;
-  private static final int METHODID_LIST_REGION = 352;
-  private static final int METHODID_LIST_POLICY_DOC_PROVINCE = 353;
-  private static final int METHODID_CREATE_MY_DOC_FOLDER = 354;
-  private static final int METHODID_RENAME_MY_DOC_FOLDER = 355;
-  private static final int METHODID_DELETE_MY_DOC_FOLDER = 356;
-  private static final int METHODID_LIST_MY_DOC_FOLDER = 357;
-  private static final int METHODID_LIST_MY_DOC = 358;
-  private static final int METHODID_LIST_ALL_MY_DOC = 359;
-  private static final int METHODID_MOVE_OUT_MY_DOC = 360;
-  private static final int METHODID_UPDATE_MY_DOC_PINNED = 361;
-  private static final int METHODID_DELETE_MY_DOC = 362;
-  private static final int METHODID_DOWNLOAD_MY_DOC = 363;
-  private static final int METHODID_GET_MY_DOC_QUOTA = 364;
-  private static final int METHODID_UPLOAD_FILE = 365;
-  private static final int METHODID_GET_ANDROID_QRCODE = 366;
-  private static final int METHODID_CREATE_JOB = 367;
-  private static final int METHODID_UPDATE_JOB = 368;
-  private static final int METHODID_DELETE_JOB = 369;
-  private static final int METHODID_LIST_JOB = 370;
-  private static final int METHODID_GET_SCHOO_LIVE_CHART = 371;
-  private static final int METHODID_LIST_SCHOO_LIVE_TRAFFIC = 372;
-  private static final int METHODID_GET_LIVE_ALL_TRAFFIC = 373;
-  private static final int METHODID_GET_SCHOO_LIVE_TRAFFIC = 374;
-  private static final int METHODID_LIST_TENANT_TRAFFIC_CONFIG = 375;
-  private static final int METHODID_UPDATE_TENANT_TRAFFIC_CONFIG = 376;
-  private static final int METHODID_LIST_TRAFFIC_WARNING = 377;
-  private static final int METHODID_DELETE_TRAFFIC_WARNING = 378;
-  private static final int METHODID_CREATE_LIVE_CONTROL = 379;
-  private static final int METHODID_UPDATE_LIVE_CONTROL = 380;
-  private static final int METHODID_LIST_LIVE_CONTROL = 381;
-  private static final int METHODID_DELETE_LIVE_CONTROL = 382;
-  private static final int METHODID_CREATE_QUICK_EVALUATION_STANDARD = 383;
-  private static final int METHODID_UPDATE_QUICK_EVALUATION_STANDARD = 384;
-  private static final int METHODID_DELETE_QUICK_EVALUATION_STANDARD = 385;
-  private static final int METHODID_LIST_QUICK_EVALUATION_STANDARD = 386;
-  private static final int METHODID_GET_LIVE_REPLAY = 387;
-  private static final int METHODID_CREATE_QUICK_EVALUATION_REPORT = 388;
-  private static final int METHODID_LIST_QUICK_EVALUATION_REPORT = 389;
-  private static final int METHODID_GET_QUICK_EVALUATION_REPORT = 390;
-  private static final int METHODID_GET_QUICK_EVALUATION_TOTAL_REPORT = 391;
-  private static final int METHODID_DELETE_QUICK_EVALUATION_REPORT = 392;
-  private static final int METHODID_GET_QUICK_EVALUATION_DETAIL = 393;
-  private static final int METHODID_GET_TENANT_TRAFFIC_TOTAL_REPORT = 394;
-  private static final int METHODID_CREATE_VERSION_LOG = 395;
-  private static final int METHODID_UPDATE_VERSION_LOG = 396;
-  private static final int METHODID_LIST_VERSION_LOG = 397;
-  private static final int METHODID_DELETE_VERSION_LOG = 398;
-  private static final int METHODID_GET_LATEST_VERSION = 399;
-  private static final int METHODID_GET_TASK_CONFIG = 400;
-  private static final int METHODID_CREATE_SYSTEM_TASK = 401;
-  private static final int METHODID_LIST_SYSTEM_TASK = 402;
-  private static final int METHODID_GET_SYSTEM_TASK = 403;
-  private static final int METHODID_UPDATE_SYSTEM_TASK = 404;
-  private static final int METHODID_DELETE_SYSTEM_TASK = 405;
-  private static final int METHODID_CREATE_TEACHER_TASK_TEMPLATE = 406;
-  private static final int METHODID_UPDATE_TEACHER_TASK_TEMPLATE = 407;
-  private static final int METHODID_LIST_TEACHER_TASK_TEMPLATE = 408;
-  private static final int METHODID_GET_TEACHER_TASK_TEMPLATE = 409;
-  private static final int METHODID_DELETE_TEACHER_TASK_TEMPLATE = 410;
-  private static final int METHODID_CREATE_TEACHER_TASK = 411;
-  private static final int METHODID_UPDATE_TEACHER_TASK = 412;
-  private static final int METHODID_LIST_TEACHER_TASK = 413;
-  private static final int METHODID_GET_TEACHER_TASK = 414;
-  private static final int METHODID_GET_TEACHER_TASK_PROGRESS = 415;
-  private static final int METHODID_DELETE_TEACHER_TASK = 416;
-  private static final int METHODID_TEACHER_TASK_STATS = 417;
-  private static final int METHODID_TEACHER_TASK_STUDENTS = 418;
-  private static final int METHODID_COUNT_CLASS_SUBMIT = 419;
-  private static final int METHODID_COUNT_CLASS_SUBMIT_LIST = 420;
-  private static final int METHODID_COUNT_POSITIVE_LIST = 421;
-  private static final int METHODID_COUNT_POTENTIAL_LIST = 422;
-  private static final int METHODID_COUNT_SUBMIT_LIST = 423;
-  private static final int METHODID_COUNT_CLASS_PASS = 424;
-  private static final int METHODID_COUNT_CLASS_PASS_LIST = 425;
-  private static final int METHODID_COUNT_SUPER_STUDENT_LIST = 426;
-  private static final int METHODID_COUNT_LAGGING_STUDENT_LIST = 427;
-  private static final int METHODID_COUNT_PASS_LIST = 428;
-  private static final int METHODID_COUNT_HISTORY_TASK = 429;
-  private static final int METHODID_LIST_STUDENT_TASK = 430;
-  private static final int METHODID_SUBMIT_STUDENT_TASK = 431;
-  private static final int METHODID_GET_STUDENT_TASK = 432;
-  private static final int METHODID_TEACHER_LIST_STUDENT_TASK = 433;
-  private static final int METHODID_TEACHER_EVALUATE_STUDENT_TASK = 434;
-  private static final int METHODID_STUDENT_TASK_STATS = 435;
-  private static final int METHODID_STUDENT_TASK_EVALUATE_STATS = 436;
-  private static final int METHODID_START_STUDENT_TASK_TIME = 437;
-  private static final int METHODID_DOWNLOAD_TEACHER_TASK = 438;
-  private static final int METHODID_LIST_NOTIFICATION = 439;
-  private static final int METHODID_COUNT_NOTIFICATION = 440;
-  private static final int METHODID_READ_NOTIFICATION = 441;
-  private static final int METHODID_TEST_NOTIFICATION = 442;
-  private static final int METHODID_DELETE_NOTIFICATION = 443;
-  private static final int METHODID_LIST_USER_MAJOR_AND_CLASS = 444;
-  private static final int METHODID_GET_AGGREGATION_LIVE_URL = 445;
-  private static final int METHODID_GET_LIVE_BOARD_DATA = 446;
-  private static final int METHODID_GET_LIVE_BOARD_COMMENTS = 447;
-  private static final int METHODID_LIST_BOARD_LIVING_USER = 448;
-  private static final int METHODID_CLOSE_CASTER = 449;
-  private static final int METHODID_CREATE_ARTICLE_CREATION = 450;
-  private static final int METHODID_CREATE_MODIFIED_ARTICLE_CREATION = 451;
-  private static final int METHODID_GET_ARTICLE_DETAIL = 452;
-  private static final int METHODID_LIST_MY_ARTICLE_CREATION = 453;
-  private static final int METHODID_CREATE_ARTICLE_CREATION_DRAFT = 454;
-  private static final int METHODID_LIST_MY_DRAFT_ARTICLE_CREATION = 455;
-  private static final int METHODID_DRAFT_ARTICLE_CREATION_DETAIL = 456;
-  private static final int METHODID_DELETE_DRAFT_ARTICLE_CREATION = 457;
-  private static final int METHODID_ARTICLE_CREATION_STATISTICS = 458;
-  private static final int METHODID_GET_EXAMPLE_ARTICLE = 459;
-  private static final int METHODID_GET_EVALUATION_STANDARD = 460;
-  private static final int METHODID_CREATE_EVALUATION_CONFIG = 461;
-  private static final int METHODID_LIST_EVALUATION_CONFIG = 462;
-  private static final int METHODID_BATCH_EVALUATE_ARTICLE_CREATION = 463;
-  private static final int METHODID_LIST_STUDENT_ARTICLE_CREATION = 464;
-  private static final int METHODID_STUDENT_ARTICLE_CREATION_EVALUATION_DETAIL = 465;
-  private static final int METHODID_CORRECT_SENTENCE = 466;
-  private static final int METHODID_GEN_ARTICLE_AI_EVALUATION = 467;
-  private static final int METHODID_GET_ARTICLE_AI_EVALUATION = 468;
-  private static final int METHODID_ARTICLE_AI_CHAT = 469;
-  private static final int METHODID_GET_CHAT_CONFIG = 470;
-  private static final int METHODID_UPDATE_MODEL_PRICE = 471;
-  private static final int METHODID_UPDATE_ARTICLE_CREATION_TENANT_COURSE = 472;
-  private static final int METHODID_GET_ARTICLE_CREATION_TENANT = 473;
-  private static final int METHODID_LIST_ARTICLE_CREATION_TENANT = 474;
-  private static final int METHODID_LIST_ARTICLE_CREATION_TENANT_COST = 475;
-  private static final int METHODID_GET_ARTICLE_CREATION_TENANT_COST = 476;
-  private static final int METHODID_GET_SUB_TOPIC_AI_RESULT = 477;
-  private static final int METHODID_CALC_ARTICLE_CREATION_TENANT = 478;
-  private static final int METHODID_INIT_ARTICLE_CREATION_TENANT = 479;
-  private static final int METHODID_CREATE_DIGITAL_VIDEO = 480;
-  private static final int METHODID_LIST_DIGITAL_VIDEO = 481;
-  private static final int METHODID_GET_DIGITAL_VIDEO = 482;
-  private static final int METHODID_LIST_DIGITAL_CODE = 483;
-  private static final int METHODID_DELETE_DIGITAL_VIDEO = 484;
-  private static final int METHODID_LIST_DIGITAL_AVATAR = 485;
-  private static final int METHODID_SUBMIT_APPROVAL_FLOW = 486;
-  private static final int METHODID_APPROVE_FLOW = 487;
-  private static final int METHODID_LIST_APPROVAL_FLOW = 488;
-  private static final int METHODID_GET_APPROVAL_FLOW_DETAIL = 489;
+  private static final int METHODID_RESET_PASSWORD = 15;
+  private static final int METHODID_UPDATE_USER = 16;
+  private static final int METHODID_UPDATE_PHONE = 17;
+  private static final int METHODID_GET_USER_MAJOR = 18;
+  private static final int METHODID_UPDATE_USER_TENANT = 19;
+  private static final int METHODID_LIST_USER = 20;
+  private static final int METHODID_USER_BIND_WECHAT = 21;
+  private static final int METHODID_USER_UNBIND_WECHAT = 22;
+  private static final int METHODID_FOLLOW_USER = 23;
+  private static final int METHODID_LIST_MY_FOLLOWING = 24;
+  private static final int METHODID_LIST_MY_FOLLOWER = 25;
+  private static final int METHODID_LIST_MY_FRIEND = 26;
+  private static final int METHODID_GET_MY_SOCIAL_SUMMARY = 27;
+  private static final int METHODID_GET_USER_PAGE_PERMISSION = 28;
+  private static final int METHODID_CREATE_ROLE_PAGE_PERMISSION = 29;
+  private static final int METHODID_UPDATE_ROLE_PAGE_PERMISSION = 30;
+  private static final int METHODID_GET_ROLE_PAGE_PERMISSION = 31;
+  private static final int METHODID_ADD_ADDRESS = 32;
+  private static final int METHODID_DELETE_ADDRESS = 33;
+  private static final int METHODID_UPDATE_ADDRESS = 34;
+  private static final int METHODID_GET_ADDRESS = 35;
+  private static final int METHODID_LIST_ADDRESS = 36;
+  private static final int METHODID_LIST_USER_BY_ROLE = 37;
+  private static final int METHODID_LIST_PERMISSION = 38;
+  private static final int METHODID_LIST_ROLE = 39;
+  private static final int METHODID_GIVE_ROLE_PERMISSION = 40;
+  private static final int METHODID_REMOVE_ROLE_PERMISSION = 41;
+  private static final int METHODID_CREATE_ROLE = 42;
+  private static final int METHODID_DELETE_ROLE = 43;
+  private static final int METHODID_LIST_RESOURCE = 44;
+  private static final int METHODID_GET_ROLE_TYPE = 45;
+  private static final int METHODID_GET_ROLE_TEMPLATE = 46;
+  private static final int METHODID_UPDATE_ROLE_TEMPLATE = 47;
+  private static final int METHODID_CREATE_SHOP = 48;
+  private static final int METHODID_GET_SHOP = 49;
+  private static final int METHODID_UPDATE_SHOP = 50;
+  private static final int METHODID_LIST_SHOP = 51;
+  private static final int METHODID_DELETE_SHOP = 52;
+  private static final int METHODID_REOPEN_SHOP = 53;
+  private static final int METHODID_LIST_OPERATION_METRICS = 54;
+  private static final int METHODID_UPDATE_SHOP_MANAGER = 55;
+  private static final int METHODID_UPDATE_SHOP_STATUS = 56;
+  private static final int METHODID_GET_SHOP_BUSINESS_DATA = 57;
+  private static final int METHODID_ADD_SHOP_ACCESS = 58;
+  private static final int METHODID_REMOVE_SHOP_ACCESS = 59;
+  private static final int METHODID_VERIFY_FIELD = 60;
+  private static final int METHODID_LIST_SHOP_ACCESS = 61;
+  private static final int METHODID_ADD_SHOP_CATEGORY = 62;
+  private static final int METHODID_GET_SHOP_CATEGORY = 63;
+  private static final int METHODID_REMOVE_SHOP_CATEGORY = 64;
+  private static final int METHODID_ADD_FREIGHT_TEMPLATE = 65;
+  private static final int METHODID_GET_FREIGHT_TEMPLATE = 66;
+  private static final int METHODID_UPDATE_FREIGHT_TEMPLATE = 67;
+  private static final int METHODID_DELETE_FREIGHT_TEMPLATE = 68;
+  private static final int METHODID_LIST_FREIGHT_TEMPLATE = 69;
+  private static final int METHODID_LIST_QUALIFICATION = 70;
+  private static final int METHODID_GET_MALL_INDEX = 71;
+  private static final int METHODID_CREATE_CATEGORY = 72;
+  private static final int METHODID_GET_CATEGORY = 73;
+  private static final int METHODID_UPDATE_CATEGORY = 74;
+  private static final int METHODID_LIST_CATEGORY = 75;
+  private static final int METHODID_DELETE_CATEGORY = 76;
+  private static final int METHODID_LIST_CATEGORY_QUALIFICATION = 77;
+  private static final int METHODID_CREATE_PRODUCT = 78;
+  private static final int METHODID_GET_PRODUCT = 79;
+  private static final int METHODID_UPDATE_PRODUCT = 80;
+  private static final int METHODID_LIST_PRODUCT = 81;
+  private static final int METHODID_LIST_PRODUCT_BY_IDS = 82;
+  private static final int METHODID_DELETE_PRODUCT = 83;
+  private static final int METHODID_UPLOAD_MULTI_IMAGE = 84;
+  private static final int METHODID_DELETE_IMAGE_BY_ID = 85;
+  private static final int METHODID_BIND_ATTRIBUTE = 86;
+  private static final int METHODID_PUBLISH_PRODUCT = 87;
+  private static final int METHODID_OFF_SHELF_PRODUCT_IN_BATCHES = 88;
+  private static final int METHODID_DELETE_PRODUCT_IN_BATCHES = 89;
+  private static final int METHODID_CHANGE_PRODUCTS_STATE = 90;
+  private static final int METHODID_SAVE_PRODUCT_IMAGE_INFO = 91;
+  private static final int METHODID_CREATE_SKU = 92;
+  private static final int METHODID_GET_SKU = 93;
+  private static final int METHODID_UPDATE_SKU = 94;
+  private static final int METHODID_LIST_SKU = 95;
+  private static final int METHODID_DELETE_SKU = 96;
+  private static final int METHODID_CREATE_ATTRIBUTE = 97;
+  private static final int METHODID_GET_ATTRIBUTE = 98;
+  private static final int METHODID_LIST_ATTRIBUTE = 99;
+  private static final int METHODID_DELETE_ATTRIBUTE = 100;
+  private static final int METHODID_ADD_ATTRIBUTE_VALUE = 101;
+  private static final int METHODID_DELETE_ATTRIBUTE_VALUE = 102;
+  private static final int METHODID_CREATE_ORDER = 103;
+  private static final int METHODID_GET_ORDER = 104;
+  private static final int METHODID_UPDATE_ORDER = 105;
+  private static final int METHODID_LIST_ORDER = 106;
+  private static final int METHODID_DELETE_ORDER = 107;
+  private static final int METHODID_SHIP_GOODS = 108;
+  private static final int METHODID_CONFIRM_RECEIPT_GOODS = 109;
+  private static final int METHODID_GET_ORDER_STATUS = 110;
+  private static final int METHODID_CANCEL_ORDER = 111;
+  private static final int METHODID_SHIP_GOODS_IN_BATCHES = 112;
+  private static final int METHODID_FREE_SHIPPING_IN_BATCHES = 113;
+  private static final int METHODID_LIST_SHOP_SUMMARY = 114;
+  private static final int METHODID_LIST_SHOP_BY_SELLER_ID = 115;
+  private static final int METHODID_CREATE_CART = 116;
+  private static final int METHODID_GET_CART = 117;
+  private static final int METHODID_UPDATE_CART = 118;
+  private static final int METHODID_DELETE_CART = 119;
+  private static final int METHODID_CREATE_SHOP_BILL = 120;
+  private static final int METHODID_LIST_SHOP_BILL = 121;
+  private static final int METHODID_SETTLE_SHOP_BILL = 122;
+  private static final int METHODID_GET_SHOP_BILL_DETAIL = 123;
+  private static final int METHODID_SHOP_SALES_STATISTICS = 124;
+  private static final int METHODID_SHOP_SETTLED_AMOUNT = 125;
+  private static final int METHODID_SET_SETTLEMENT_CYCLE = 126;
+  private static final int METHODID_GET_SETTLEMENT_CYCLE = 127;
+  private static final int METHODID_UPLOAD_ATTACHMENT = 128;
+  private static final int METHODID_SAVE_ATTACHMENT = 129;
+  private static final int METHODID_LIST_ATTACHMENT = 130;
+  private static final int METHODID_DELETE_ATTACHMENT = 131;
+  private static final int METHODID_CREATE_SELLER = 132;
+  private static final int METHODID_CREATE_PAYMENT = 133;
+  private static final int METHODID_GET_PAYMENT = 134;
+  private static final int METHODID_UPDATE_PAYMENT = 135;
+  private static final int METHODID_DELETE_PAYMENT = 136;
+  private static final int METHODID_WECHAT_PAYMENT_NOTIFY = 137;
+  private static final int METHODID_CREATE_CONFIG = 138;
+  private static final int METHODID_UPDATE_CONFIG = 139;
+  private static final int METHODID_DELETE_CONFIG = 140;
+  private static final int METHODID_GET_CONFIG = 141;
+  private static final int METHODID_GET_STS = 142;
+  private static final int METHODID_GENERATE_WEBOFFICE_TOKEN = 143;
+  private static final int METHODID_REFRESH_WEBOFFICE_TOKEN = 144;
+  private static final int METHODID_LIST_TENANT_ORG = 145;
+  private static final int METHODID_GET_ADMIN_TENANT = 146;
+  private static final int METHODID_LIST_ADMIN_USER = 147;
+  private static final int METHODID_CREATE_ADMIN_USER = 148;
+  private static final int METHODID_UPDATE_ADMIN_USER = 149;
+  private static final int METHODID_DELETE_ADMIN_USER = 150;
+  private static final int METHODID_WX_PREPAY = 151;
+  private static final int METHODID_CLOSE_ORDER = 152;
+  private static final int METHODID_QUERY_ORDER_BY_ID = 153;
+  private static final int METHODID_QUERY_ORDER_BY_OUT_TRADE = 154;
+  private static final int METHODID_ADD_VCURRENCY = 155;
+  private static final int METHODID_RECHARGE_CURRENCY = 156;
+  private static final int METHODID_RECHARGE_CURRENCY_IN_BATCHES = 157;
+  private static final int METHODID_GET_VCURRENCY = 158;
+  private static final int METHODID_LIST_VCURRENCY = 159;
+  private static final int METHODID_CANCEL_RECHARGE = 160;
+  private static final int METHODID_LIST_ACCOUNT_OPERATION = 161;
+  private static final int METHODID_CREATE_ROOM = 162;
+  private static final int METHODID_GET_ROOM = 163;
+  private static final int METHODID_UPDATE_ROOM = 164;
+  private static final int METHODID_LIST_ROOM = 165;
+  private static final int METHODID_DELETE_ROOM = 166;
+  private static final int METHODID_LIST_FINISHED_ROOM = 167;
+  private static final int METHODID_GET_FINISHED_ROOM = 168;
+  private static final int METHODID_RECORD = 169;
+  private static final int METHODID_CREATE_LIVE_USER_TOKEN = 170;
+  private static final int METHODID_CREATE_NEW_LIVE_USER_TOKEN = 171;
+  private static final int METHODID_USER_ENTER_ROOM = 172;
+  private static final int METHODID_USER_EXIT_ROOM = 173;
+  private static final int METHODID_LIST_ACTIVE_ROOM_USER = 174;
+  private static final int METHODID_LIVE_SSE = 175;
+  private static final int METHODID_CLOSE_SHOP_ALL_LIVE = 176;
+  private static final int METHODID_UPDATE_LIVE_COMMENT_COUNT = 177;
+  private static final int METHODID_CREATE_LIVE_PLAN = 178;
+  private static final int METHODID_GET_LIVE_PLAN = 179;
+  private static final int METHODID_UPDATE_LIVE_PLAN = 180;
+  private static final int METHODID_LIST_LIVE_PLAN = 181;
+  private static final int METHODID_DELETE_LIVE_PLAN = 182;
+  private static final int METHODID_CREATE_LIVE_PLAN_PRODUCT = 183;
+  private static final int METHODID_UPDATE_LIVE_PLAN_PRODUCT = 184;
+  private static final int METHODID_LIST_LIVE_PLAN_PRODUCT = 185;
+  private static final int METHODID_DELETE_LIVE_PLAN_PRODUCT = 186;
+  private static final int METHODID_LOAD_LIVE_PLAN_PRODUCT = 187;
+  private static final int METHODID_UPDATE_LIVE_PRODUCT_STATUS = 188;
+  private static final int METHODID_LIST_LIVE_PRODUCT_STATUS = 189;
+  private static final int METHODID_DELETE_LIVE_PRODUCT_STATUS = 190;
+  private static final int METHODID_CREATE_LIVE_PRODUCT_STATUS = 191;
+  private static final int METHODID_GET_LIVING_PRODUCT_STATUS = 192;
+  private static final int METHODID_UPDATE_LIVE_PRODUCT_INTRODUCT_STATUS = 193;
+  private static final int METHODID_CREATE_LIVE_TEXT = 194;
+  private static final int METHODID_UPDATE_LIVE_TEXT = 195;
+  private static final int METHODID_LIST_LIVE_TEXT = 196;
+  private static final int METHODID_GET_LIVE_TEXT = 197;
+  private static final int METHODID_DELETE_LIVE_TEXTS = 198;
+  private static final int METHODID_TEACHER_LIST_STUDENT_SHORT_VIDEO_TEXT = 199;
+  private static final int METHODID_GET_LIVE_CHART_DATA = 200;
+  private static final int METHODID_GET_EVALUATE_SELECTOR = 201;
+  private static final int METHODID_LIST_PERSONAL_EVALUATE = 202;
+  private static final int METHODID_GET_EVALUATE_DETAIL = 203;
+  private static final int METHODID_SUBMIT_EVALUATE = 204;
+  private static final int METHODID_LIST_UNEVALUATED_ROOM = 205;
+  private static final int METHODID_LIST_STUDENT_EVALUATIONS = 206;
+  private static final int METHODID_IGNORE_EVALUATION = 207;
+  private static final int METHODID_GET_RANK = 208;
+  private static final int METHODID_RECORD_LIVE_CALLBACK = 209;
+  private static final int METHODID_VIDEO_TO_TEXT_CALLBACK = 210;
+  private static final int METHODID_LIVE_STREAM_CALLBACK = 211;
+  private static final int METHODID_REGENERATION_AI_FEEDBACK = 212;
+  private static final int METHODID_SUBMIT_USER_ATTITUDE_FOR_AI_RESULT = 213;
+  private static final int METHODID_PREHEAT_PRODUCT = 214;
+  private static final int METHODID_PUBLIC_PRICE = 215;
+  private static final int METHODID_LIST_TENANT_SYSTEM = 216;
+  private static final int METHODID_CREATE_TENANT = 217;
+  private static final int METHODID_GET_TENANT = 218;
+  private static final int METHODID_UPDATE_TENANT = 219;
+  private static final int METHODID_DELETE_TENANT = 220;
+  private static final int METHODID_LIST_TENANT = 221;
+  private static final int METHODID_GET_TENANT_ORG = 222;
+  private static final int METHODID_ENTER_TENANT = 223;
+  private static final int METHODID_EXIT_TENANT = 224;
+  private static final int METHODID_IS_ENTER_TENANT = 225;
+  private static final int METHODID_INIT_TENANT = 226;
+  private static final int METHODID_CREATE_TENANT_COURSE = 227;
+  private static final int METHODID_LIST_TENANT_COURSE = 228;
+  private static final int METHODID_CREATE_TENANT_DEPT = 229;
+  private static final int METHODID_UPDATE_TENANT_DEPT = 230;
+  private static final int METHODID_DELETE_TENANT_DEPT = 231;
+  private static final int METHODID_GET_TENANT_DEPT = 232;
+  private static final int METHODID_GET_TENANT_DEPT_TYPE = 233;
+  private static final int METHODID_LIST_TENANT_DEPT = 234;
+  private static final int METHODID_CREATE_TENANT_USER = 235;
+  private static final int METHODID_DELETE_TENANT_USER = 236;
+  private static final int METHODID_UPDATE_TENANT_USER = 237;
+  private static final int METHODID_GET_TENANT_USER = 238;
+  private static final int METHODID_LIST_TENANT_USER = 239;
+  private static final int METHODID_LIST_TENANT_STUDENT = 240;
+  private static final int METHODID_UPDATE_TENANT_USER_PASSWORD = 241;
+  private static final int METHODID_LIST_TEACHER_CLASS = 242;
+  private static final int METHODID_UPDATE_TENANT_CONFIG = 243;
+  private static final int METHODID_LIST_TENANT_CONFIG = 244;
+  private static final int METHODID_CREATE_SHORT_VIDEO = 245;
+  private static final int METHODID_STAGE_SHORT_VIDEO = 246;
+  private static final int METHODID_LIST_MY_SHORT_VIDEO = 247;
+  private static final int METHODID_LIST_MY_STAGE_VIDEO = 248;
+  private static final int METHODID_LIST_MY_LIKE_VIDEO = 249;
+  private static final int METHODID_LIST_MY_FAVORITE_VIDEO = 250;
+  private static final int METHODID_GET_SHORT_VIDEO = 251;
+  private static final int METHODID_UPDATE_SHORT_VIDEO = 252;
+  private static final int METHODID_DELETE_SHORT_VIDEO = 253;
+  private static final int METHODID_GET_STAGE_VIDEO = 254;
+  private static final int METHODID_DELETE_STAGE_VIDEO = 255;
+  private static final int METHODID_UPDATE_STAGE_VIDEO = 256;
+  private static final int METHODID_MANAGEMENT_LIST_SHORT_VIDEO = 257;
+  private static final int METHODID_MANAGEMENT_CENSOR_SHORT_VIDEO = 258;
+  private static final int METHODID_MANAGEMENT_DELETE_SHORT_VIDEO = 259;
+  private static final int METHODID_LIST_SHORT_VIDEO = 260;
+  private static final int METHODID_LIKE_SHORT_VIDEO = 261;
+  private static final int METHODID_FAVORITE_SHORT_VIDEO = 262;
+  private static final int METHODID_CREATE_SHORT_VIDEO_COMMENT = 263;
+  private static final int METHODID_DELETE_SHORT_VIDEO_COMMENT = 264;
+  private static final int METHODID_LIST_SHORT_VIDEO_COMMENT = 265;
+  private static final int METHODID_TEACHER_LIST_STUDENT_SHORT_VIDEO = 266;
+  private static final int METHODID_CREATE_COUPON = 267;
+  private static final int METHODID_LIST_COUPON = 268;
+  private static final int METHODID_COUPON_DETAIL = 269;
+  private static final int METHODID_UPDATE_COUPON = 270;
+  private static final int METHODID_DELETE_COUPON = 271;
+  private static final int METHODID_ABOLISH_COUPON = 272;
+  private static final int METHODID_UPDATE_COUPON_DISTRIBUTION_STATUS = 273;
+  private static final int METHODID_CLAIM_COUPON = 274;
+  private static final int METHODID_LIST_MY_COUPON = 275;
+  private static final int METHODID_CREATE_ACTIVITY = 276;
+  private static final int METHODID_LIST_ACTIVITY = 277;
+  private static final int METHODID_ACTIVITY_DETAIL = 278;
+  private static final int METHODID_UPDATE_ACTIVITY = 279;
+  private static final int METHODID_DELETE_ACTIVITY = 280;
+  private static final int METHODID_DISABLE_ACTIVITY = 281;
+  private static final int METHODID_GET_COUPON_AND_INTRODUCING_PRODUCT = 282;
+  private static final int METHODID_CREATE_COURSE_MATERIAL_BOX = 283;
+  private static final int METHODID_UPDATE_COURSE_MATERIAL_BOX = 284;
+  private static final int METHODID_LIST_COURSE_MATERIAL_BOX = 285;
+  private static final int METHODID_DELETE_COURSE_MATERIAL_BOX = 286;
+  private static final int METHODID_UPLOAD_COURSE_MATERIAL = 287;
+  private static final int METHODID_LIST_COURSE_MATERIAL = 288;
+  private static final int METHODID_DELETE_COURSE_MATERIAL = 289;
+  private static final int METHODID_GET_COURSE_TYPE_TREE = 290;
+  private static final int METHODID_GET_COURSE_TYPE_LIST = 291;
+  private static final int METHODID_GET_COURSE_MODULE_CODE = 292;
+  private static final int METHODID_GET_COURSE_CHAPTER_CODE = 293;
+  private static final int METHODID_CREATE_COURSE_MODULE = 294;
+  private static final int METHODID_GET_COURSE_MODULE = 295;
+  private static final int METHODID_UPDATE_COURSE_MODULE = 296;
+  private static final int METHODID_DELETE_COURSE_MODULE = 297;
+  private static final int METHODID_LIST_COURSE_MODULE = 298;
+  private static final int METHODID_LIST_LATEST_COURSE = 299;
+  private static final int METHODID_LIST_HOTTEST_COURSE = 300;
+  private static final int METHODID_CREATE_CM_COURSE = 301;
+  private static final int METHODID_PREVIEW_CM_COURSE = 302;
+  private static final int METHODID_CREATE_NM_COURSE_RESOURCE = 303;
+  private static final int METHODID_CREATE_NM_COURSE_CHAPTER = 304;
+  private static final int METHODID_CREATE_NM_COURSE = 305;
+  private static final int METHODID_UPDATE_NM_COURSE = 306;
+  private static final int METHODID_LIST_NM_COURSE = 307;
+  private static final int METHODID_NM_COURSE_DETAIL = 308;
+  private static final int METHODID_DELETE_NM_COURSE = 309;
+  private static final int METHODID_CREATE_COURSE = 310;
+  private static final int METHODID_GET_COURSE = 311;
+  private static final int METHODID_UPDATE_COURSE = 312;
+  private static final int METHODID_UPDATE_COURSE_RECOMMEND_STAR = 313;
+  private static final int METHODID_DELETE_COURSE = 314;
+  private static final int METHODID_LIST_COURSE = 315;
+  private static final int METHODID_CREATE_KNOWLEDGE_GRAPH = 316;
+  private static final int METHODID_GET_KNOWLEDGE_GRAPH = 317;
+  private static final int METHODID_GET_KNOWLEDGE_GRAPH_NODE = 318;
+  private static final int METHODID_GET_COURSE_IDS = 319;
+  private static final int METHODID_ENROLL_COURSE = 320;
+  private static final int METHODID_DELETE_MY_COURSE = 321;
+  private static final int METHODID_UPDATE_COURSE_PROGRESS = 322;
+  private static final int METHODID_REPORT_COURSE_PROGRESS = 323;
+  private static final int METHODID_LIST_MY_COURSE = 324;
+  private static final int METHODID_FAVORITE_LESSON = 325;
+  private static final int METHODID_LIST_MY_FAVORITE_LESSON = 326;
+  private static final int METHODID_PROGRESS_STAT_OVERVIEW = 327;
+  private static final int METHODID_LIST_PROGRESS_CLASS_STUDENT = 328;
+  private static final int METHODID_LIST_CLASS_COURSE_PROGRESS = 329;
+  private static final int METHODID_LIST_STUDENT_LESSON_PROGRESS = 330;
+  private static final int METHODID_LIST_TEACHING_PLAN = 331;
+  private static final int METHODID_CREATE_TEACHING_PLAN = 332;
+  private static final int METHODID_UPDATE_TEACHING_PLAN = 333;
+  private static final int METHODID_DELETE_TEACHING_PLAN = 334;
+  private static final int METHODID_UPDATE_TEACHING_COURSE_PROGRESS = 335;
+  private static final int METHODID_LIST_TEACHING_TASK = 336;
+  private static final int METHODID_CREATE_TEACHING_TASK = 337;
+  private static final int METHODID_DELETE_TEACHING_TASK = 338;
+  private static final int METHODID_CREATE_EDU_SCHEME = 339;
+  private static final int METHODID_UPDATE_EDU_SCHEME = 340;
+  private static final int METHODID_LIST_EDU_SCHEME = 341;
+  private static final int METHODID_EDU_SCHEME_DETAIL = 342;
+  private static final int METHODID_DELETE_EDU_SCHEME = 343;
+  private static final int METHODID_DISTRIBUTE_EDU_SCHEME = 344;
+  private static final int METHODID_GET_EDU_SCHEME_LIKE_COURSE = 345;
+  private static final int METHODID_LIST_SCHOOL_DOC = 346;
+  private static final int METHODID_CREATE_SCHOOL_DOC = 347;
+  private static final int METHODID_UPDATE_SCHOOL_DOC = 348;
+  private static final int METHODID_DELETE_SCHOOL_DOC = 349;
+  private static final int METHODID_FAVORITE_SCHOOL_DOC = 350;
+  private static final int METHODID_LIST_MY_FAVORITE_SCHOOL_DOC = 351;
+  private static final int METHODID_DOWNLOAD_SCHOOL_DOC = 352;
+  private static final int METHODID_LIST_REGION = 353;
+  private static final int METHODID_LIST_POLICY_DOC_PROVINCE = 354;
+  private static final int METHODID_CREATE_MY_DOC_FOLDER = 355;
+  private static final int METHODID_RENAME_MY_DOC_FOLDER = 356;
+  private static final int METHODID_DELETE_MY_DOC_FOLDER = 357;
+  private static final int METHODID_LIST_MY_DOC_FOLDER = 358;
+  private static final int METHODID_LIST_MY_DOC = 359;
+  private static final int METHODID_LIST_ALL_MY_DOC = 360;
+  private static final int METHODID_MOVE_OUT_MY_DOC = 361;
+  private static final int METHODID_UPDATE_MY_DOC_PINNED = 362;
+  private static final int METHODID_DELETE_MY_DOC = 363;
+  private static final int METHODID_DOWNLOAD_MY_DOC = 364;
+  private static final int METHODID_GET_MY_DOC_QUOTA = 365;
+  private static final int METHODID_UPLOAD_FILE = 366;
+  private static final int METHODID_GET_ANDROID_QRCODE = 367;
+  private static final int METHODID_CREATE_JOB = 368;
+  private static final int METHODID_UPDATE_JOB = 369;
+  private static final int METHODID_DELETE_JOB = 370;
+  private static final int METHODID_LIST_JOB = 371;
+  private static final int METHODID_GET_SCHOO_LIVE_CHART = 372;
+  private static final int METHODID_LIST_SCHOO_LIVE_TRAFFIC = 373;
+  private static final int METHODID_GET_LIVE_ALL_TRAFFIC = 374;
+  private static final int METHODID_GET_SCHOO_LIVE_TRAFFIC = 375;
+  private static final int METHODID_LIST_TENANT_TRAFFIC_CONFIG = 376;
+  private static final int METHODID_UPDATE_TENANT_TRAFFIC_CONFIG = 377;
+  private static final int METHODID_LIST_TRAFFIC_WARNING = 378;
+  private static final int METHODID_DELETE_TRAFFIC_WARNING = 379;
+  private static final int METHODID_CREATE_LIVE_CONTROL = 380;
+  private static final int METHODID_UPDATE_LIVE_CONTROL = 381;
+  private static final int METHODID_LIST_LIVE_CONTROL = 382;
+  private static final int METHODID_DELETE_LIVE_CONTROL = 383;
+  private static final int METHODID_CREATE_QUICK_EVALUATION_STANDARD = 384;
+  private static final int METHODID_UPDATE_QUICK_EVALUATION_STANDARD = 385;
+  private static final int METHODID_DELETE_QUICK_EVALUATION_STANDARD = 386;
+  private static final int METHODID_LIST_QUICK_EVALUATION_STANDARD = 387;
+  private static final int METHODID_GET_LIVE_REPLAY = 388;
+  private static final int METHODID_CREATE_QUICK_EVALUATION_REPORT = 389;
+  private static final int METHODID_LIST_QUICK_EVALUATION_REPORT = 390;
+  private static final int METHODID_GET_QUICK_EVALUATION_REPORT = 391;
+  private static final int METHODID_GET_QUICK_EVALUATION_TOTAL_REPORT = 392;
+  private static final int METHODID_DELETE_QUICK_EVALUATION_REPORT = 393;
+  private static final int METHODID_GET_QUICK_EVALUATION_DETAIL = 394;
+  private static final int METHODID_GET_TENANT_TRAFFIC_TOTAL_REPORT = 395;
+  private static final int METHODID_CREATE_VERSION_LOG = 396;
+  private static final int METHODID_UPDATE_VERSION_LOG = 397;
+  private static final int METHODID_LIST_VERSION_LOG = 398;
+  private static final int METHODID_DELETE_VERSION_LOG = 399;
+  private static final int METHODID_GET_LATEST_VERSION = 400;
+  private static final int METHODID_GET_TASK_CONFIG = 401;
+  private static final int METHODID_CREATE_SYSTEM_TASK = 402;
+  private static final int METHODID_LIST_SYSTEM_TASK = 403;
+  private static final int METHODID_GET_SYSTEM_TASK = 404;
+  private static final int METHODID_UPDATE_SYSTEM_TASK = 405;
+  private static final int METHODID_DELETE_SYSTEM_TASK = 406;
+  private static final int METHODID_CREATE_TEACHER_TASK_TEMPLATE = 407;
+  private static final int METHODID_UPDATE_TEACHER_TASK_TEMPLATE = 408;
+  private static final int METHODID_LIST_TEACHER_TASK_TEMPLATE = 409;
+  private static final int METHODID_GET_TEACHER_TASK_TEMPLATE = 410;
+  private static final int METHODID_DELETE_TEACHER_TASK_TEMPLATE = 411;
+  private static final int METHODID_CREATE_TEACHER_TASK = 412;
+  private static final int METHODID_UPDATE_TEACHER_TASK = 413;
+  private static final int METHODID_LIST_TEACHER_TASK = 414;
+  private static final int METHODID_GET_TEACHER_TASK = 415;
+  private static final int METHODID_GET_TEACHER_TASK_PROGRESS = 416;
+  private static final int METHODID_DELETE_TEACHER_TASK = 417;
+  private static final int METHODID_TEACHER_TASK_STATS = 418;
+  private static final int METHODID_TEACHER_TASK_STUDENTS = 419;
+  private static final int METHODID_COUNT_CLASS_SUBMIT = 420;
+  private static final int METHODID_COUNT_CLASS_SUBMIT_LIST = 421;
+  private static final int METHODID_COUNT_POSITIVE_LIST = 422;
+  private static final int METHODID_COUNT_POTENTIAL_LIST = 423;
+  private static final int METHODID_COUNT_SUBMIT_LIST = 424;
+  private static final int METHODID_COUNT_CLASS_PASS = 425;
+  private static final int METHODID_COUNT_CLASS_PASS_LIST = 426;
+  private static final int METHODID_COUNT_SUPER_STUDENT_LIST = 427;
+  private static final int METHODID_COUNT_LAGGING_STUDENT_LIST = 428;
+  private static final int METHODID_COUNT_PASS_LIST = 429;
+  private static final int METHODID_COUNT_HISTORY_TASK = 430;
+  private static final int METHODID_LIST_STUDENT_TASK = 431;
+  private static final int METHODID_SUBMIT_STUDENT_TASK = 432;
+  private static final int METHODID_GET_STUDENT_TASK = 433;
+  private static final int METHODID_TEACHER_LIST_STUDENT_TASK = 434;
+  private static final int METHODID_TEACHER_EVALUATE_STUDENT_TASK = 435;
+  private static final int METHODID_STUDENT_TASK_STATS = 436;
+  private static final int METHODID_STUDENT_TASK_EVALUATE_STATS = 437;
+  private static final int METHODID_START_STUDENT_TASK_TIME = 438;
+  private static final int METHODID_DOWNLOAD_TEACHER_TASK = 439;
+  private static final int METHODID_LIST_NOTIFICATION = 440;
+  private static final int METHODID_COUNT_NOTIFICATION = 441;
+  private static final int METHODID_READ_NOTIFICATION = 442;
+  private static final int METHODID_TEST_NOTIFICATION = 443;
+  private static final int METHODID_DELETE_NOTIFICATION = 444;
+  private static final int METHODID_LIST_USER_MAJOR_AND_CLASS = 445;
+  private static final int METHODID_GET_AGGREGATION_LIVE_URL = 446;
+  private static final int METHODID_GET_LIVE_BOARD_DATA = 447;
+  private static final int METHODID_GET_LIVE_BOARD_COMMENTS = 448;
+  private static final int METHODID_LIST_BOARD_LIVING_USER = 449;
+  private static final int METHODID_CLOSE_CASTER = 450;
+  private static final int METHODID_CREATE_ARTICLE_CREATION = 451;
+  private static final int METHODID_CREATE_MODIFIED_ARTICLE_CREATION = 452;
+  private static final int METHODID_GET_ARTICLE_DETAIL = 453;
+  private static final int METHODID_LIST_MY_ARTICLE_CREATION = 454;
+  private static final int METHODID_CREATE_ARTICLE_CREATION_DRAFT = 455;
+  private static final int METHODID_LIST_MY_DRAFT_ARTICLE_CREATION = 456;
+  private static final int METHODID_DRAFT_ARTICLE_CREATION_DETAIL = 457;
+  private static final int METHODID_DELETE_DRAFT_ARTICLE_CREATION = 458;
+  private static final int METHODID_ARTICLE_CREATION_STATISTICS = 459;
+  private static final int METHODID_GET_EXAMPLE_ARTICLE = 460;
+  private static final int METHODID_GET_EVALUATION_STANDARD = 461;
+  private static final int METHODID_CREATE_EVALUATION_CONFIG = 462;
+  private static final int METHODID_LIST_EVALUATION_CONFIG = 463;
+  private static final int METHODID_BATCH_EVALUATE_ARTICLE_CREATION = 464;
+  private static final int METHODID_LIST_STUDENT_ARTICLE_CREATION = 465;
+  private static final int METHODID_STUDENT_ARTICLE_CREATION_EVALUATION_DETAIL = 466;
+  private static final int METHODID_CORRECT_SENTENCE = 467;
+  private static final int METHODID_GEN_ARTICLE_AI_EVALUATION = 468;
+  private static final int METHODID_GET_ARTICLE_AI_EVALUATION = 469;
+  private static final int METHODID_ARTICLE_AI_CHAT = 470;
+  private static final int METHODID_GET_CHAT_CONFIG = 471;
+  private static final int METHODID_UPDATE_MODEL_PRICE = 472;
+  private static final int METHODID_UPDATE_ARTICLE_CREATION_TENANT_COURSE = 473;
+  private static final int METHODID_GET_ARTICLE_CREATION_TENANT = 474;
+  private static final int METHODID_LIST_ARTICLE_CREATION_TENANT = 475;
+  private static final int METHODID_LIST_ARTICLE_CREATION_TENANT_COST = 476;
+  private static final int METHODID_GET_ARTICLE_CREATION_TENANT_COST = 477;
+  private static final int METHODID_GET_SUB_TOPIC_AI_RESULT = 478;
+  private static final int METHODID_CALC_ARTICLE_CREATION_TENANT = 479;
+  private static final int METHODID_INIT_ARTICLE_CREATION_TENANT = 480;
+  private static final int METHODID_CREATE_DIGITAL_VIDEO = 481;
+  private static final int METHODID_LIST_DIGITAL_VIDEO = 482;
+  private static final int METHODID_GET_DIGITAL_VIDEO = 483;
+  private static final int METHODID_LIST_DIGITAL_CODE = 484;
+  private static final int METHODID_DELETE_DIGITAL_VIDEO = 485;
+  private static final int METHODID_LIST_DIGITAL_AVATAR = 486;
+  private static final int METHODID_SUBMIT_APPROVAL_FLOW = 487;
+  private static final int METHODID_APPROVE_FLOW = 488;
+  private static final int METHODID_LIST_APPROVAL_FLOW = 489;
+  private static final int METHODID_GET_APPROVAL_FLOW_DETAIL = 490;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -32871,6 +32945,10 @@ public final class glory_apiGrpc {
         case METHODID_UPDATE_PASSWORD:
           serviceImpl.updatePassword((com.zhijiejiaoyu.glory_api.user.UpdatePasswordRequest) request,
               (io.grpc.stub.StreamObserver<com.zhijiejiaoyu.glory_api.user.UpdatePasswordResponse>) responseObserver);
+          break;
+        case METHODID_RESET_PASSWORD:
+          serviceImpl.resetPassword((com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest) request,
+              (io.grpc.stub.StreamObserver<com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse>) responseObserver);
           break;
         case METHODID_UPDATE_USER:
           serviceImpl.updateUser((com.zhijiejiaoyu.glory_api.user.UpdateUserRequest) request,
@@ -34895,6 +34973,13 @@ public final class glory_apiGrpc {
               com.zhijiejiaoyu.glory_api.user.UpdatePasswordRequest,
               com.zhijiejiaoyu.glory_api.user.UpdatePasswordResponse>(
                 service, METHODID_UPDATE_PASSWORD)))
+        .addMethod(
+          getResetPasswordMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              com.zhijiejiaoyu.glory_api.user.ResetPasswordRequest,
+              com.zhijiejiaoyu.glory_api.user.ResetPasswordResponse>(
+                service, METHODID_RESET_PASSWORD)))
         .addMethod(
           getUpdateUserMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -38283,6 +38368,7 @@ public final class glory_apiGrpc {
               .addMethod(getGetUserByPhoneMethod())
               .addMethod(getLoginWithPasswordMethod())
               .addMethod(getUpdatePasswordMethod())
+              .addMethod(getResetPasswordMethod())
               .addMethod(getUpdateUserMethod())
               .addMethod(getUpdatePhoneMethod())
               .addMethod(getGetUserMajorMethod())

@@ -17,6 +17,7 @@ private static final long serialVersionUID = 0L;
   }
   private CheckVerifyCodeResponse() {
     token = "";
+    resetTicket = "";
   }
 
   @java.lang.Override
@@ -71,6 +72,12 @@ private static final long serialVersionUID = 0L;
           case 24: {
 
             pass = input.readBool();
+            break;
+          }
+          case 34: {
+            java.lang.String s = input.readStringRequireUtf8();
+
+            resetTicket = s;
             break;
           }
           default: {
@@ -134,6 +141,10 @@ private static final long serialVersionUID = 0L;
   public static final int TOKEN_FIELD_NUMBER = 2;
   private volatile java.lang.Object token ;
   /**
+   * <pre>
+   * deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
+   * </pre>
+   *
    * <code>string token = 2;</code>
    * @return The token.
    */
@@ -151,6 +162,10 @@ private static final long serialVersionUID = 0L;
     }
   }
   /**
+   * <pre>
+   * deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
+   * </pre>
+   *
    * <code>string token = 2;</code>
    * @return The bytes for token.
    */
@@ -180,6 +195,52 @@ private static final long serialVersionUID = 0L;
     return pass ;
   }
 
+  public static final int RESET_TICKET_FIELD_NUMBER = 4;
+  private volatile java.lang.Object resetTicket ;
+  /**
+   * <pre>
+   * 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+   * </pre>
+   *
+   * <code>string reset_ticket = 4;</code>
+   * @return The resetTicket.
+   */
+  @java.lang.Override
+  public java.lang.String getResetTicket() {
+    java.lang.Object ref = resetTicket ;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      resetTicket = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+   * </pre>
+   *
+   * <code>string reset_ticket = 4;</code>
+   * @return The bytes for resetTicket.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getResetTicketBytes() {
+    java.lang.Object ref = resetTicket ;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      resetTicket = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -203,6 +264,9 @@ private static final long serialVersionUID = 0L;
     if (pass != false) {
       output.writeBool(3, pass );
     }
+    if (!getResetTicketBytes().isEmpty()) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 4, resetTicket );
+    }
     unknownFields.writeTo(output);
   }
 
@@ -222,6 +286,9 @@ private static final long serialVersionUID = 0L;
     if (pass != false) {
       size += com.google.protobuf.CodedOutputStream
         .computeBoolSize(3, pass );
+    }
+    if (!getResetTicketBytes().isEmpty()) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(4, resetTicket );
     }
     size += unknownFields.getSerializedSize();
     memoizedSize = size;
@@ -247,6 +314,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getToken())) return false;
     if (getPass()
         != other.getPass()) return false;
+    if (!getResetTicket()
+        .equals(other.getResetTicket())) return false;
     if (!unknownFields.equals(other.unknownFields)) return false;
     return true;
   }
@@ -267,6 +336,8 @@ private static final long serialVersionUID = 0L;
     hash = (37 * hash) + PASS_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
         getPass());
+    hash = (37 * hash) + RESET_TICKET_FIELD_NUMBER;
+    hash = (53 * hash) + getResetTicket().hashCode();
     hash = (29 * hash) + unknownFields.hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -410,6 +481,8 @@ private static final long serialVersionUID = 0L;
 
       pass = false;
 
+      resetTicket = "";
+
       return this;
     }
 
@@ -443,6 +516,7 @@ private static final long serialVersionUID = 0L;
       }
       result.token = token ;
       result.pass = pass ;
+      result.resetTicket = resetTicket ;
       onBuilt();
       return result;
     }
@@ -500,6 +574,10 @@ private static final long serialVersionUID = 0L;
       }
       if (other.getPass() != false) {
         setPass(other.getPass());
+      }
+      if (!other.getResetTicket().isEmpty()) {
+        resetTicket = other.resetTicket ;
+        onChanged();
       }
       this.mergeUnknownFields(other.unknownFields);
       onChanged();
@@ -651,6 +729,10 @@ private static final long serialVersionUID = 0L;
 
     private java.lang.Object token = "";
     /**
+     * <pre>
+     * deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
+     * </pre>
+     *
      * <code>string token = 2;</code>
      * @return The token.
      */
@@ -667,6 +749,10 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
+     * <pre>
+     * deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
+     * </pre>
+     *
      * <code>string token = 2;</code>
      * @return The bytes for token.
      */
@@ -684,6 +770,10 @@ private static final long serialVersionUID = 0L;
       }
     }
     /**
+     * <pre>
+     * deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
+     * </pre>
+     *
      * <code>string token = 2;</code>
      * @param value The token to set.
      * @return This builder for chaining.
@@ -699,6 +789,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
+     * </pre>
+     *
      * <code>string token = 2;</code>
      * @return This builder for chaining.
      */
@@ -709,6 +803,10 @@ private static final long serialVersionUID = 0L;
       return this;
     }
     /**
+     * <pre>
+     * deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
+     * </pre>
+     *
      * <code>string token = 2;</code>
      * @param value The bytes for token to set.
      * @return This builder for chaining.
@@ -752,6 +850,102 @@ private static final long serialVersionUID = 0L;
     public Builder clearPass() {
       
       pass = false;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object resetTicket = "";
+    /**
+     * <pre>
+     * 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+     * </pre>
+     *
+     * <code>string reset_ticket = 4;</code>
+     * @return The resetTicket.
+     */
+    public java.lang.String getResetTicket() {
+      java.lang.Object ref = resetTicket ;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        resetTicket = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+     * </pre>
+     *
+     * <code>string reset_ticket = 4;</code>
+     * @return The bytes for resetTicket.
+     */
+    public com.google.protobuf.ByteString
+        getResetTicketBytes() {
+      java.lang.Object ref = resetTicket ;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        resetTicket = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+     * </pre>
+     *
+     * <code>string reset_ticket = 4;</code>
+     * @param value The resetTicket to set.
+     * @return This builder for chaining.
+     */
+    public Builder setResetTicket(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      resetTicket = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+     * </pre>
+     *
+     * <code>string reset_ticket = 4;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearResetTicket() {
+      
+      resetTicket = getDefaultInstance().getResetTicket();
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+     * </pre>
+     *
+     * <code>string reset_ticket = 4;</code>
+     * @param value The bytes for resetTicket to set.
+     * @return This builder for chaining.
+     */
+    public Builder setResetTicketBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+      
+      resetTicket = value;
       onChanged();
       return this;
     }

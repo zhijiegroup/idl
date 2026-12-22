@@ -26,11 +26,19 @@ public interface UserOrBuilder extends
       getPhoneBytes();
 
   /**
+   * <pre>
+   * deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
+   * </pre>
+   *
    * <code>string token = 3;</code>
    * @return The token.
    */
   java.lang.String getToken();
   /**
+   * <pre>
+   * deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
+   * </pre>
+   *
    * <code>string token = 3;</code>
    * @return The bytes for token.
    */

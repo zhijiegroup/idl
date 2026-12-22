@@ -266,6 +266,14 @@ export class glory_api {
     );
   }
 
+  ResetPassword(request) {
+    const uri = `${this.uriPrefix}/api/user/reset_password`;
+    const body = JSONbigint.stringify(request);
+    return fetch(uri, { method: "POST", headers, body, credentials }).then(
+      handleResponse
+    );
+  }
+
   UpdateUser(request) {
     const uri = `${this.uriPrefix}/api/user/update_user`;
     const body = JSONbigint.stringify(request);

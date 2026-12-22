@@ -304,6 +304,7 @@ class User extends $pb.GeneratedMessage {
   @$pb.TagNumber(2)
   void clearPhone() => clearField(2);
 
+  /// deprecated: 单端登录上线后仅登录接口返回当前会话 token；管理类接口停止赋值（字段与字段号保留，兼容旧客户端）
   @$pb.TagNumber(3)
   $core.String get token => $_getSZ(2);
   @$pb.TagNumber(3)
@@ -1097,6 +1098,7 @@ class CheckVerifyCodeResponse extends $pb.GeneratedMessage {
     $2.BaseResponse? baseResp,
     $core.String? token,
     $core.bool? pass,
+    $core.String? resetTicket,
   }) {
     final $result = create();
     if (baseResp != null) {
@@ -1108,6 +1110,9 @@ class CheckVerifyCodeResponse extends $pb.GeneratedMessage {
     if (pass != null) {
       $result.pass = pass;
     }
+    if (resetTicket != null) {
+      $result.resetTicket = resetTicket;
+    }
     return $result;
   }
   CheckVerifyCodeResponse._() : super();
@@ -1118,6 +1123,7 @@ class CheckVerifyCodeResponse extends $pb.GeneratedMessage {
     ..aOM<$2.BaseResponse>(1, _omitFieldNames ? '' : 'baseResp', subBuilder: $2.BaseResponse.create)
     ..aOS(2, _omitFieldNames ? '' : 'token')
     ..aOB(3, _omitFieldNames ? '' : 'pass')
+    ..aOS(4, _omitFieldNames ? '' : 'resetTicket')
     ..hasRequiredFields = false
   ;
 
@@ -1153,6 +1159,7 @@ class CheckVerifyCodeResponse extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   $2.BaseResponse ensureBaseResp() => $_ensure(0);
 
+  /// deprecated: 不再返回账号长期 token（安全整改：短信验证码不得换取登录态），字段与字段号保留兼容旧客户端
   @$pb.TagNumber(2)
   $core.String get token => $_getSZ(1);
   @$pb.TagNumber(2)
@@ -1170,6 +1177,163 @@ class CheckVerifyCodeResponse extends $pb.GeneratedMessage {
   $core.bool hasPass() => $_has(2);
   @$pb.TagNumber(3)
   void clearPass() => clearField(3);
+
+  /// 单端登录新增：重置密码一次性凭证，10 分钟有效、仅可用一次，配合 /api/user/reset_password 使用
+  @$pb.TagNumber(4)
+  $core.String get resetTicket => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set resetTicket($core.String v) { $_setString(3, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasResetTicket() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearResetTicket() => clearField(4);
+}
+
+/// 单端登录新增：忘记密码重置（公开接口，凭 check_verify_code 返回的 reset_ticket 鉴权）
+class ResetPasswordRequest extends $pb.GeneratedMessage {
+  factory ResetPasswordRequest({
+    $2.BaseRequest? baseRequest,
+    $core.String? phone,
+    $core.String? resetTicket,
+    $core.String? password,
+  }) {
+    final $result = create();
+    if (baseRequest != null) {
+      $result.baseRequest = baseRequest;
+    }
+    if (phone != null) {
+      $result.phone = phone;
+    }
+    if (resetTicket != null) {
+      $result.resetTicket = resetTicket;
+    }
+    if (password != null) {
+      $result.password = password;
+    }
+    return $result;
+  }
+  ResetPasswordRequest._() : super();
+  factory ResetPasswordRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory ResetPasswordRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ResetPasswordRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'glory_api'), createEmptyInstance: create)
+    ..aOM<$2.BaseRequest>(1, _omitFieldNames ? '' : 'baseRequest', subBuilder: $2.BaseRequest.create)
+    ..aOS(2, _omitFieldNames ? '' : 'phone')
+    ..aOS(3, _omitFieldNames ? '' : 'resetTicket')
+    ..aOS(4, _omitFieldNames ? '' : 'password')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  ResetPasswordRequest clone() => ResetPasswordRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  ResetPasswordRequest copyWith(void Function(ResetPasswordRequest) updates) => super.copyWith((message) => updates(message as ResetPasswordRequest)) as ResetPasswordRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ResetPasswordRequest create() => ResetPasswordRequest._();
+  ResetPasswordRequest createEmptyInstance() => create();
+  static $pb.PbList<ResetPasswordRequest> createRepeated() => $pb.PbList<ResetPasswordRequest>();
+  @$core.pragma('dart2js:noInline')
+  static ResetPasswordRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ResetPasswordRequest>(create);
+  static ResetPasswordRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $2.BaseRequest get baseRequest => $_getN(0);
+  @$pb.TagNumber(1)
+  set baseRequest($2.BaseRequest v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasBaseRequest() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBaseRequest() => clearField(1);
+  @$pb.TagNumber(1)
+  $2.BaseRequest ensureBaseRequest() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.String get phone => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set phone($core.String v) { $_setString(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasPhone() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearPhone() => clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get resetTicket => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set resetTicket($core.String v) { $_setString(2, v); }
+  @$pb.TagNumber(3)
+  $core.bool hasResetTicket() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearResetTicket() => clearField(3);
+
+  @$pb.TagNumber(4)
+  $core.String get password => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set password($core.String v) { $_setString(3, v); }
+  @$pb.TagNumber(4)
+  $core.bool hasPassword() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearPassword() => clearField(4);
+}
+
+class ResetPasswordResponse extends $pb.GeneratedMessage {
+  factory ResetPasswordResponse({
+    $2.BaseResponse? baseResp,
+  }) {
+    final $result = create();
+    if (baseResp != null) {
+      $result.baseResp = baseResp;
+    }
+    return $result;
+  }
+  ResetPasswordResponse._() : super();
+  factory ResetPasswordResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory ResetPasswordResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ResetPasswordResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'glory_api'), createEmptyInstance: create)
+    ..aOM<$2.BaseResponse>(1, _omitFieldNames ? '' : 'baseResp', subBuilder: $2.BaseResponse.create)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  ResetPasswordResponse clone() => ResetPasswordResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  ResetPasswordResponse copyWith(void Function(ResetPasswordResponse) updates) => super.copyWith((message) => updates(message as ResetPasswordResponse)) as ResetPasswordResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ResetPasswordResponse create() => ResetPasswordResponse._();
+  ResetPasswordResponse createEmptyInstance() => create();
+  static $pb.PbList<ResetPasswordResponse> createRepeated() => $pb.PbList<ResetPasswordResponse>();
+  @$core.pragma('dart2js:noInline')
+  static ResetPasswordResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ResetPasswordResponse>(create);
+  static ResetPasswordResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $2.BaseResponse get baseResp => $_getN(0);
+  @$pb.TagNumber(1)
+  set baseResp($2.BaseResponse v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasBaseResp() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBaseResp() => clearField(1);
+  @$pb.TagNumber(1)
+  $2.BaseResponse ensureBaseResp() => $_ensure(0);
 }
 
 class LoginWithPasswordRequest extends $pb.GeneratedMessage {

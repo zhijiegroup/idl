@@ -75,6 +75,16 @@ public final class UserOuterClass {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_glory_api_CheckVerifyCodeResponse_fieldAccessorTable;
   static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ResetPasswordRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ResetPasswordRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ResetPasswordResponse_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ResetPasswordResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
     internal_static_glory_api_LoginWithPasswordRequest_descriptor;
   static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -482,216 +492,222 @@ public final class UserOuterClass {
       "\001(\0132\022.base.BaseResponse\"^\n\026CheckVerifyCo" +
       "deRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.B" +
       "aseRequest\022\r\n\005phone\030\002 \001(\t\022\014\n\004code\030\003 \001(\t\"" +
-      "]\n\027CheckVerifyCodeResponse\022%\n\tbase_resp\030" +
+      "s\n\027CheckVerifyCodeResponse\022%\n\tbase_resp\030" +
       "\001 \001(\0132\022.base.BaseResponse\022\r\n\005token\030\002 \001(\t" +
-      "\022\014\n\004pass\030\003 \001(\010\"d\n\030LoginWithPasswordReque" +
-      "st\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseRequ" +
-      "est\022\r\n\005phone\030\002 \001(\t\022\020\n\010password\030\003 \001(\t\"a\n\031" +
-      "LoginWithPasswordResponse\022%\n\tbase_resp\030\001" +
-      " \001(\0132\022.base.BaseResponse\022\035\n\004data\030\002 \001(\0132\017" +
-      ".glory_api.User\"z\n\025UpdatePasswordRequest" +
-      "\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReques" +
-      "t\022\r\n\005phone\030\002 \001(\t\022\027\n\017origin_password\030\003 \001(" +
-      "\t\022\020\n\010password\030\004 \001(\t\"?\n\026UpdatePasswordRes" +
-      "ponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResp" +
-      "onse\"K\n\016GetUserRequest\022\'\n\014base_request\030\001" +
-      " \001(\0132\021.base.BaseRequest\022\020\n\010language\030\002 \001(" +
-      "\t\"\237\001\n\017GetUserResponse\022%\n\tbase_resp\030\001 \001(\013" +
-      "2\022.base.BaseResponse\022\035\n\004data\030\002 \001(\0132\017.glo" +
-      "ry_api.User\022!\n\006tenant\030\003 \001(\0132\021.glory_api." +
-      "Tenant\022\023\n\013dept_detail\030\004 \003(\t\022\016\n\006notify\030\005 " +
-      "\003(\005\"{\n\025GetUserByPhoneRequest\022\'\n\014base_req" +
-      "uest\030\001 \001(\0132\021.base.BaseRequest\0229\n\005phone\030\002" +
-      " \001(\tB*\332\273\030&@:len($)>0;msg:\'\346\211\213\346\234\272\345\217\267\344\270\215\350\203" +
-      "\275\344\270\272\347\251\272\'\"m\n\026GetUserByPhoneResponse\022%\n\tba" +
-      "se_resp\030\001 \001(\0132\022.base.BaseResponse\022\r\n\005fou" +
-      "nd\030\002 \001(\010\022\035\n\004user\030\003 \001(\0132\017.glory_api.User\"" +
-      "[\n\021UpdateUserRequest\022\'\n\014base_request\030\001 \001" +
-      "(\0132\021.base.BaseRequest\022\035\n\004data\030\002 \001(\0132\017.gl" +
-      "ory_api.User\";\n\022UpdateUserResponse\022%\n\tba" +
-      "se_resp\030\001 \001(\0132\022.base.BaseResponse\"Z\n\022Upd" +
-      "atePhoneRequest\022\'\n\014base_request\030\001 \001(\0132\021." +
-      "base.BaseRequest\022\r\n\005phone\030\002 \001(\t\022\014\n\004code\030" +
-      "\003 \001(\t\"<\n\023UpdatePhoneResponse\022%\n\tbase_res" +
-      "p\030\001 \001(\0132\022.base.BaseResponse\"i\n\016PagePermi" +
-      "ssion\022\027\n\017business_system\030\001 \001(\t\022\014\n\004page\030\002" +
-      " \001(\t\022\n\n\002id\030\003 \001(\003\022\014\n\004name\030\004 \001(\t\022\026\n\016has_pe" +
-      "rmission\030\005 \001(\010\"l\n\034GetUserPagePermissionR" +
+      "\022\014\n\004pass\030\003 \001(\010\022\024\n\014reset_ticket\030\004 \001(\t\"v\n\024" +
+      "ResetPasswordRequest\022\'\n\014base_request\030\001 \001" +
+      "(\0132\021.base.BaseRequest\022\r\n\005phone\030\002 \001(\t\022\024\n\014" +
+      "reset_ticket\030\003 \001(\t\022\020\n\010password\030\004 \001(\t\">\n\025" +
+      "ResetPasswordResponse\022%\n\tbase_resp\030\001 \001(\013" +
+      "2\022.base.BaseResponse\"d\n\030LoginWithPasswor" +
+      "dRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.Ba" +
+      "seRequest\022\r\n\005phone\030\002 \001(\t\022\020\n\010password\030\003 \001" +
+      "(\t\"a\n\031LoginWithPasswordResponse\022%\n\tbase_" +
+      "resp\030\001 \001(\0132\022.base.BaseResponse\022\035\n\004data\030\002" +
+      " \001(\0132\017.glory_api.User\"z\n\025UpdatePasswordR" +
       "equest\022\'\n\014base_request\030\001 \001(\0132\021.base.Base" +
-      "Request\022\021\n\ttenant_id\030\002 \001(\003\022\020\n\010language\030\003" +
-      " \001(\t\"z\n\035GetUserPagePermissionResponse\022%\n" +
-      "\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\0222\n\017" +
-      "page_permission\030\002 \003(\0132\031.glory_api.PagePe" +
-      "rmission\"\321\001\n\037CreateRolePagePermissionReq" +
-      "uest\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseRe" +
-      "quest\022\021\n\ttenant_id\030\002 \001(\003\022\021\n\trole_name\030\003 " +
-      "\001(\t\022\021\n\trole_type\030\004 \001(\t\022\030\n\020role_descripti" +
-      "on\030\005 \001(\t\0222\n\017page_permission\030\006 \003(\0132\031.glor" +
-      "y_api.PagePermission\"Z\n CreateRolePagePe" +
-      "rmissionResponse\022%\n\tbase_resp\030\001 \001(\0132\022.ba" +
-      "se.BaseResponse\022\017\n\007role_id\030\002 \001(\003\"}\n\034GetR" +
-      "olePagePermissionRequest\022\'\n\014base_request" +
-      "\030\001 \001(\0132\021.base.BaseRequest\022\017\n\007role_id\030\002 \001" +
-      "(\003\022\021\n\ttenant_id\030\003 \001(\003\022\020\n\010language\030\004 \001(\t\"" +
-      "\365\001\n\035GetRolePagePermissionResponse\022%\n\tbas" +
-      "e_resp\030\001 \001(\0132\022.base.BaseResponse\022\021\n\ttena" +
-      "nt_id\030\002 \001(\003\022\017\n\007role_id\030\003 \001(\003\022\021\n\trole_nam" +
-      "e\030\004 \001(\t\022\021\n\trole_type\030\005 \001(\t\022\030\n\020role_descr" +
-      "iption\030\006 \001(\t\022\025\n\rrole_readonly\030\007 \001(\010\0222\n\017p" +
-      "age_permission\030\010 \003(\0132\031.glory_api.PagePer" +
-      "mission\"\342\001\n\037UpdateRolePagePermissionRequ" +
-      "est\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReq" +
-      "uest\022\021\n\ttenant_id\030\002 \001(\003\022\017\n\007role_id\030\003 \001(\003" +
-      "\022\021\n\trole_name\030\004 \001(\t\022\021\n\trole_type\030\005 \001(\t\022\030" +
-      "\n\020role_description\030\006 \001(\t\0222\n\017page_permiss" +
-      "ion\030\007 \003(\0132\031.glory_api.PagePermission\"I\n " +
-      "UpdateRolePagePermissionResponse\022%\n\tbase" +
-      "_resp\030\001 \001(\0132\022.base.BaseResponse\"\215\001\n\nPerm" +
-      "ission\022\025\n\rpermission_id\030\001 \001(\003\022\027\n\017permiss" +
-      "ion_name\030\002 \001(\t\022\023\n\013resource_id\030\003 \001(\003\022\022\n\np" +
-      "ermission\030\004 \001(\t\022\023\n\013description\030\005 \001(\t\022\021\n\t" +
-      "tenant_id\030\006 \001(\003\"\331\001\n\025ListPermissionReques" +
-      "t\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReque" +
-      "st\022\025\n\rpermission_id\030\002 \001(\003\022\027\n\017permission_" +
-      "name\030\003 \001(\t\022\023\n\013resource_id\030\004 \001(\003\022\022\n\npermi" +
-      "ssion\030\005 \001(\t\022\021\n\ttenant_id\030\006 \001(\003\022+\n\npagina" +
-      "tion\030d \001(\0132\027.base.PaginationRequest\"\230\001\n\026" +
-      "ListPermissionResponse\022%\n\tbase_resp\030\001 \001(" +
-      "\0132\022.base.BaseResponse\022)\n\npermission\030\002 \003(" +
-      "\0132\025.glory_api.Permission\022,\n\npagination\030d" +
-      " \001(\0132\030.base.PaginationResponse\"(\n\010RoleTy" +
-      "pe\022\r\n\005label\030\001 \001(\t\022\r\n\005value\030\002 \001(\t\"a\n\022GetR" +
-      "oleTypeRequest\022\'\n\014base_request\030\001 \001(\0132\021.b" +
-      "ase.BaseRequest\022\020\n\010category\030\002 \001(\t\022\020\n\010lan" +
-      "guage\030\003 \001(\t\"`\n\023GetRoleTypeResponse\022%\n\tba" +
-      "se_resp\030\001 \001(\0132\022.base.BaseResponse\022\"\n\005typ" +
-      "es\030\002 \003(\0132\023.glory_api.RoleType\"\332\001\n\004Role\022\017" +
-      "\n\007role_id\030\001 \001(\003\022\021\n\trole_name\030\002 \001(\t\022\021\n\tro" +
-      "le_type\030\003 \001(\t\022\026\n\016role_type_name\030\004 \001(\t\022\023\n" +
-      "\013description\030\005 \001(\t\022\020\n\010readonly\030\006 \001(\010\0222\n\017" +
-      "role_permission\030\007 \003(\0132\031.glory_api.RolePe" +
-      "rmission\022(\n\005pages\030\010 \003(\0132\031.glory_api.Page" +
-      "Permission\"\177\n\016RolePermission\022\032\n\022role_per" +
-      "mission_id\030\001 \001(\003\022\017\n\007role_id\030\002 \001(\003\022\025\n\rper" +
-      "mission_id\030\003 \001(\003\022)\n\npermission\030\004 \003(\0132\025.g" +
-      "lory_api.Permission\"\303\001\n\017ListRoleRequest\022" +
-      "\'\n\014base_request\030\001 \001(\0132\021.base.BaseRequest" +
-      "\022\017\n\007role_id\030\002 \001(\003\022\021\n\trole_name\030\003 \001(\t\022\021\n\t" +
-      "role_type\030\004 \001(\t\022\020\n\010language\030\005 \001(\t\022\021\n\tten" +
-      "ant_id\030\007 \001(\003\022+\n\npagination\030d \001(\0132\027.base." +
-      "PaginationRequest\"\206\001\n\020ListRoleResponse\022%" +
-      "\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022\035\n" +
-      "\004role\030\002 \003(\0132\017.glory_api.Role\022,\n\npaginati" +
-      "on\030d \001(\0132\030.base.PaginationResponse\"[\n\021Cr" +
-      "eateRoleRequest\022\'\n\014base_request\030\001 \001(\0132\021." +
-      "base.BaseRequest\022\035\n\004role\030\002 \001(\0132\017.glory_a" +
-      "pi.Role\"L\n\022CreateRoleResponse\022%\n\tbase_re" +
-      "sp\030\001 \001(\0132\022.base.BaseResponse\022\017\n\007role_id\030" +
-      "\002 \001(\003\"l\n\031GiveRolePermissionRequest\022\'\n\014ba" +
-      "se_request\030\001 \001(\0132\021.base.BaseRequest\022\017\n\007r" +
-      "ole_id\030\002 \001(\003\022\025\n\rpermission_id\030\003 \003(\003\"C\n\032G" +
-      "iveRolePermissionResponse\022%\n\tbase_resp\030\001" +
-      " \001(\0132\022.base.BaseResponse\"b\n\033RemoveRolePe" +
-      "rmissionRequest\022\'\n\014base_request\030\001 \001(\0132\021." +
-      "base.BaseRequest\022\032\n\022role_permission_id\030\003" +
-      " \003(\003\"E\n\034RemoveRolePermissionResponse\022%\n\t" +
-      "base_resp\030\001 \001(\0132\022.base.BaseResponse\"M\n\021D" +
-      "eleteRoleRequest\022\'\n\014base_request\030\001 \001(\0132\021" +
-      ".base.BaseRequest\022\017\n\007role_id\030\002 \003(\003\";\n\022De" +
-      "leteRoleResponse\022%\n\tbase_resp\030\001 \001(\0132\022.ba" +
-      "se.BaseResponse\"\203\001\n\010Resource\022\023\n\013resource" +
-      "_id\030\002 \001(\003\022\025\n\rresource_name\030\003 \001(\t\022\025\n\rreso" +
-      "urce_type\030\004 \001(\t\022\016\n\006source\030\005 \001(\t\022\021\n\tsourc" +
-      "e_id\030\006 \001(\003\022\021\n\ttenant_id\030\007 \001(\003\"\222\001\n\023ListRe" +
-      "sourceRequest\022\'\n\014base_request\030\001 \001(\0132\021.ba" +
-      "se.BaseRequest\022%\n\010resource\030\002 \001(\0132\023.glory" +
-      "_api.Resource\022+\n\npagination\030d \001(\0132\027.base" +
-      ".PaginationRequest\"\222\001\n\024ListResourceRespo" +
+      "Request\022\r\n\005phone\030\002 \001(\t\022\027\n\017origin_passwor" +
+      "d\030\003 \001(\t\022\020\n\010password\030\004 \001(\t\"?\n\026UpdatePassw" +
+      "ordResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Ba" +
+      "seResponse\"K\n\016GetUserRequest\022\'\n\014base_req" +
+      "uest\030\001 \001(\0132\021.base.BaseRequest\022\020\n\010languag" +
+      "e\030\002 \001(\t\"\237\001\n\017GetUserResponse\022%\n\tbase_resp" +
+      "\030\001 \001(\0132\022.base.BaseResponse\022\035\n\004data\030\002 \001(\013" +
+      "2\017.glory_api.User\022!\n\006tenant\030\003 \001(\0132\021.glor" +
+      "y_api.Tenant\022\023\n\013dept_detail\030\004 \003(\t\022\016\n\006not" +
+      "ify\030\005 \003(\005\"{\n\025GetUserByPhoneRequest\022\'\n\014ba" +
+      "se_request\030\001 \001(\0132\021.base.BaseRequest\0229\n\005p" +
+      "hone\030\002 \001(\tB*\332\273\030&@:len($)>0;msg:\'\346\211\213\346\234\272\345\217" +
+      "\267\344\270\215\350\203\275\344\270\272\347\251\272\'\"m\n\026GetUserByPhoneResponse" +
+      "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022" +
+      "\r\n\005found\030\002 \001(\010\022\035\n\004user\030\003 \001(\0132\017.glory_api" +
+      ".User\"[\n\021UpdateUserRequest\022\'\n\014base_reque" +
+      "st\030\001 \001(\0132\021.base.BaseRequest\022\035\n\004data\030\002 \001(" +
+      "\0132\017.glory_api.User\";\n\022UpdateUserResponse" +
+      "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\"" +
+      "Z\n\022UpdatePhoneRequest\022\'\n\014base_request\030\001 " +
+      "\001(\0132\021.base.BaseRequest\022\r\n\005phone\030\002 \001(\t\022\014\n" +
+      "\004code\030\003 \001(\t\"<\n\023UpdatePhoneResponse\022%\n\tba" +
+      "se_resp\030\001 \001(\0132\022.base.BaseResponse\"i\n\016Pag" +
+      "ePermission\022\027\n\017business_system\030\001 \001(\t\022\014\n\004" +
+      "page\030\002 \001(\t\022\n\n\002id\030\003 \001(\003\022\014\n\004name\030\004 \001(\t\022\026\n\016" +
+      "has_permission\030\005 \001(\010\"l\n\034GetUserPagePermi" +
+      "ssionRequest\022\'\n\014base_request\030\001 \001(\0132\021.bas" +
+      "e.BaseRequest\022\021\n\ttenant_id\030\002 \001(\003\022\020\n\010lang" +
+      "uage\030\003 \001(\t\"z\n\035GetUserPagePermissionRespo" +
       "nse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespon" +
-      "se\022%\n\010resource\030\002 \003(\0132\023.glory_api.Resourc" +
-      "e\022,\n\npagination\030d \001(\0132\030.base.PaginationR" +
-      "esponse\"\230\001\n\016ListUserByRole\022\017\n\007user_id\030\001 " +
-      "\001(\003\022\r\n\005phone\030\002 \001(\t\022\021\n\tuser_name\030\003 \001(\t\022\021\n" +
-      "\ttenant_id\030\004 \001(\003\022\014\n\004role\030\005 \001(\t\022\022\n\ncreate" +
-      "d_at\030\006 \001(\t\022\036\n\005roles\030\007 \003(\0132\017.glory_api.Ro" +
-      "le\"\241\001\n\025ListUserByRoleRequest\022\'\n\014base_req" +
-      "uest\030\001 \001(\0132\021.base.BaseRequest\022\021\n\trole_na" +
-      "me\030\002 \001(\t\022\014\n\004name\030\003 \001(\t\022\021\n\ttenant_id\030\004 \001(" +
-      "\003\022+\n\npagination\030d \001(\0132\027.base.PaginationR" +
-      "equest\"\226\001\n\026ListUserByRoleResponse\022%\n\tbas" +
-      "e_resp\030\001 \001(\0132\022.base.BaseResponse\022\'\n\004user" +
-      "\030\002 \003(\0132\031.glory_api.ListUserByRole\022,\n\npag" +
-      "ination\030d \001(\0132\030.base.PaginationResponse\"" +
-      "b\n\021FollowUserRequest\022\'\n\014base_request\030\001 \001" +
-      "(\0132\021.base.BaseRequest\022\024\n\014following_id\030\002 " +
-      "\001(\003\022\016\n\006follow\030\003 \001(\010\";\n\022FollowUserRespons" +
-      "e\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse" +
-      "\"n\n\026ListMyFollowingRequest\022\'\n\014base_reque" +
-      "st\030\001 \001(\0132\021.base.BaseRequest\022+\n\npaginatio" +
-      "n\030d \001(\0132\027.base.PaginationRequest\"\235\001\n\027Lis" +
-      "tMyFollowingResponse\022%\n\tbase_resp\030\001 \001(\0132" +
-      "\022.base.BaseResponse\022-\n\016following_list\030\002 " +
-      "\003(\0132\025.glory_api.UserFollow\022,\n\npagination" +
-      "\030d \001(\0132\030.base.PaginationResponse\"m\n\025List" +
-      "MyFollowerRequest\022\'\n\014base_request\030\001 \001(\0132" +
-      "\021.base.BaseRequest\022+\n\npagination\030d \001(\0132\027" +
-      ".base.PaginationRequest\"\233\001\n\026ListMyFollow" +
-      "erResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Bas" +
-      "eResponse\022,\n\rfollower_list\030\002 \003(\0132\025.glory" +
-      "_api.UserFollow\022,\n\npagination\030d \001(\0132\030.ba" +
-      "se.PaginationResponse\"k\n\023ListMyFriendReq" +
-      "uest\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseRe" +
-      "quest\022+\n\npagination\030d \001(\0132\027.base.Paginat" +
-      "ionRequest\"\227\001\n\024ListMyFriendResponse\022%\n\tb" +
-      "ase_resp\030\001 \001(\0132\022.base.BaseResponse\022*\n\013fr" +
-      "iend_list\030\002 \003(\0132\025.glory_api.UserFollow\022," +
-      "\n\npagination\030d \001(\0132\030.base.PaginationResp" +
-      "onse\"D\n\031GetMySocialSummaryRequest\022\'\n\014bas" +
-      "e_request\030\001 \001(\0132\021.base.BaseRequest\"y\n\032Ge" +
-      "tMySocialSummaryResponse\022%\n\tbase_resp\030\001 " +
-      "\001(\0132\022.base.BaseResponse\0224\n\016social_summar" +
-      "y\030\002 \001(\0132\034.glory_api.UserSocialSummary\"\210\001" +
-      "\n\027UpdateUserTenantRequest\022\'\n\014base_reques" +
-      "t\030\001 \001(\0132\021.base.BaseRequest\022\017\n\007user_id\030\002 " +
-      "\001(\003\022\021\n\ttenant_id\030\003 \001(\003\022\017\n\007role_id\030\004 \001(\003\022" +
-      "\017\n\007dept_id\030\005 \001(\003\"A\n\030UpdateUserTenantResp" +
+      "se\0222\n\017page_permission\030\002 \003(\0132\031.glory_api." +
+      "PagePermission\"\321\001\n\037CreateRolePagePermiss" +
+      "ionRequest\022\'\n\014base_request\030\001 \001(\0132\021.base." +
+      "BaseRequest\022\021\n\ttenant_id\030\002 \001(\003\022\021\n\trole_n" +
+      "ame\030\003 \001(\t\022\021\n\trole_type\030\004 \001(\t\022\030\n\020role_des" +
+      "cription\030\005 \001(\t\0222\n\017page_permission\030\006 \003(\0132" +
+      "\031.glory_api.PagePermission\"Z\n CreateRole" +
+      "PagePermissionResponse\022%\n\tbase_resp\030\001 \001(" +
+      "\0132\022.base.BaseResponse\022\017\n\007role_id\030\002 \001(\003\"}" +
+      "\n\034GetRolePagePermissionRequest\022\'\n\014base_r" +
+      "equest\030\001 \001(\0132\021.base.BaseRequest\022\017\n\007role_" +
+      "id\030\002 \001(\003\022\021\n\ttenant_id\030\003 \001(\003\022\020\n\010language\030" +
+      "\004 \001(\t\"\365\001\n\035GetRolePagePermissionResponse\022" +
+      "%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022\021" +
+      "\n\ttenant_id\030\002 \001(\003\022\017\n\007role_id\030\003 \001(\003\022\021\n\tro" +
+      "le_name\030\004 \001(\t\022\021\n\trole_type\030\005 \001(\t\022\030\n\020role" +
+      "_description\030\006 \001(\t\022\025\n\rrole_readonly\030\007 \001(" +
+      "\010\0222\n\017page_permission\030\010 \003(\0132\031.glory_api.P" +
+      "agePermission\"\342\001\n\037UpdateRolePagePermissi" +
+      "onRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.B" +
+      "aseRequest\022\021\n\ttenant_id\030\002 \001(\003\022\017\n\007role_id" +
+      "\030\003 \001(\003\022\021\n\trole_name\030\004 \001(\t\022\021\n\trole_type\030\005" +
+      " \001(\t\022\030\n\020role_description\030\006 \001(\t\0222\n\017page_p" +
+      "ermission\030\007 \003(\0132\031.glory_api.PagePermissi" +
+      "on\"I\n UpdateRolePagePermissionResponse\022%" +
+      "\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\"\215\001" +
+      "\n\nPermission\022\025\n\rpermission_id\030\001 \001(\003\022\027\n\017p" +
+      "ermission_name\030\002 \001(\t\022\023\n\013resource_id\030\003 \001(" +
+      "\003\022\022\n\npermission\030\004 \001(\t\022\023\n\013description\030\005 \001" +
+      "(\t\022\021\n\ttenant_id\030\006 \001(\003\"\331\001\n\025ListPermission" +
+      "Request\022\'\n\014base_request\030\001 \001(\0132\021.base.Bas" +
+      "eRequest\022\025\n\rpermission_id\030\002 \001(\003\022\027\n\017permi" +
+      "ssion_name\030\003 \001(\t\022\023\n\013resource_id\030\004 \001(\003\022\022\n" +
+      "\npermission\030\005 \001(\t\022\021\n\ttenant_id\030\006 \001(\003\022+\n\n" +
+      "pagination\030d \001(\0132\027.base.PaginationReques" +
+      "t\"\230\001\n\026ListPermissionResponse\022%\n\tbase_res" +
+      "p\030\001 \001(\0132\022.base.BaseResponse\022)\n\npermissio" +
+      "n\030\002 \003(\0132\025.glory_api.Permission\022,\n\npagina" +
+      "tion\030d \001(\0132\030.base.PaginationResponse\"(\n\010" +
+      "RoleType\022\r\n\005label\030\001 \001(\t\022\r\n\005value\030\002 \001(\t\"a" +
+      "\n\022GetRoleTypeRequest\022\'\n\014base_request\030\001 \001" +
+      "(\0132\021.base.BaseRequest\022\020\n\010category\030\002 \001(\t\022" +
+      "\020\n\010language\030\003 \001(\t\"`\n\023GetRoleTypeResponse" +
+      "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022" +
+      "\"\n\005types\030\002 \003(\0132\023.glory_api.RoleType\"\332\001\n\004" +
+      "Role\022\017\n\007role_id\030\001 \001(\003\022\021\n\trole_name\030\002 \001(\t" +
+      "\022\021\n\trole_type\030\003 \001(\t\022\026\n\016role_type_name\030\004 " +
+      "\001(\t\022\023\n\013description\030\005 \001(\t\022\020\n\010readonly\030\006 \001" +
+      "(\010\0222\n\017role_permission\030\007 \003(\0132\031.glory_api." +
+      "RolePermission\022(\n\005pages\030\010 \003(\0132\031.glory_ap" +
+      "i.PagePermission\"\177\n\016RolePermission\022\032\n\022ro" +
+      "le_permission_id\030\001 \001(\003\022\017\n\007role_id\030\002 \001(\003\022" +
+      "\025\n\rpermission_id\030\003 \001(\003\022)\n\npermission\030\004 \003" +
+      "(\0132\025.glory_api.Permission\"\303\001\n\017ListRoleRe" +
+      "quest\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseR" +
+      "equest\022\017\n\007role_id\030\002 \001(\003\022\021\n\trole_name\030\003 \001" +
+      "(\t\022\021\n\trole_type\030\004 \001(\t\022\020\n\010language\030\005 \001(\t\022" +
+      "\021\n\ttenant_id\030\007 \001(\003\022+\n\npagination\030d \001(\0132\027" +
+      ".base.PaginationRequest\"\206\001\n\020ListRoleResp" +
       "onse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespo" +
-      "nse\"L\n\017ListUserRequest\022\'\n\014base_request\030\001" +
-      " \001(\0132\021.base.BaseRequest\022\020\n\010user_ids\030\002 \003(" +
-      "\003\"Y\n\020ListUserResponse\022%\n\tbase_resp\030\001 \001(\013" +
-      "2\022.base.BaseResponse\022\036\n\005users\030\002 \003(\0132\017.gl" +
-      "ory_api.User\"N\n\025UserBindWechatRequest\022\'\n" +
-      "\014base_request\030\001 \001(\0132\021.base.BaseRequest\022\014" +
-      "\n\004code\030\003 \001(\t\"o\n\026UserBindWechatResponse\022%" +
-      "\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022\014\n" +
-      "\004bind\030\002 \001(\010\022\020\n\010nickname\030\003 \001(\t\022\016\n\006avatar\030" +
-      "\004 \001(\t\"B\n\027UserUnbindWechatRequest\022\'\n\014base" +
-      "_request\030\001 \001(\0132\021.base.BaseRequest\"A\n\030Use" +
-      "rUnbindWechatResponse\022%\n\tbase_resp\030\001 \001(\013" +
-      "2\022.base.BaseResponse\"<\n\021DeleteUserReques" +
-      "t\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReque" +
-      "st\";\n\022DeleteUserResponse\022%\n\tbase_resp\030\001 " +
-      "\001(\0132\022.base.BaseResponse\")\n\tUserMajor\022\r\n\005" +
-      "label\030\001 \001(\t\022\r\n\005value\030\002 \001(\003\">\n\023GetUserMaj" +
-      "orRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.B" +
-      "aseRequest\"g\n\024GetUserMajorResponse\022%\n\tba" +
-      "se_resp\030\001 \001(\0132\022.base.BaseResponse\022(\n\nuse" +
-      "r_major\030\002 \003(\0132\024.glory_api.UserMajor\"\235\001\n\t" +
-      "OwnAccess\022\n\n\002id\030\001 \001(\003\022\014\n\004name\030\002 \001(\t\022\014\n\004l" +
-      "ogo\030\003 \001(\t\022\016\n\006remark\030\004 \001(\t\022\014\n\004type\030\005 \001(\t\022" +
-      "\022\n\ncreated_at\030\006 \001(\t\022\022\n\nupdated_at\030\007 \001(\t\022" +
-      "\017\n\007shop_id\030\010 \001(\003\022\021\n\tshop_name\030\t \001(\t\"-\n\017O" +
-      "wnAccessHeader\022\r\n\005label\030\001 \001(\t\022\013\n\003key\030\002 \001" +
-      "(\t\"\215\001\n\024ListOwnAccessRequest\022\'\n\014base_requ" +
-      "est\030\001 \001(\0132\021.base.BaseRequest\022\016\n\006access\030\002" +
-      " \001(\t\022\017\n\007task_id\030\003 \001(\003\022+\n\npagination\030\004 \001(" +
-      "\0132\027.base.PaginationRequest\"\312\001\n\025ListOwnAc" +
-      "cessResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.B" +
-      "aseResponse\022,\n\npagination\030\002 \001(\0132\030.base.P" +
-      "aginationResponse\0221\n\raccess_header\030\003 \003(\013" +
-      "2\032.glory_api.OwnAccessHeader\022)\n\013access_l" +
-      "ist\030\004 \003(\0132\024.glory_api.OwnAccessB#\n\037com.z" +
-      "hijiejiaoyu.glory_api.userP\001b\006proto3"
+      "nse\022\035\n\004role\030\002 \003(\0132\017.glory_api.Role\022,\n\npa" +
+      "gination\030d \001(\0132\030.base.PaginationResponse" +
+      "\"[\n\021CreateRoleRequest\022\'\n\014base_request\030\001 " +
+      "\001(\0132\021.base.BaseRequest\022\035\n\004role\030\002 \001(\0132\017.g" +
+      "lory_api.Role\"L\n\022CreateRoleResponse\022%\n\tb" +
+      "ase_resp\030\001 \001(\0132\022.base.BaseResponse\022\017\n\007ro" +
+      "le_id\030\002 \001(\003\"l\n\031GiveRolePermissionRequest" +
+      "\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReques" +
+      "t\022\017\n\007role_id\030\002 \001(\003\022\025\n\rpermission_id\030\003 \003(" +
+      "\003\"C\n\032GiveRolePermissionResponse\022%\n\tbase_" +
+      "resp\030\001 \001(\0132\022.base.BaseResponse\"b\n\033Remove" +
+      "RolePermissionRequest\022\'\n\014base_request\030\001 " +
+      "\001(\0132\021.base.BaseRequest\022\032\n\022role_permissio" +
+      "n_id\030\003 \003(\003\"E\n\034RemoveRolePermissionRespon" +
+      "se\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespons" +
+      "e\"M\n\021DeleteRoleRequest\022\'\n\014base_request\030\001" +
+      " \001(\0132\021.base.BaseRequest\022\017\n\007role_id\030\002 \003(\003" +
+      "\";\n\022DeleteRoleResponse\022%\n\tbase_resp\030\001 \001(" +
+      "\0132\022.base.BaseResponse\"\203\001\n\010Resource\022\023\n\013re" +
+      "source_id\030\002 \001(\003\022\025\n\rresource_name\030\003 \001(\t\022\025" +
+      "\n\rresource_type\030\004 \001(\t\022\016\n\006source\030\005 \001(\t\022\021\n" +
+      "\tsource_id\030\006 \001(\003\022\021\n\ttenant_id\030\007 \001(\003\"\222\001\n\023" +
+      "ListResourceRequest\022\'\n\014base_request\030\001 \001(" +
+      "\0132\021.base.BaseRequest\022%\n\010resource\030\002 \001(\0132\023" +
+      ".glory_api.Resource\022+\n\npagination\030d \001(\0132" +
+      "\027.base.PaginationRequest\"\222\001\n\024ListResourc" +
+      "eResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Base" +
+      "Response\022%\n\010resource\030\002 \003(\0132\023.glory_api.R" +
+      "esource\022,\n\npagination\030d \001(\0132\030.base.Pagin" +
+      "ationResponse\"\230\001\n\016ListUserByRole\022\017\n\007user" +
+      "_id\030\001 \001(\003\022\r\n\005phone\030\002 \001(\t\022\021\n\tuser_name\030\003 " +
+      "\001(\t\022\021\n\ttenant_id\030\004 \001(\003\022\014\n\004role\030\005 \001(\t\022\022\n\n" +
+      "created_at\030\006 \001(\t\022\036\n\005roles\030\007 \003(\0132\017.glory_" +
+      "api.Role\"\241\001\n\025ListUserByRoleRequest\022\'\n\014ba" +
+      "se_request\030\001 \001(\0132\021.base.BaseRequest\022\021\n\tr" +
+      "ole_name\030\002 \001(\t\022\014\n\004name\030\003 \001(\t\022\021\n\ttenant_i" +
+      "d\030\004 \001(\003\022+\n\npagination\030d \001(\0132\027.base.Pagin" +
+      "ationRequest\"\226\001\n\026ListUserByRoleResponse\022" +
+      "%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022\'" +
+      "\n\004user\030\002 \003(\0132\031.glory_api.ListUserByRole\022" +
+      ",\n\npagination\030d \001(\0132\030.base.PaginationRes" +
+      "ponse\"b\n\021FollowUserRequest\022\'\n\014base_reque" +
+      "st\030\001 \001(\0132\021.base.BaseRequest\022\024\n\014following" +
+      "_id\030\002 \001(\003\022\016\n\006follow\030\003 \001(\010\";\n\022FollowUserR" +
+      "esponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRe" +
+      "sponse\"n\n\026ListMyFollowingRequest\022\'\n\014base" +
+      "_request\030\001 \001(\0132\021.base.BaseRequest\022+\n\npag" +
+      "ination\030d \001(\0132\027.base.PaginationRequest\"\235" +
+      "\001\n\027ListMyFollowingResponse\022%\n\tbase_resp\030" +
+      "\001 \001(\0132\022.base.BaseResponse\022-\n\016following_l" +
+      "ist\030\002 \003(\0132\025.glory_api.UserFollow\022,\n\npagi" +
+      "nation\030d \001(\0132\030.base.PaginationResponse\"m" +
+      "\n\025ListMyFollowerRequest\022\'\n\014base_request\030" +
+      "\001 \001(\0132\021.base.BaseRequest\022+\n\npagination\030d" +
+      " \001(\0132\027.base.PaginationRequest\"\233\001\n\026ListMy" +
+      "FollowerResponse\022%\n\tbase_resp\030\001 \001(\0132\022.ba" +
+      "se.BaseResponse\022,\n\rfollower_list\030\002 \003(\0132\025" +
+      ".glory_api.UserFollow\022,\n\npagination\030d \001(" +
+      "\0132\030.base.PaginationResponse\"k\n\023ListMyFri" +
+      "endRequest\022\'\n\014base_request\030\001 \001(\0132\021.base." +
+      "BaseRequest\022+\n\npagination\030d \001(\0132\027.base.P" +
+      "aginationRequest\"\227\001\n\024ListMyFriendRespons" +
+      "e\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse" +
+      "\022*\n\013friend_list\030\002 \003(\0132\025.glory_api.UserFo" +
+      "llow\022,\n\npagination\030d \001(\0132\030.base.Paginati" +
+      "onResponse\"D\n\031GetMySocialSummaryRequest\022" +
+      "\'\n\014base_request\030\001 \001(\0132\021.base.BaseRequest" +
+      "\"y\n\032GetMySocialSummaryResponse\022%\n\tbase_r" +
+      "esp\030\001 \001(\0132\022.base.BaseResponse\0224\n\016social_" +
+      "summary\030\002 \001(\0132\034.glory_api.UserSocialSumm" +
+      "ary\"\210\001\n\027UpdateUserTenantRequest\022\'\n\014base_" +
+      "request\030\001 \001(\0132\021.base.BaseRequest\022\017\n\007user" +
+      "_id\030\002 \001(\003\022\021\n\ttenant_id\030\003 \001(\003\022\017\n\007role_id\030" +
+      "\004 \001(\003\022\017\n\007dept_id\030\005 \001(\003\"A\n\030UpdateUserTena" +
+      "ntResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Bas" +
+      "eResponse\"L\n\017ListUserRequest\022\'\n\014base_req" +
+      "uest\030\001 \001(\0132\021.base.BaseRequest\022\020\n\010user_id" +
+      "s\030\002 \003(\003\"Y\n\020ListUserResponse\022%\n\tbase_resp" +
+      "\030\001 \001(\0132\022.base.BaseResponse\022\036\n\005users\030\002 \003(" +
+      "\0132\017.glory_api.User\"N\n\025UserBindWechatRequ" +
+      "est\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReq" +
+      "uest\022\014\n\004code\030\003 \001(\t\"o\n\026UserBindWechatResp" +
+      "onse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespo" +
+      "nse\022\014\n\004bind\030\002 \001(\010\022\020\n\010nickname\030\003 \001(\t\022\016\n\006a" +
+      "vatar\030\004 \001(\t\"B\n\027UserUnbindWechatRequest\022\'" +
+      "\n\014base_request\030\001 \001(\0132\021.base.BaseRequest\"" +
+      "A\n\030UserUnbindWechatResponse\022%\n\tbase_resp" +
+      "\030\001 \001(\0132\022.base.BaseResponse\"<\n\021DeleteUser" +
+      "Request\022\'\n\014base_request\030\001 \001(\0132\021.base.Bas" +
+      "eRequest\";\n\022DeleteUserResponse\022%\n\tbase_r" +
+      "esp\030\001 \001(\0132\022.base.BaseResponse\")\n\tUserMaj" +
+      "or\022\r\n\005label\030\001 \001(\t\022\r\n\005value\030\002 \001(\003\">\n\023GetU" +
+      "serMajorRequest\022\'\n\014base_request\030\001 \001(\0132\021." +
+      "base.BaseRequest\"g\n\024GetUserMajorResponse" +
+      "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022" +
+      "(\n\nuser_major\030\002 \003(\0132\024.glory_api.UserMajo" +
+      "r\"\235\001\n\tOwnAccess\022\n\n\002id\030\001 \001(\003\022\014\n\004name\030\002 \001(" +
+      "\t\022\014\n\004logo\030\003 \001(\t\022\016\n\006remark\030\004 \001(\t\022\014\n\004type\030" +
+      "\005 \001(\t\022\022\n\ncreated_at\030\006 \001(\t\022\022\n\nupdated_at\030" +
+      "\007 \001(\t\022\017\n\007shop_id\030\010 \001(\003\022\021\n\tshop_name\030\t \001(" +
+      "\t\"-\n\017OwnAccessHeader\022\r\n\005label\030\001 \001(\t\022\013\n\003k" +
+      "ey\030\002 \001(\t\"\215\001\n\024ListOwnAccessRequest\022\'\n\014bas" +
+      "e_request\030\001 \001(\0132\021.base.BaseRequest\022\016\n\006ac" +
+      "cess\030\002 \001(\t\022\017\n\007task_id\030\003 \001(\003\022+\n\npaginatio" +
+      "n\030\004 \001(\0132\027.base.PaginationRequest\"\312\001\n\025Lis" +
+      "tOwnAccessResponse\022%\n\tbase_resp\030\001 \001(\0132\022." +
+      "base.BaseResponse\022,\n\npagination\030\002 \001(\0132\030." +
+      "base.PaginationResponse\0221\n\raccess_header" +
+      "\030\003 \003(\0132\032.glory_api.OwnAccessHeader\022)\n\013ac" +
+      "cess_list\030\004 \003(\0132\024.glory_api.OwnAccessB#\n" +
+      "\037com.zhijiejiaoyu.glory_api.userP\001b\006prot" +
+      "o3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -773,435 +789,447 @@ public final class UserOuterClass {
     internal_static_glory_api_CheckVerifyCodeResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_CheckVerifyCodeResponse_descriptor,
-        new java.lang.String[] { "BaseResp", "Token", "Pass", });
-    internal_static_glory_api_LoginWithPasswordRequest_descriptor =
+        new java.lang.String[] { "BaseResp", "Token", "Pass", "ResetTicket", });
+    internal_static_glory_api_ResetPasswordRequest_descriptor =
       getDescriptor().getMessageTypes().get(12);
+    internal_static_glory_api_ResetPasswordRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ResetPasswordRequest_descriptor,
+        new java.lang.String[] { "BaseRequest", "Phone", "ResetTicket", "Password", });
+    internal_static_glory_api_ResetPasswordResponse_descriptor =
+      getDescriptor().getMessageTypes().get(13);
+    internal_static_glory_api_ResetPasswordResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ResetPasswordResponse_descriptor,
+        new java.lang.String[] { "BaseResp", });
+    internal_static_glory_api_LoginWithPasswordRequest_descriptor =
+      getDescriptor().getMessageTypes().get(14);
     internal_static_glory_api_LoginWithPasswordRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_LoginWithPasswordRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Phone", "Password", });
     internal_static_glory_api_LoginWithPasswordResponse_descriptor =
-      getDescriptor().getMessageTypes().get(13);
+      getDescriptor().getMessageTypes().get(15);
     internal_static_glory_api_LoginWithPasswordResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_LoginWithPasswordResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Data", });
     internal_static_glory_api_UpdatePasswordRequest_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_glory_api_UpdatePasswordRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdatePasswordRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Phone", "OriginPassword", "Password", });
     internal_static_glory_api_UpdatePasswordResponse_descriptor =
-      getDescriptor().getMessageTypes().get(15);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_glory_api_UpdatePasswordResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdatePasswordResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_GetUserRequest_descriptor =
-      getDescriptor().getMessageTypes().get(16);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_glory_api_GetUserRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetUserRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Language", });
     internal_static_glory_api_GetUserResponse_descriptor =
-      getDescriptor().getMessageTypes().get(17);
+      getDescriptor().getMessageTypes().get(19);
     internal_static_glory_api_GetUserResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetUserResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Data", "Tenant", "DeptDetail", "Notify", });
     internal_static_glory_api_GetUserByPhoneRequest_descriptor =
-      getDescriptor().getMessageTypes().get(18);
+      getDescriptor().getMessageTypes().get(20);
     internal_static_glory_api_GetUserByPhoneRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetUserByPhoneRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Phone", });
     internal_static_glory_api_GetUserByPhoneResponse_descriptor =
-      getDescriptor().getMessageTypes().get(19);
+      getDescriptor().getMessageTypes().get(21);
     internal_static_glory_api_GetUserByPhoneResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetUserByPhoneResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Found", "User", });
     internal_static_glory_api_UpdateUserRequest_descriptor =
-      getDescriptor().getMessageTypes().get(20);
+      getDescriptor().getMessageTypes().get(22);
     internal_static_glory_api_UpdateUserRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdateUserRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Data", });
     internal_static_glory_api_UpdateUserResponse_descriptor =
-      getDescriptor().getMessageTypes().get(21);
+      getDescriptor().getMessageTypes().get(23);
     internal_static_glory_api_UpdateUserResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdateUserResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_UpdatePhoneRequest_descriptor =
-      getDescriptor().getMessageTypes().get(22);
+      getDescriptor().getMessageTypes().get(24);
     internal_static_glory_api_UpdatePhoneRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdatePhoneRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Phone", "Code", });
     internal_static_glory_api_UpdatePhoneResponse_descriptor =
-      getDescriptor().getMessageTypes().get(23);
+      getDescriptor().getMessageTypes().get(25);
     internal_static_glory_api_UpdatePhoneResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdatePhoneResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_PagePermission_descriptor =
-      getDescriptor().getMessageTypes().get(24);
+      getDescriptor().getMessageTypes().get(26);
     internal_static_glory_api_PagePermission_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_PagePermission_descriptor,
         new java.lang.String[] { "BusinessSystem", "Page", "Id", "Name", "HasPermission", });
     internal_static_glory_api_GetUserPagePermissionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(25);
+      getDescriptor().getMessageTypes().get(27);
     internal_static_glory_api_GetUserPagePermissionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetUserPagePermissionRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "TenantId", "Language", });
     internal_static_glory_api_GetUserPagePermissionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(26);
+      getDescriptor().getMessageTypes().get(28);
     internal_static_glory_api_GetUserPagePermissionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetUserPagePermissionResponse_descriptor,
         new java.lang.String[] { "BaseResp", "PagePermission", });
     internal_static_glory_api_CreateRolePagePermissionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(27);
+      getDescriptor().getMessageTypes().get(29);
     internal_static_glory_api_CreateRolePagePermissionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_CreateRolePagePermissionRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "TenantId", "RoleName", "RoleType", "RoleDescription", "PagePermission", });
     internal_static_glory_api_CreateRolePagePermissionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(28);
+      getDescriptor().getMessageTypes().get(30);
     internal_static_glory_api_CreateRolePagePermissionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_CreateRolePagePermissionResponse_descriptor,
         new java.lang.String[] { "BaseResp", "RoleId", });
     internal_static_glory_api_GetRolePagePermissionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(29);
+      getDescriptor().getMessageTypes().get(31);
     internal_static_glory_api_GetRolePagePermissionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetRolePagePermissionRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "RoleId", "TenantId", "Language", });
     internal_static_glory_api_GetRolePagePermissionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(30);
+      getDescriptor().getMessageTypes().get(32);
     internal_static_glory_api_GetRolePagePermissionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetRolePagePermissionResponse_descriptor,
         new java.lang.String[] { "BaseResp", "TenantId", "RoleId", "RoleName", "RoleType", "RoleDescription", "RoleReadonly", "PagePermission", });
     internal_static_glory_api_UpdateRolePagePermissionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(31);
+      getDescriptor().getMessageTypes().get(33);
     internal_static_glory_api_UpdateRolePagePermissionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdateRolePagePermissionRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "TenantId", "RoleId", "RoleName", "RoleType", "RoleDescription", "PagePermission", });
     internal_static_glory_api_UpdateRolePagePermissionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(32);
+      getDescriptor().getMessageTypes().get(34);
     internal_static_glory_api_UpdateRolePagePermissionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdateRolePagePermissionResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_Permission_descriptor =
-      getDescriptor().getMessageTypes().get(33);
+      getDescriptor().getMessageTypes().get(35);
     internal_static_glory_api_Permission_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_Permission_descriptor,
         new java.lang.String[] { "PermissionId", "PermissionName", "ResourceId", "Permission", "Description", "TenantId", });
     internal_static_glory_api_ListPermissionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(34);
+      getDescriptor().getMessageTypes().get(36);
     internal_static_glory_api_ListPermissionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListPermissionRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "PermissionId", "PermissionName", "ResourceId", "Permission", "TenantId", "Pagination", });
     internal_static_glory_api_ListPermissionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(35);
+      getDescriptor().getMessageTypes().get(37);
     internal_static_glory_api_ListPermissionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListPermissionResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Permission", "Pagination", });
     internal_static_glory_api_RoleType_descriptor =
-      getDescriptor().getMessageTypes().get(36);
+      getDescriptor().getMessageTypes().get(38);
     internal_static_glory_api_RoleType_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_RoleType_descriptor,
         new java.lang.String[] { "Label", "Value", });
     internal_static_glory_api_GetRoleTypeRequest_descriptor =
-      getDescriptor().getMessageTypes().get(37);
+      getDescriptor().getMessageTypes().get(39);
     internal_static_glory_api_GetRoleTypeRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetRoleTypeRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Category", "Language", });
     internal_static_glory_api_GetRoleTypeResponse_descriptor =
-      getDescriptor().getMessageTypes().get(38);
+      getDescriptor().getMessageTypes().get(40);
     internal_static_glory_api_GetRoleTypeResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetRoleTypeResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Types", });
     internal_static_glory_api_Role_descriptor =
-      getDescriptor().getMessageTypes().get(39);
+      getDescriptor().getMessageTypes().get(41);
     internal_static_glory_api_Role_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_Role_descriptor,
         new java.lang.String[] { "RoleId", "RoleName", "RoleType", "RoleTypeName", "Description", "Readonly", "RolePermission", "Pages", });
     internal_static_glory_api_RolePermission_descriptor =
-      getDescriptor().getMessageTypes().get(40);
+      getDescriptor().getMessageTypes().get(42);
     internal_static_glory_api_RolePermission_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_RolePermission_descriptor,
         new java.lang.String[] { "RolePermissionId", "RoleId", "PermissionId", "Permission", });
     internal_static_glory_api_ListRoleRequest_descriptor =
-      getDescriptor().getMessageTypes().get(41);
+      getDescriptor().getMessageTypes().get(43);
     internal_static_glory_api_ListRoleRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListRoleRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "RoleId", "RoleName", "RoleType", "Language", "TenantId", "Pagination", });
     internal_static_glory_api_ListRoleResponse_descriptor =
-      getDescriptor().getMessageTypes().get(42);
+      getDescriptor().getMessageTypes().get(44);
     internal_static_glory_api_ListRoleResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListRoleResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Role", "Pagination", });
     internal_static_glory_api_CreateRoleRequest_descriptor =
-      getDescriptor().getMessageTypes().get(43);
+      getDescriptor().getMessageTypes().get(45);
     internal_static_glory_api_CreateRoleRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_CreateRoleRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Role", });
     internal_static_glory_api_CreateRoleResponse_descriptor =
-      getDescriptor().getMessageTypes().get(44);
+      getDescriptor().getMessageTypes().get(46);
     internal_static_glory_api_CreateRoleResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_CreateRoleResponse_descriptor,
         new java.lang.String[] { "BaseResp", "RoleId", });
     internal_static_glory_api_GiveRolePermissionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(45);
+      getDescriptor().getMessageTypes().get(47);
     internal_static_glory_api_GiveRolePermissionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GiveRolePermissionRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "RoleId", "PermissionId", });
     internal_static_glory_api_GiveRolePermissionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(46);
+      getDescriptor().getMessageTypes().get(48);
     internal_static_glory_api_GiveRolePermissionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GiveRolePermissionResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_RemoveRolePermissionRequest_descriptor =
-      getDescriptor().getMessageTypes().get(47);
+      getDescriptor().getMessageTypes().get(49);
     internal_static_glory_api_RemoveRolePermissionRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_RemoveRolePermissionRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "RolePermissionId", });
     internal_static_glory_api_RemoveRolePermissionResponse_descriptor =
-      getDescriptor().getMessageTypes().get(48);
+      getDescriptor().getMessageTypes().get(50);
     internal_static_glory_api_RemoveRolePermissionResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_RemoveRolePermissionResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_DeleteRoleRequest_descriptor =
-      getDescriptor().getMessageTypes().get(49);
+      getDescriptor().getMessageTypes().get(51);
     internal_static_glory_api_DeleteRoleRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_DeleteRoleRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "RoleId", });
     internal_static_glory_api_DeleteRoleResponse_descriptor =
-      getDescriptor().getMessageTypes().get(50);
+      getDescriptor().getMessageTypes().get(52);
     internal_static_glory_api_DeleteRoleResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_DeleteRoleResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_Resource_descriptor =
-      getDescriptor().getMessageTypes().get(51);
+      getDescriptor().getMessageTypes().get(53);
     internal_static_glory_api_Resource_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_Resource_descriptor,
         new java.lang.String[] { "ResourceId", "ResourceName", "ResourceType", "Source", "SourceId", "TenantId", });
     internal_static_glory_api_ListResourceRequest_descriptor =
-      getDescriptor().getMessageTypes().get(52);
+      getDescriptor().getMessageTypes().get(54);
     internal_static_glory_api_ListResourceRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListResourceRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Resource", "Pagination", });
     internal_static_glory_api_ListResourceResponse_descriptor =
-      getDescriptor().getMessageTypes().get(53);
+      getDescriptor().getMessageTypes().get(55);
     internal_static_glory_api_ListResourceResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListResourceResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Resource", "Pagination", });
     internal_static_glory_api_ListUserByRole_descriptor =
-      getDescriptor().getMessageTypes().get(54);
+      getDescriptor().getMessageTypes().get(56);
     internal_static_glory_api_ListUserByRole_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListUserByRole_descriptor,
         new java.lang.String[] { "UserId", "Phone", "UserName", "TenantId", "Role", "CreatedAt", "Roles", });
     internal_static_glory_api_ListUserByRoleRequest_descriptor =
-      getDescriptor().getMessageTypes().get(55);
+      getDescriptor().getMessageTypes().get(57);
     internal_static_glory_api_ListUserByRoleRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListUserByRoleRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "RoleName", "Name", "TenantId", "Pagination", });
     internal_static_glory_api_ListUserByRoleResponse_descriptor =
-      getDescriptor().getMessageTypes().get(56);
+      getDescriptor().getMessageTypes().get(58);
     internal_static_glory_api_ListUserByRoleResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListUserByRoleResponse_descriptor,
         new java.lang.String[] { "BaseResp", "User", "Pagination", });
     internal_static_glory_api_FollowUserRequest_descriptor =
-      getDescriptor().getMessageTypes().get(57);
+      getDescriptor().getMessageTypes().get(59);
     internal_static_glory_api_FollowUserRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_FollowUserRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "FollowingId", "Follow", });
     internal_static_glory_api_FollowUserResponse_descriptor =
-      getDescriptor().getMessageTypes().get(58);
+      getDescriptor().getMessageTypes().get(60);
     internal_static_glory_api_FollowUserResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_FollowUserResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_ListMyFollowingRequest_descriptor =
-      getDescriptor().getMessageTypes().get(59);
+      getDescriptor().getMessageTypes().get(61);
     internal_static_glory_api_ListMyFollowingRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListMyFollowingRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Pagination", });
     internal_static_glory_api_ListMyFollowingResponse_descriptor =
-      getDescriptor().getMessageTypes().get(60);
+      getDescriptor().getMessageTypes().get(62);
     internal_static_glory_api_ListMyFollowingResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListMyFollowingResponse_descriptor,
         new java.lang.String[] { "BaseResp", "FollowingList", "Pagination", });
     internal_static_glory_api_ListMyFollowerRequest_descriptor =
-      getDescriptor().getMessageTypes().get(61);
+      getDescriptor().getMessageTypes().get(63);
     internal_static_glory_api_ListMyFollowerRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListMyFollowerRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Pagination", });
     internal_static_glory_api_ListMyFollowerResponse_descriptor =
-      getDescriptor().getMessageTypes().get(62);
+      getDescriptor().getMessageTypes().get(64);
     internal_static_glory_api_ListMyFollowerResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListMyFollowerResponse_descriptor,
         new java.lang.String[] { "BaseResp", "FollowerList", "Pagination", });
     internal_static_glory_api_ListMyFriendRequest_descriptor =
-      getDescriptor().getMessageTypes().get(63);
+      getDescriptor().getMessageTypes().get(65);
     internal_static_glory_api_ListMyFriendRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListMyFriendRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Pagination", });
     internal_static_glory_api_ListMyFriendResponse_descriptor =
-      getDescriptor().getMessageTypes().get(64);
+      getDescriptor().getMessageTypes().get(66);
     internal_static_glory_api_ListMyFriendResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListMyFriendResponse_descriptor,
         new java.lang.String[] { "BaseResp", "FriendList", "Pagination", });
     internal_static_glory_api_GetMySocialSummaryRequest_descriptor =
-      getDescriptor().getMessageTypes().get(65);
+      getDescriptor().getMessageTypes().get(67);
     internal_static_glory_api_GetMySocialSummaryRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetMySocialSummaryRequest_descriptor,
         new java.lang.String[] { "BaseRequest", });
     internal_static_glory_api_GetMySocialSummaryResponse_descriptor =
-      getDescriptor().getMessageTypes().get(66);
+      getDescriptor().getMessageTypes().get(68);
     internal_static_glory_api_GetMySocialSummaryResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetMySocialSummaryResponse_descriptor,
         new java.lang.String[] { "BaseResp", "SocialSummary", });
     internal_static_glory_api_UpdateUserTenantRequest_descriptor =
-      getDescriptor().getMessageTypes().get(67);
+      getDescriptor().getMessageTypes().get(69);
     internal_static_glory_api_UpdateUserTenantRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdateUserTenantRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "UserId", "TenantId", "RoleId", "DeptId", });
     internal_static_glory_api_UpdateUserTenantResponse_descriptor =
-      getDescriptor().getMessageTypes().get(68);
+      getDescriptor().getMessageTypes().get(70);
     internal_static_glory_api_UpdateUserTenantResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UpdateUserTenantResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_ListUserRequest_descriptor =
-      getDescriptor().getMessageTypes().get(69);
+      getDescriptor().getMessageTypes().get(71);
     internal_static_glory_api_ListUserRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListUserRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "UserIds", });
     internal_static_glory_api_ListUserResponse_descriptor =
-      getDescriptor().getMessageTypes().get(70);
+      getDescriptor().getMessageTypes().get(72);
     internal_static_glory_api_ListUserResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListUserResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Users", });
     internal_static_glory_api_UserBindWechatRequest_descriptor =
-      getDescriptor().getMessageTypes().get(71);
+      getDescriptor().getMessageTypes().get(73);
     internal_static_glory_api_UserBindWechatRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UserBindWechatRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Code", });
     internal_static_glory_api_UserBindWechatResponse_descriptor =
-      getDescriptor().getMessageTypes().get(72);
+      getDescriptor().getMessageTypes().get(74);
     internal_static_glory_api_UserBindWechatResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UserBindWechatResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Bind", "Nickname", "Avatar", });
     internal_static_glory_api_UserUnbindWechatRequest_descriptor =
-      getDescriptor().getMessageTypes().get(73);
+      getDescriptor().getMessageTypes().get(75);
     internal_static_glory_api_UserUnbindWechatRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UserUnbindWechatRequest_descriptor,
         new java.lang.String[] { "BaseRequest", });
     internal_static_glory_api_UserUnbindWechatResponse_descriptor =
-      getDescriptor().getMessageTypes().get(74);
+      getDescriptor().getMessageTypes().get(76);
     internal_static_glory_api_UserUnbindWechatResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UserUnbindWechatResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_DeleteUserRequest_descriptor =
-      getDescriptor().getMessageTypes().get(75);
+      getDescriptor().getMessageTypes().get(77);
     internal_static_glory_api_DeleteUserRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_DeleteUserRequest_descriptor,
         new java.lang.String[] { "BaseRequest", });
     internal_static_glory_api_DeleteUserResponse_descriptor =
-      getDescriptor().getMessageTypes().get(76);
+      getDescriptor().getMessageTypes().get(78);
     internal_static_glory_api_DeleteUserResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_DeleteUserResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
     internal_static_glory_api_UserMajor_descriptor =
-      getDescriptor().getMessageTypes().get(77);
+      getDescriptor().getMessageTypes().get(79);
     internal_static_glory_api_UserMajor_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_UserMajor_descriptor,
         new java.lang.String[] { "Label", "Value", });
     internal_static_glory_api_GetUserMajorRequest_descriptor =
-      getDescriptor().getMessageTypes().get(78);
+      getDescriptor().getMessageTypes().get(80);
     internal_static_glory_api_GetUserMajorRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetUserMajorRequest_descriptor,
         new java.lang.String[] { "BaseRequest", });
     internal_static_glory_api_GetUserMajorResponse_descriptor =
-      getDescriptor().getMessageTypes().get(79);
+      getDescriptor().getMessageTypes().get(81);
     internal_static_glory_api_GetUserMajorResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_GetUserMajorResponse_descriptor,
         new java.lang.String[] { "BaseResp", "UserMajor", });
     internal_static_glory_api_OwnAccess_descriptor =
-      getDescriptor().getMessageTypes().get(80);
+      getDescriptor().getMessageTypes().get(82);
     internal_static_glory_api_OwnAccess_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_OwnAccess_descriptor,
         new java.lang.String[] { "Id", "Name", "Logo", "Remark", "Type", "CreatedAt", "UpdatedAt", "ShopId", "ShopName", });
     internal_static_glory_api_OwnAccessHeader_descriptor =
-      getDescriptor().getMessageTypes().get(81);
+      getDescriptor().getMessageTypes().get(83);
     internal_static_glory_api_OwnAccessHeader_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_OwnAccessHeader_descriptor,
         new java.lang.String[] { "Label", "Key", });
     internal_static_glory_api_ListOwnAccessRequest_descriptor =
-      getDescriptor().getMessageTypes().get(82);
+      getDescriptor().getMessageTypes().get(84);
     internal_static_glory_api_ListOwnAccessRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListOwnAccessRequest_descriptor,
         new java.lang.String[] { "BaseRequest", "Access", "TaskId", "Pagination", });
     internal_static_glory_api_ListOwnAccessResponse_descriptor =
-      getDescriptor().getMessageTypes().get(83);
+      getDescriptor().getMessageTypes().get(85);
     internal_static_glory_api_ListOwnAccessResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListOwnAccessResponse_descriptor,
