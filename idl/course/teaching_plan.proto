@@ -157,3 +157,25 @@ message DeleteTeachingTaskRequest {
 message DeleteTeachingTaskResponse {
     base.BaseResponse base_resp = 1;
 }
+
+// 结课：老师显式结课，仅进行中任务可结课；需已授完全部课节(current_lesson_no >= total_lesson_no)
+message FinishTeachingTaskRequest {
+    base.BaseRequest base_request = 1;
+    int64 task_id = 2; // 授课任务ID(在授课程卡片 task_id)
+}
+
+message FinishTeachingTaskResponse {
+    base.BaseResponse base_resp = 1;
+    int32 status = 2; // 任务状态(固定 2 已结课)
+}
+
+// 重新开启授课：已结课任务恢复为进行中，保留当前授课进度与逐资源进度
+message ReopenTeachingTaskRequest {
+    base.BaseRequest base_request = 1;
+    int64 task_id = 2; // 授课任务ID(已结课卡片 task_id)
+}
+
+message ReopenTeachingTaskResponse {
+    base.BaseResponse base_resp = 1;
+    int32 status = 2; // 任务状态(固定 1 进行中)
+}
