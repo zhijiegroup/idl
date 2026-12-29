@@ -379,3 +379,59 @@ final $typed_data.Uint8List deleteTeachingTaskResponseDescriptor = $convert.base
     'ChpEZWxldGVUZWFjaGluZ1Rhc2tSZXNwb25zZRIvCgliYXNlX3Jlc3AYASABKAsyEi5iYXNlLk'
     'Jhc2VSZXNwb25zZVIIYmFzZVJlc3A=');
 
+@$core.Deprecated('Use finishTeachingTaskRequestDescriptor instead')
+const FinishTeachingTaskRequest$json = {
+  '1': 'FinishTeachingTaskRequest',
+  '2': [
+    {'1': 'base_request', '3': 1, '4': 1, '5': 11, '6': '.base.BaseRequest', '10': 'baseRequest'},
+    {'1': 'task_id', '3': 2, '4': 1, '5': 3, '10': 'taskId'},
+  ],
+};
+
+/// Descriptor for `FinishTeachingTaskRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List finishTeachingTaskRequestDescriptor = $convert.base64Decode(
+    'ChlGaW5pc2hUZWFjaGluZ1Rhc2tSZXF1ZXN0EjQKDGJhc2VfcmVxdWVzdBgBIAEoCzIRLmJhc2'
+    'UuQmFzZVJlcXVlc3RSC2Jhc2VSZXF1ZXN0EhcKB3Rhc2tfaWQYAiABKANSBnRhc2tJZA==');
+
+@$core.Deprecated('Use finishTeachingTaskResponseDescriptor instead')
+const FinishTeachingTaskResponse$json = {
+  '1': 'FinishTeachingTaskResponse',
+  '2': [
+    {'1': 'base_resp', '3': 1, '4': 1, '5': 11, '6': '.base.BaseResponse', '10': 'baseResp'},
+    {'1': 'status', '3': 2, '4': 1, '5': 5, '10': 'status'},
+  ],
+};
+
+/// Descriptor for `FinishTeachingTaskResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List finishTeachingTaskResponseDescriptor = $convert.base64Decode(
+    'ChpGaW5pc2hUZWFjaGluZ1Rhc2tSZXNwb25zZRIvCgliYXNlX3Jlc3AYASABKAsyEi5iYXNlLk'
+    'Jhc2VSZXNwb25zZVIIYmFzZVJlc3ASFgoGc3RhdHVzGAIgASgFUgZzdGF0dXM=');
+
+@$core.Deprecated('Use reopenTeachingTaskRequestDescriptor instead')
+const ReopenTeachingTaskRequest$json = {
+  '1': 'ReopenTeachingTaskRequest',
+  '2': [
+    {'1': 'base_request', '3': 1, '4': 1, '5': 11, '6': '.base.BaseRequest', '10': 'baseRequest'},
+    {'1': 'task_id', '3': 2, '4': 1, '5': 3, '10': 'taskId'},
+  ],
+};
+
+/// Descriptor for `ReopenTeachingTaskRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List reopenTeachingTaskRequestDescriptor = $convert.base64Decode(
+    'ChlSZW9wZW5UZWFjaGluZ1Rhc2tSZXF1ZXN0EjQKDGJhc2VfcmVxdWVzdBgBIAEoCzIRLmJhc2'
+    'UuQmFzZVJlcXVlc3RSC2Jhc2VSZXF1ZXN0EhcKB3Rhc2tfaWQYAiABKANSBnRhc2tJZA==');
+
+@$core.Deprecated('Use reopenTeachingTaskResponseDescriptor instead')
+const ReopenTeachingTaskResponse$json = {
+  '1': 'ReopenTeachingTaskResponse',
+  '2': [
+    {'1': 'base_resp', '3': 1, '4': 1, '5': 11, '6': '.base.BaseResponse', '10': 'baseResp'},
+    {'1': 'status', '3': 2, '4': 1, '5': 5, '10': 'status'},
+  ],
+};
+
+/// Descriptor for `ReopenTeachingTaskResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List reopenTeachingTaskResponseDescriptor = $convert.base64Decode(
+    'ChpSZW9wZW5UZWFjaGluZ1Rhc2tSZXNwb25zZRIvCgliYXNlX3Jlc3AYASABKAsyEi5iYXNlLk'
+    'Jhc2VSZXNwb25zZVIIYmFzZVJlc3ASFgoGc3RhdHVzGAIgASgFUgZzdGF0dXM=');
+

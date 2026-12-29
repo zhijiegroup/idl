@@ -1577,6 +1577,16 @@ CreateLivePlanProduct create live plan product */
     request: teaching_plan.DeleteTeachingTaskRequest
   ): Promise<teaching_plan.DeleteTeachingTaskResponse>;
 
+  /** 结课(显式操作，需已授完全部课节) */
+  FinishTeachingTask(
+    request: teaching_plan.FinishTeachingTaskRequest
+  ): Promise<teaching_plan.FinishTeachingTaskResponse>;
+
+  /** 重新开启授课(已结课 -> 进行中，进度保留) */
+  ReopenTeachingTask(
+    request: teaching_plan.ReopenTeachingTaskRequest
+  ): Promise<teaching_plan.ReopenTeachingTaskResponse>;
+
   /** 培养方案 */
   CreateEduScheme(
     request: edu_scheme.CreateEduSchemeRequest

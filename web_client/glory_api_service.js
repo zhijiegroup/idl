@@ -2758,6 +2758,22 @@ export class glory_api {
     );
   }
 
+  FinishTeachingTask(request) {
+    const uri = `${this.uriPrefix}/api/course/finish_teaching_task`;
+    const body = JSONbigint.stringify(request);
+    return fetch(uri, { method: "POST", headers, body, credentials }).then(
+      handleResponse
+    );
+  }
+
+  ReopenTeachingTask(request) {
+    const uri = `${this.uriPrefix}/api/course/reopen_teaching_task`;
+    const body = JSONbigint.stringify(request);
+    return fetch(uri, { method: "POST", headers, body, credentials }).then(
+      handleResponse
+    );
+  }
+
   CreateEduScheme(request) {
     const uri = `${this.uriPrefix}/api/course/create_edu_scheme`;
     const body = JSONbigint.stringify(request);

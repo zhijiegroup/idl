@@ -1101,6 +1101,12 @@ class glory_apiApi {
   $async.Future<$49.DeleteTeachingTaskResponse> deleteTeachingTask($pb.ClientContext? ctx, $49.DeleteTeachingTaskRequest request) =>
     _client.invoke<$49.DeleteTeachingTaskResponse>(ctx, 'glory_api', 'DeleteTeachingTask', request, $49.DeleteTeachingTaskResponse())
   ;
+  $async.Future<$49.FinishTeachingTaskResponse> finishTeachingTask($pb.ClientContext? ctx, $49.FinishTeachingTaskRequest request) =>
+    _client.invoke<$49.FinishTeachingTaskResponse>(ctx, 'glory_api', 'FinishTeachingTask', request, $49.FinishTeachingTaskResponse())
+  ;
+  $async.Future<$49.ReopenTeachingTaskResponse> reopenTeachingTask($pb.ClientContext? ctx, $49.ReopenTeachingTaskRequest request) =>
+    _client.invoke<$49.ReopenTeachingTaskResponse>(ctx, 'glory_api', 'ReopenTeachingTask', request, $49.ReopenTeachingTaskResponse())
+  ;
   $async.Future<$50.CreateEduSchemeResponse> createEduScheme($pb.ClientContext? ctx, $50.CreateEduSchemeRequest request) =>
     _client.invoke<$50.CreateEduSchemeResponse>(ctx, 'glory_api', 'CreateEduScheme', request, $50.CreateEduSchemeResponse())
   ;

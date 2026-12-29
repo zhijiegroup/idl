@@ -1917,6 +1917,272 @@ class DeleteTeachingTaskResponse extends $pb.GeneratedMessage {
   $0.BaseResponse ensureBaseResp() => $_ensure(0);
 }
 
+/// 结课：老师显式结课，仅进行中任务可结课；需已授完全部课节(current_lesson_no >= total_lesson_no)
+class FinishTeachingTaskRequest extends $pb.GeneratedMessage {
+  factory FinishTeachingTaskRequest({
+    $0.BaseRequest? baseRequest,
+    $fixnum.Int64? taskId,
+  }) {
+    final $result = create();
+    if (baseRequest != null) {
+      $result.baseRequest = baseRequest;
+    }
+    if (taskId != null) {
+      $result.taskId = taskId;
+    }
+    return $result;
+  }
+  FinishTeachingTaskRequest._() : super();
+  factory FinishTeachingTaskRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory FinishTeachingTaskRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FinishTeachingTaskRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'glory_api'), createEmptyInstance: create)
+    ..aOM<$0.BaseRequest>(1, _omitFieldNames ? '' : 'baseRequest', subBuilder: $0.BaseRequest.create)
+    ..aInt64(2, _omitFieldNames ? '' : 'taskId')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  FinishTeachingTaskRequest clone() => FinishTeachingTaskRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  FinishTeachingTaskRequest copyWith(void Function(FinishTeachingTaskRequest) updates) => super.copyWith((message) => updates(message as FinishTeachingTaskRequest)) as FinishTeachingTaskRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FinishTeachingTaskRequest create() => FinishTeachingTaskRequest._();
+  FinishTeachingTaskRequest createEmptyInstance() => create();
+  static $pb.PbList<FinishTeachingTaskRequest> createRepeated() => $pb.PbList<FinishTeachingTaskRequest>();
+  @$core.pragma('dart2js:noInline')
+  static FinishTeachingTaskRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FinishTeachingTaskRequest>(create);
+  static FinishTeachingTaskRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.BaseRequest get baseRequest => $_getN(0);
+  @$pb.TagNumber(1)
+  set baseRequest($0.BaseRequest v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasBaseRequest() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBaseRequest() => clearField(1);
+  @$pb.TagNumber(1)
+  $0.BaseRequest ensureBaseRequest() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get taskId => $_getI64(1);
+  @$pb.TagNumber(2)
+  set taskId($fixnum.Int64 v) { $_setInt64(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasTaskId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTaskId() => clearField(2);
+}
+
+class FinishTeachingTaskResponse extends $pb.GeneratedMessage {
+  factory FinishTeachingTaskResponse({
+    $0.BaseResponse? baseResp,
+    $core.int? status,
+  }) {
+    final $result = create();
+    if (baseResp != null) {
+      $result.baseResp = baseResp;
+    }
+    if (status != null) {
+      $result.status = status;
+    }
+    return $result;
+  }
+  FinishTeachingTaskResponse._() : super();
+  factory FinishTeachingTaskResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory FinishTeachingTaskResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'FinishTeachingTaskResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'glory_api'), createEmptyInstance: create)
+    ..aOM<$0.BaseResponse>(1, _omitFieldNames ? '' : 'baseResp', subBuilder: $0.BaseResponse.create)
+    ..a<$core.int>(2, _omitFieldNames ? '' : 'status', $pb.PbFieldType.O3)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  FinishTeachingTaskResponse clone() => FinishTeachingTaskResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  FinishTeachingTaskResponse copyWith(void Function(FinishTeachingTaskResponse) updates) => super.copyWith((message) => updates(message as FinishTeachingTaskResponse)) as FinishTeachingTaskResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static FinishTeachingTaskResponse create() => FinishTeachingTaskResponse._();
+  FinishTeachingTaskResponse createEmptyInstance() => create();
+  static $pb.PbList<FinishTeachingTaskResponse> createRepeated() => $pb.PbList<FinishTeachingTaskResponse>();
+  @$core.pragma('dart2js:noInline')
+  static FinishTeachingTaskResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<FinishTeachingTaskResponse>(create);
+  static FinishTeachingTaskResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.BaseResponse get baseResp => $_getN(0);
+  @$pb.TagNumber(1)
+  set baseResp($0.BaseResponse v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasBaseResp() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBaseResp() => clearField(1);
+  @$pb.TagNumber(1)
+  $0.BaseResponse ensureBaseResp() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.int get status => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set status($core.int v) { $_setSignedInt32(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasStatus() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearStatus() => clearField(2);
+}
+
+/// 重新开启授课：已结课任务恢复为进行中，保留当前授课进度与逐资源进度
+class ReopenTeachingTaskRequest extends $pb.GeneratedMessage {
+  factory ReopenTeachingTaskRequest({
+    $0.BaseRequest? baseRequest,
+    $fixnum.Int64? taskId,
+  }) {
+    final $result = create();
+    if (baseRequest != null) {
+      $result.baseRequest = baseRequest;
+    }
+    if (taskId != null) {
+      $result.taskId = taskId;
+    }
+    return $result;
+  }
+  ReopenTeachingTaskRequest._() : super();
+  factory ReopenTeachingTaskRequest.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory ReopenTeachingTaskRequest.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ReopenTeachingTaskRequest', package: const $pb.PackageName(_omitMessageNames ? '' : 'glory_api'), createEmptyInstance: create)
+    ..aOM<$0.BaseRequest>(1, _omitFieldNames ? '' : 'baseRequest', subBuilder: $0.BaseRequest.create)
+    ..aInt64(2, _omitFieldNames ? '' : 'taskId')
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  ReopenTeachingTaskRequest clone() => ReopenTeachingTaskRequest()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  ReopenTeachingTaskRequest copyWith(void Function(ReopenTeachingTaskRequest) updates) => super.copyWith((message) => updates(message as ReopenTeachingTaskRequest)) as ReopenTeachingTaskRequest;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ReopenTeachingTaskRequest create() => ReopenTeachingTaskRequest._();
+  ReopenTeachingTaskRequest createEmptyInstance() => create();
+  static $pb.PbList<ReopenTeachingTaskRequest> createRepeated() => $pb.PbList<ReopenTeachingTaskRequest>();
+  @$core.pragma('dart2js:noInline')
+  static ReopenTeachingTaskRequest getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReopenTeachingTaskRequest>(create);
+  static ReopenTeachingTaskRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.BaseRequest get baseRequest => $_getN(0);
+  @$pb.TagNumber(1)
+  set baseRequest($0.BaseRequest v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasBaseRequest() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBaseRequest() => clearField(1);
+  @$pb.TagNumber(1)
+  $0.BaseRequest ensureBaseRequest() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $fixnum.Int64 get taskId => $_getI64(1);
+  @$pb.TagNumber(2)
+  set taskId($fixnum.Int64 v) { $_setInt64(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasTaskId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearTaskId() => clearField(2);
+}
+
+class ReopenTeachingTaskResponse extends $pb.GeneratedMessage {
+  factory ReopenTeachingTaskResponse({
+    $0.BaseResponse? baseResp,
+    $core.int? status,
+  }) {
+    final $result = create();
+    if (baseResp != null) {
+      $result.baseResp = baseResp;
+    }
+    if (status != null) {
+      $result.status = status;
+    }
+    return $result;
+  }
+  ReopenTeachingTaskResponse._() : super();
+  factory ReopenTeachingTaskResponse.fromBuffer($core.List<$core.int> i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromBuffer(i, r);
+  factory ReopenTeachingTaskResponse.fromJson($core.String i, [$pb.ExtensionRegistry r = $pb.ExtensionRegistry.EMPTY]) => create()..mergeFromJson(i, r);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(_omitMessageNames ? '' : 'ReopenTeachingTaskResponse', package: const $pb.PackageName(_omitMessageNames ? '' : 'glory_api'), createEmptyInstance: create)
+    ..aOM<$0.BaseResponse>(1, _omitFieldNames ? '' : 'baseResp', subBuilder: $0.BaseResponse.create)
+    ..a<$core.int>(2, _omitFieldNames ? '' : 'status', $pb.PbFieldType.O3)
+    ..hasRequiredFields = false
+  ;
+
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.deepCopy] instead. '
+  'Will be removed in next major version')
+  ReopenTeachingTaskResponse clone() => ReopenTeachingTaskResponse()..mergeFromMessage(this);
+  @$core.Deprecated(
+  'Using this can add significant overhead to your binary. '
+  'Use [GeneratedMessageGenericExtensions.rebuild] instead. '
+  'Will be removed in next major version')
+  ReopenTeachingTaskResponse copyWith(void Function(ReopenTeachingTaskResponse) updates) => super.copyWith((message) => updates(message as ReopenTeachingTaskResponse)) as ReopenTeachingTaskResponse;
+
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static ReopenTeachingTaskResponse create() => ReopenTeachingTaskResponse._();
+  ReopenTeachingTaskResponse createEmptyInstance() => create();
+  static $pb.PbList<ReopenTeachingTaskResponse> createRepeated() => $pb.PbList<ReopenTeachingTaskResponse>();
+  @$core.pragma('dart2js:noInline')
+  static ReopenTeachingTaskResponse getDefault() => _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReopenTeachingTaskResponse>(create);
+  static ReopenTeachingTaskResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.BaseResponse get baseResp => $_getN(0);
+  @$pb.TagNumber(1)
+  set baseResp($0.BaseResponse v) { setField(1, v); }
+  @$pb.TagNumber(1)
+  $core.bool hasBaseResp() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBaseResp() => clearField(1);
+  @$pb.TagNumber(1)
+  $0.BaseResponse ensureBaseResp() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.int get status => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set status($core.int v) { $_setSignedInt32(1, v); }
+  @$pb.TagNumber(2)
+  $core.bool hasStatus() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearStatus() => clearField(2);
+}
+
 
 const _omitFieldNames = $core.bool.fromEnvironment('protobuf.omit_field_names');
 const _omitMessageNames = $core.bool.fromEnvironment('protobuf.omit_message_names');

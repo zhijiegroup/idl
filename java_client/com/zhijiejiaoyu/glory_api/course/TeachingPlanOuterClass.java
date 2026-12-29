@@ -114,6 +114,26 @@ public final class TeachingPlanOuterClass {
   static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_glory_api_DeleteTeachingTaskResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_FinishTeachingTaskRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_FinishTeachingTaskRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_FinishTeachingTaskResponse_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_FinishTeachingTaskResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ReopenTeachingTaskRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ReopenTeachingTaskRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ReopenTeachingTaskResponse_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ReopenTeachingTaskResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -198,8 +218,16 @@ public final class TeachingPlanOuterClass {
       "e_request\030\001 \001(\0132\021.base.BaseRequest\022\017\n\007ta" +
       "sk_id\030\002 \001(\003\"C\n\032DeleteTeachingTaskRespons" +
       "e\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse" +
-      "B%\n!com.zhijiejiaoyu.glory_api.courseP\001b" +
-      "\006proto3"
+      "\"U\n\031FinishTeachingTaskRequest\022\'\n\014base_re" +
+      "quest\030\001 \001(\0132\021.base.BaseRequest\022\017\n\007task_i" +
+      "d\030\002 \001(\003\"S\n\032FinishTeachingTaskResponse\022%\n" +
+      "\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022\016\n\006" +
+      "status\030\002 \001(\005\"U\n\031ReopenTeachingTaskReques" +
+      "t\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReque" +
+      "st\022\017\n\007task_id\030\002 \001(\003\"S\n\032ReopenTeachingTas" +
+      "kResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Base" +
+      "Response\022\016\n\006status\030\002 \001(\005B%\n!com.zhijieji" +
+      "aoyu.glory_api.courseP\001b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -327,6 +355,30 @@ public final class TeachingPlanOuterClass {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_DeleteTeachingTaskResponse_descriptor,
         new java.lang.String[] { "BaseResp", });
+    internal_static_glory_api_FinishTeachingTaskRequest_descriptor =
+      getDescriptor().getMessageTypes().get(20);
+    internal_static_glory_api_FinishTeachingTaskRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_FinishTeachingTaskRequest_descriptor,
+        new java.lang.String[] { "BaseRequest", "TaskId", });
+    internal_static_glory_api_FinishTeachingTaskResponse_descriptor =
+      getDescriptor().getMessageTypes().get(21);
+    internal_static_glory_api_FinishTeachingTaskResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_FinishTeachingTaskResponse_descriptor,
+        new java.lang.String[] { "BaseResp", "Status", });
+    internal_static_glory_api_ReopenTeachingTaskRequest_descriptor =
+      getDescriptor().getMessageTypes().get(22);
+    internal_static_glory_api_ReopenTeachingTaskRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ReopenTeachingTaskRequest_descriptor,
+        new java.lang.String[] { "BaseRequest", "TaskId", });
+    internal_static_glory_api_ReopenTeachingTaskResponse_descriptor =
+      getDescriptor().getMessageTypes().get(23);
+    internal_static_glory_api_ReopenTeachingTaskResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ReopenTeachingTaskResponse_descriptor,
+        new java.lang.String[] { "BaseResp", "Status", });
     com.zhijiejiaoyu.base.Base.getDescriptor();
     com.zhijiejiaoyu.glory_api.course.Module.getDescriptor();
   }

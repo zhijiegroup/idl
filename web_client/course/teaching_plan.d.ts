@@ -191,3 +191,29 @@ export interface DeleteTeachingTaskRequest {
 export interface DeleteTeachingTaskResponse {
   base_resp?: base.BaseResponse;
 }
+
+/** 结课：老师显式结课，仅进行中任务可结课；需已授完全部课节(current_lesson_no >= total_lesson_no) */
+export interface FinishTeachingTaskRequest {
+  base_request?: base.BaseRequest;
+  /** 授课任务ID(在授课程卡片 task_id) */
+  task_id?: string;
+}
+
+export interface FinishTeachingTaskResponse {
+  base_resp?: base.BaseResponse;
+  /** 任务状态(固定 2 已结课) */
+  status?: number;
+}
+
+/** 重新开启授课：已结课任务恢复为进行中，保留当前授课进度与逐资源进度 */
+export interface ReopenTeachingTaskRequest {
+  base_request?: base.BaseRequest;
+  /** 授课任务ID(已结课卡片 task_id) */
+  task_id?: string;
+}
+
+export interface ReopenTeachingTaskResponse {
+  base_resp?: base.BaseResponse;
+  /** 任务状态(固定 1 进行中) */
+  status?: number;
+}
