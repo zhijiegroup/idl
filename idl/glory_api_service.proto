@@ -1395,6 +1395,16 @@ service glory_api {
     option (api.post) = '/api/course/delete_teaching_task';
   }
 
+  // 结课(显式操作，需已授完全部课节)
+  rpc FinishTeachingTask(FinishTeachingTaskRequest) returns (FinishTeachingTaskResponse) {
+    option (api.post) = '/api/course/finish_teaching_task';
+  }
+
+  // 重新开启授课(已结课 -> 进行中，进度保留)
+  rpc ReopenTeachingTask(ReopenTeachingTaskRequest) returns (ReopenTeachingTaskResponse) {
+    option (api.post) = '/api/course/reopen_teaching_task';
+  }
+
   // 培养方案
   rpc CreateEduScheme(CreateEduSchemeRequest) returns (CreateEduSchemeResponse) {
     option (api.post) = '/api/course/create_edu_scheme';
