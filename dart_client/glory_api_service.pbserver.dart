@@ -416,6 +416,7 @@ abstract class glory_apiServiceBase extends $pb.GeneratedService {
   $async.Future<$48.ListProgressClassStudentResponse> listProgressClassStudent($pb.ServerContext ctx, $48.ListProgressClassStudentRequest request);
   $async.Future<$48.ListClassCourseProgressResponse> listClassCourseProgress($pb.ServerContext ctx, $48.ListClassCourseProgressRequest request);
   $async.Future<$48.ListStudentLessonProgressResponse> listStudentLessonProgress($pb.ServerContext ctx, $48.ListStudentLessonProgressRequest request);
+  $async.Future<$48.ExportProgressStatResponse> exportProgressStat($pb.ServerContext ctx, $48.ExportProgressStatRequest request);
   $async.Future<$49.ListTeachingPlanResponse> listTeachingPlan($pb.ServerContext ctx, $49.ListTeachingPlanRequest request);
   $async.Future<$49.CreateTeachingPlanResponse> createTeachingPlan($pb.ServerContext ctx, $49.CreateTeachingPlanRequest request);
   $async.Future<$49.UpdateTeachingPlanResponse> updateTeachingPlan($pb.ServerContext ctx, $49.UpdateTeachingPlanRequest request);
@@ -912,6 +913,7 @@ abstract class glory_apiServiceBase extends $pb.GeneratedService {
       case 'ListProgressClassStudent': return $48.ListProgressClassStudentRequest();
       case 'ListClassCourseProgress': return $48.ListClassCourseProgressRequest();
       case 'ListStudentLessonProgress': return $48.ListStudentLessonProgressRequest();
+      case 'ExportProgressStat': return $48.ExportProgressStatRequest();
       case 'ListTeachingPlan': return $49.ListTeachingPlanRequest();
       case 'CreateTeachingPlan': return $49.CreateTeachingPlanRequest();
       case 'UpdateTeachingPlan': return $49.UpdateTeachingPlanRequest();
@@ -1411,6 +1413,7 @@ abstract class glory_apiServiceBase extends $pb.GeneratedService {
       case 'ListProgressClassStudent': return this.listProgressClassStudent(ctx, request as $48.ListProgressClassStudentRequest);
       case 'ListClassCourseProgress': return this.listClassCourseProgress(ctx, request as $48.ListClassCourseProgressRequest);
       case 'ListStudentLessonProgress': return this.listStudentLessonProgress(ctx, request as $48.ListStudentLessonProgressRequest);
+      case 'ExportProgressStat': return this.exportProgressStat(ctx, request as $48.ExportProgressStatRequest);
       case 'ListTeachingPlan': return this.listTeachingPlan(ctx, request as $49.ListTeachingPlanRequest);
       case 'CreateTeachingPlan': return this.createTeachingPlan(ctx, request as $49.CreateTeachingPlanRequest);
       case 'UpdateTeachingPlan': return this.updateTeachingPlan(ctx, request as $49.UpdateTeachingPlanRequest);

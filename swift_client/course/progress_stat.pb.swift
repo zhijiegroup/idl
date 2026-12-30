@@ -459,6 +459,389 @@ nonisolated struct GloryApi_ListStudentLessonProgressResponse: Sendable {
   fileprivate var _course: GloryApi_CourseLessonProgress? = nil
 }
 
+/// 导出请求：范围 = 当前登录用户统计范围（教师所辖班级 / 管理员全校），可按专业与课程筛选
+nonisolated struct GloryApi_ExportProgressStatRequest: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var baseRequest: Base_BaseRequest {
+    get {_baseRequest ?? Base_BaseRequest()}
+    set {_baseRequest = newValue}
+  }
+  /// Returns true if `baseRequest` has been explicitly set.
+  var hasBaseRequest: Bool {self._baseRequest != nil}
+  /// Clears the value of `baseRequest`. Subsequent reads from it will return its default value.
+  mutating func clearBaseRequest() {self._baseRequest = nil}
+
+  /// 专业筛选（空 = 全部专业）
+  var majorCode: String = String()
+
+  /// 课程筛选（0 = 全部课程；非 0 时按该课程维度导出）
+  var courseID: Int64 = 0
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _baseRequest: Base_BaseRequest? = nil
+}
+
+/// Sheet 1 概览
+nonisolated struct GloryApi_ProgressExportOverview: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  /// 统计范围名称（专业名称 / 全部班级）
+  var scopeName: String = String()
+
+  /// 统计维度名称（按专业 / 课程名称）
+  var dimensionName: String = String()
+
+  /// 覆盖班级数
+  var classCount: Int64 = 0
+
+  /// 在读学生数（按人去重）
+  var studentCount: Int64 = 0
+
+  /// 有学习记录的课程数
+  var courseCount: Int64 = 0
+
+  /// 授课任务数（范围内班级）
+  var teachingTaskCount: Int64 = 0
+
+  /// 平均完成率 0-100（Σ班级已完成人数 / Σ班级人数，与页面 KPI 同口径）
+  var avgRate: Int32 = 0
+
+  /// 已完成全部课程学生数
+  var doneStudentCount: Int64 = 0
+
+  /// 未完成全部课程学生数（页面「待关注学生」口径）
+  var unfinishedStudentCount: Int64 = 0
+
+  /// 预警学生数（完成率 < 预警阈值）
+  var warnStudentCount: Int64 = 0
+
+  /// 未开始学生数（有课程但进度均为 0）
+  var notStartedStudentCount: Int64 = 0
+
+  /// 预警阈值（%），当前固定 40
+  var warnThreshold: Int32 = 0
+
+  /// 导出时间
+  var generatedAt: String = String()
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+/// Sheet 2 班级汇总
+nonisolated struct GloryApi_ProgressExportClassRow: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var classID: Int64 = 0
+
+  var className: String = String()
+
+  var majorName: String = String()
+
+  /// 在册学生数
+  var studentCount: Int64 = 0
+
+  /// 已完成全部课程学生数
+  var doneCount: Int64 = 0
+
+  /// 预警学生数（完成率 < 阈值）
+  var warnCount: Int64 = 0
+
+  /// 完成率 0-100
+  var rate: Int32 = 0
+
+  /// 授课任务数
+  var teachingTaskCount: Int64 = 0
+
+  /// 平均授课进度 0-100
+  var teachingProgress: Int32 = 0
+
+  /// 完成率排名
+  var rank: Int32 = 0
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+/// Sheet 3 学生汇总
+nonisolated struct GloryApi_ProgressExportStudentRow: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var studentID: Int64 = 0
+
+  var studentName: String = String()
+
+  var className: String = String()
+
+  var majorName: String = String()
+
+  /// 已加入课程数（课程维度下为 1）
+  var courseCount: Int64 = 0
+
+  /// 已完成课程数
+  var doneCount: Int64 = 0
+
+  /// 完成率 0-100（课程维度 = 该课程进度）
+  var rate: Int32 = 0
+
+  /// 状态分层：1 优秀(≥80)；2 学习中；3 预警(<阈值)
+  var status: Int32 = 0
+
+  /// 最后学习时间（逐节进度最近更新时间；无记录为空）
+  var lastStudyAt: String = String()
+
+  /// 距最后学习天数（无记录为 -1）
+  var inactiveDays: Int32 = 0
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+/// Sheet 4 课程汇总
+nonisolated struct GloryApi_ProgressExportCourseRow: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  /// 平台课程为正数；老师分配的自建方案为负数（-scheme_id）
+  var courseID: Int64 = 0
+
+  var courseName: String = String()
+
+  /// 学习人数
+  var learnerCount: Int64 = 0
+
+  /// 完成人数
+  var doneCount: Int64 = 0
+
+  /// 预警人数（进度 < 阈值）
+  var warnCount: Int64 = 0
+
+  /// 完成率 0-100
+  var rate: Int32 = 0
+
+  /// 平均进度 0-100
+  var avgProgress: Int32 = 0
+
+  /// 资源总数（仅平台课程）
+  var resourceCount: Int32 = 0
+
+  /// 视频数
+  var videoCount: Int32 = 0
+
+  /// 课件数
+  var coursewareCount: Int32 = 0
+
+  /// 授课班级数
+  var teachingClassCount: Int64 = 0
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+/// Sheet 5 课节明细 / 卡点
+nonisolated struct GloryApi_ProgressExportLessonRow: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var courseID: Int64 = 0
+
+  var courseName: String = String()
+
+  var chapterName: String = String()
+
+  var resourceID: Int64 = 0
+
+  var resourceName: String = String()
+
+  /// 资源类型：1 视频；2 课件；3 习题；4 教案
+  var resourceType: Int32 = 0
+
+  /// 学习人数（有逐节记录）
+  var learnerCount: Int64 = 0
+
+  /// 完成人数
+  var doneCount: Int64 = 0
+
+  /// 完成率 0-100
+  var rate: Int32 = 0
+
+  /// 平均进度 0-100
+  var avgProgress: Int32 = 0
+
+  /// 平均资源时长（毫秒）
+  var avgDuration: Int64 = 0
+
+  /// 平均已观看时长（毫秒）
+  var avgWatchedDuration: Int64 = 0
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+/// Sheet 6 学生-课程-课节明细
+nonisolated struct GloryApi_ProgressExportStudentLessonRow: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var className: String = String()
+
+  var studentID: Int64 = 0
+
+  var studentName: String = String()
+
+  var courseName: String = String()
+
+  var chapterName: String = String()
+
+  var resourceID: Int64 = 0
+
+  var resourceName: String = String()
+
+  /// 资源类型
+  var resourceType: Int32 = 0
+
+  /// 进度 0-100
+  var progress: Int32 = 0
+
+  /// 资源时长（毫秒）
+  var duration: Int64 = 0
+
+  /// 已观看时长（毫秒）
+  var watchedDuration: Int64 = 0
+
+  /// 最近播放位置（毫秒）
+  var playPosition: Int64 = 0
+
+  /// 状态：1 进行中；2 已完成
+  var state: Int32 = 0
+
+  /// 最后学习时间
+  var updatedAt: String = String()
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+/// Sheet 7 资源供给汇总行（按维度分组）
+nonisolated struct GloryApi_ProgressExportSupplyRow: Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  /// 分组维度：1 专业；2 课程层次；3 课程属性；4 课程模块类型；5 推荐星级
+  var dimension: Int32 = 0
+
+  /// 维度名称（按请求语言译文）
+  var dimensionLabel: String = String()
+
+  /// 分组取值名称（按请求语言译文；专业无字典时为代码）
+  var valueLabel: String = String()
+
+  var courseCount: Int64 = 0
+
+  /// 资源总数
+  var resourceCount: Int32 = 0
+
+  var videoCount: Int32 = 0
+
+  var coursewareCount: Int32 = 0
+
+  /// 学时合计（知识学时 + 技能学时）
+  var hours: Double = 0
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+}
+
+nonisolated struct GloryApi_ExportProgressStatResponse: @unchecked Sendable {
+  // SwiftProtobuf.Message conformance is added in an extension below. See the
+  // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
+  // methods supported on all messages.
+
+  var baseResp: Base_BaseResponse {
+    get {_storage._baseResp ?? Base_BaseResponse()}
+    set {_uniqueStorage()._baseResp = newValue}
+  }
+  /// Returns true if `baseResp` has been explicitly set.
+  var hasBaseResp: Bool {_storage._baseResp != nil}
+  /// Clears the value of `baseResp`. Subsequent reads from it will return its default value.
+  mutating func clearBaseResp() {_uniqueStorage()._baseResp = nil}
+
+  var overview: GloryApi_ProgressExportOverview {
+    get {_storage._overview ?? GloryApi_ProgressExportOverview()}
+    set {_uniqueStorage()._overview = newValue}
+  }
+  /// Returns true if `overview` has been explicitly set.
+  var hasOverview: Bool {_storage._overview != nil}
+  /// Clears the value of `overview`. Subsequent reads from it will return its default value.
+  mutating func clearOverview() {_uniqueStorage()._overview = nil}
+
+  var classes: [GloryApi_ProgressExportClassRow] {
+    get {_storage._classes}
+    set {_uniqueStorage()._classes = newValue}
+  }
+
+  var students: [GloryApi_ProgressExportStudentRow] {
+    get {_storage._students}
+    set {_uniqueStorage()._students = newValue}
+  }
+
+  var courses: [GloryApi_ProgressExportCourseRow] {
+    get {_storage._courses}
+    set {_uniqueStorage()._courses = newValue}
+  }
+
+  var lessons: [GloryApi_ProgressExportLessonRow] {
+    get {_storage._lessons}
+    set {_uniqueStorage()._lessons = newValue}
+  }
+
+  /// 学生-课程-课节明细，最多 20000 行
+  var studentLessons: [GloryApi_ProgressExportStudentLessonRow] {
+    get {_storage._studentLessons}
+    set {_uniqueStorage()._studentLessons = newValue}
+  }
+
+  /// 明细总行数（大于已返回行数表示已截断）
+  var studentLessonTotal: Int64 {
+    get {_storage._studentLessonTotal}
+    set {_uniqueStorage()._studentLessonTotal = newValue}
+  }
+
+  var supplies: [GloryApi_ProgressExportSupplyRow] {
+    get {_storage._supplies}
+    set {_uniqueStorage()._supplies = newValue}
+  }
+
+  var unknownFields = SwiftProtobuf.UnknownStorage()
+
+  init() {}
+
+  fileprivate var _storage = _StorageClass.defaultInstance
+}
+
 // MARK: - Code below here is support for the SwiftProtobuf runtime.
 
 fileprivate nonisolated let _protobuf_package = "glory_api"
@@ -1235,6 +1618,741 @@ nonisolated extension GloryApi_ListStudentLessonProgressResponse: SwiftProtobuf.
   static func ==(lhs: GloryApi_ListStudentLessonProgressResponse, rhs: GloryApi_ListStudentLessonProgressResponse) -> Bool {
     if lhs._baseResp != rhs._baseResp {return false}
     if lhs._course != rhs._course {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_ExportProgressStatRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ExportProgressStatRequest"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}base_request\0\u{3}major_code\0\u{3}course_id\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularMessageField(value: &self._baseRequest) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.majorCode) }()
+      case 3: try { try decoder.decodeSingularInt64Field(value: &self.courseID) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    // The use of inline closures is to circumvent an issue where the compiler
+    // allocates stack space for every if/case branch local when no optimizations
+    // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+    // https://github.com/apple/swift-protobuf/issues/1182
+    try { if let v = self._baseRequest {
+      try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+    } }()
+    if !self.majorCode.isEmpty {
+      try visitor.visitSingularStringField(value: self.majorCode, fieldNumber: 2)
+    }
+    if self.courseID != 0 {
+      try visitor.visitSingularInt64Field(value: self.courseID, fieldNumber: 3)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_ExportProgressStatRequest, rhs: GloryApi_ExportProgressStatRequest) -> Bool {
+    if lhs._baseRequest != rhs._baseRequest {return false}
+    if lhs.majorCode != rhs.majorCode {return false}
+    if lhs.courseID != rhs.courseID {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_ProgressExportOverview: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ProgressExportOverview"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}scope_name\0\u{3}dimension_name\0\u{3}class_count\0\u{3}student_count\0\u{3}course_count\0\u{3}teaching_task_count\0\u{3}avg_rate\0\u{3}done_student_count\0\u{3}unfinished_student_count\0\u{3}warn_student_count\0\u{3}not_started_student_count\0\u{3}warn_threshold\0\u{3}generated_at\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularStringField(value: &self.scopeName) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.dimensionName) }()
+      case 3: try { try decoder.decodeSingularInt64Field(value: &self.classCount) }()
+      case 4: try { try decoder.decodeSingularInt64Field(value: &self.studentCount) }()
+      case 5: try { try decoder.decodeSingularInt64Field(value: &self.courseCount) }()
+      case 6: try { try decoder.decodeSingularInt64Field(value: &self.teachingTaskCount) }()
+      case 7: try { try decoder.decodeSingularInt32Field(value: &self.avgRate) }()
+      case 8: try { try decoder.decodeSingularInt64Field(value: &self.doneStudentCount) }()
+      case 9: try { try decoder.decodeSingularInt64Field(value: &self.unfinishedStudentCount) }()
+      case 10: try { try decoder.decodeSingularInt64Field(value: &self.warnStudentCount) }()
+      case 11: try { try decoder.decodeSingularInt64Field(value: &self.notStartedStudentCount) }()
+      case 12: try { try decoder.decodeSingularInt32Field(value: &self.warnThreshold) }()
+      case 13: try { try decoder.decodeSingularStringField(value: &self.generatedAt) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.scopeName.isEmpty {
+      try visitor.visitSingularStringField(value: self.scopeName, fieldNumber: 1)
+    }
+    if !self.dimensionName.isEmpty {
+      try visitor.visitSingularStringField(value: self.dimensionName, fieldNumber: 2)
+    }
+    if self.classCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.classCount, fieldNumber: 3)
+    }
+    if self.studentCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.studentCount, fieldNumber: 4)
+    }
+    if self.courseCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.courseCount, fieldNumber: 5)
+    }
+    if self.teachingTaskCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.teachingTaskCount, fieldNumber: 6)
+    }
+    if self.avgRate != 0 {
+      try visitor.visitSingularInt32Field(value: self.avgRate, fieldNumber: 7)
+    }
+    if self.doneStudentCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.doneStudentCount, fieldNumber: 8)
+    }
+    if self.unfinishedStudentCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.unfinishedStudentCount, fieldNumber: 9)
+    }
+    if self.warnStudentCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.warnStudentCount, fieldNumber: 10)
+    }
+    if self.notStartedStudentCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.notStartedStudentCount, fieldNumber: 11)
+    }
+    if self.warnThreshold != 0 {
+      try visitor.visitSingularInt32Field(value: self.warnThreshold, fieldNumber: 12)
+    }
+    if !self.generatedAt.isEmpty {
+      try visitor.visitSingularStringField(value: self.generatedAt, fieldNumber: 13)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_ProgressExportOverview, rhs: GloryApi_ProgressExportOverview) -> Bool {
+    if lhs.scopeName != rhs.scopeName {return false}
+    if lhs.dimensionName != rhs.dimensionName {return false}
+    if lhs.classCount != rhs.classCount {return false}
+    if lhs.studentCount != rhs.studentCount {return false}
+    if lhs.courseCount != rhs.courseCount {return false}
+    if lhs.teachingTaskCount != rhs.teachingTaskCount {return false}
+    if lhs.avgRate != rhs.avgRate {return false}
+    if lhs.doneStudentCount != rhs.doneStudentCount {return false}
+    if lhs.unfinishedStudentCount != rhs.unfinishedStudentCount {return false}
+    if lhs.warnStudentCount != rhs.warnStudentCount {return false}
+    if lhs.notStartedStudentCount != rhs.notStartedStudentCount {return false}
+    if lhs.warnThreshold != rhs.warnThreshold {return false}
+    if lhs.generatedAt != rhs.generatedAt {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_ProgressExportClassRow: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ProgressExportClassRow"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}class_id\0\u{3}class_name\0\u{3}major_name\0\u{3}student_count\0\u{3}done_count\0\u{3}warn_count\0\u{1}rate\0\u{3}teaching_task_count\0\u{3}teaching_progress\0\u{1}rank\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularInt64Field(value: &self.classID) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.className) }()
+      case 3: try { try decoder.decodeSingularStringField(value: &self.majorName) }()
+      case 4: try { try decoder.decodeSingularInt64Field(value: &self.studentCount) }()
+      case 5: try { try decoder.decodeSingularInt64Field(value: &self.doneCount) }()
+      case 6: try { try decoder.decodeSingularInt64Field(value: &self.warnCount) }()
+      case 7: try { try decoder.decodeSingularInt32Field(value: &self.rate) }()
+      case 8: try { try decoder.decodeSingularInt64Field(value: &self.teachingTaskCount) }()
+      case 9: try { try decoder.decodeSingularInt32Field(value: &self.teachingProgress) }()
+      case 10: try { try decoder.decodeSingularInt32Field(value: &self.rank) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.classID != 0 {
+      try visitor.visitSingularInt64Field(value: self.classID, fieldNumber: 1)
+    }
+    if !self.className.isEmpty {
+      try visitor.visitSingularStringField(value: self.className, fieldNumber: 2)
+    }
+    if !self.majorName.isEmpty {
+      try visitor.visitSingularStringField(value: self.majorName, fieldNumber: 3)
+    }
+    if self.studentCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.studentCount, fieldNumber: 4)
+    }
+    if self.doneCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.doneCount, fieldNumber: 5)
+    }
+    if self.warnCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.warnCount, fieldNumber: 6)
+    }
+    if self.rate != 0 {
+      try visitor.visitSingularInt32Field(value: self.rate, fieldNumber: 7)
+    }
+    if self.teachingTaskCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.teachingTaskCount, fieldNumber: 8)
+    }
+    if self.teachingProgress != 0 {
+      try visitor.visitSingularInt32Field(value: self.teachingProgress, fieldNumber: 9)
+    }
+    if self.rank != 0 {
+      try visitor.visitSingularInt32Field(value: self.rank, fieldNumber: 10)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_ProgressExportClassRow, rhs: GloryApi_ProgressExportClassRow) -> Bool {
+    if lhs.classID != rhs.classID {return false}
+    if lhs.className != rhs.className {return false}
+    if lhs.majorName != rhs.majorName {return false}
+    if lhs.studentCount != rhs.studentCount {return false}
+    if lhs.doneCount != rhs.doneCount {return false}
+    if lhs.warnCount != rhs.warnCount {return false}
+    if lhs.rate != rhs.rate {return false}
+    if lhs.teachingTaskCount != rhs.teachingTaskCount {return false}
+    if lhs.teachingProgress != rhs.teachingProgress {return false}
+    if lhs.rank != rhs.rank {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_ProgressExportStudentRow: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ProgressExportStudentRow"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}student_id\0\u{3}student_name\0\u{3}class_name\0\u{3}major_name\0\u{3}course_count\0\u{3}done_count\0\u{1}rate\0\u{1}status\0\u{3}last_study_at\0\u{3}inactive_days\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularInt64Field(value: &self.studentID) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.studentName) }()
+      case 3: try { try decoder.decodeSingularStringField(value: &self.className) }()
+      case 4: try { try decoder.decodeSingularStringField(value: &self.majorName) }()
+      case 5: try { try decoder.decodeSingularInt64Field(value: &self.courseCount) }()
+      case 6: try { try decoder.decodeSingularInt64Field(value: &self.doneCount) }()
+      case 7: try { try decoder.decodeSingularInt32Field(value: &self.rate) }()
+      case 8: try { try decoder.decodeSingularInt32Field(value: &self.status) }()
+      case 9: try { try decoder.decodeSingularStringField(value: &self.lastStudyAt) }()
+      case 10: try { try decoder.decodeSingularInt32Field(value: &self.inactiveDays) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.studentID != 0 {
+      try visitor.visitSingularInt64Field(value: self.studentID, fieldNumber: 1)
+    }
+    if !self.studentName.isEmpty {
+      try visitor.visitSingularStringField(value: self.studentName, fieldNumber: 2)
+    }
+    if !self.className.isEmpty {
+      try visitor.visitSingularStringField(value: self.className, fieldNumber: 3)
+    }
+    if !self.majorName.isEmpty {
+      try visitor.visitSingularStringField(value: self.majorName, fieldNumber: 4)
+    }
+    if self.courseCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.courseCount, fieldNumber: 5)
+    }
+    if self.doneCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.doneCount, fieldNumber: 6)
+    }
+    if self.rate != 0 {
+      try visitor.visitSingularInt32Field(value: self.rate, fieldNumber: 7)
+    }
+    if self.status != 0 {
+      try visitor.visitSingularInt32Field(value: self.status, fieldNumber: 8)
+    }
+    if !self.lastStudyAt.isEmpty {
+      try visitor.visitSingularStringField(value: self.lastStudyAt, fieldNumber: 9)
+    }
+    if self.inactiveDays != 0 {
+      try visitor.visitSingularInt32Field(value: self.inactiveDays, fieldNumber: 10)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_ProgressExportStudentRow, rhs: GloryApi_ProgressExportStudentRow) -> Bool {
+    if lhs.studentID != rhs.studentID {return false}
+    if lhs.studentName != rhs.studentName {return false}
+    if lhs.className != rhs.className {return false}
+    if lhs.majorName != rhs.majorName {return false}
+    if lhs.courseCount != rhs.courseCount {return false}
+    if lhs.doneCount != rhs.doneCount {return false}
+    if lhs.rate != rhs.rate {return false}
+    if lhs.status != rhs.status {return false}
+    if lhs.lastStudyAt != rhs.lastStudyAt {return false}
+    if lhs.inactiveDays != rhs.inactiveDays {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_ProgressExportCourseRow: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ProgressExportCourseRow"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}course_id\0\u{3}course_name\0\u{3}learner_count\0\u{3}done_count\0\u{3}warn_count\0\u{1}rate\0\u{3}avg_progress\0\u{3}resource_count\0\u{3}video_count\0\u{3}courseware_count\0\u{3}teaching_class_count\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularInt64Field(value: &self.courseID) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.courseName) }()
+      case 3: try { try decoder.decodeSingularInt64Field(value: &self.learnerCount) }()
+      case 4: try { try decoder.decodeSingularInt64Field(value: &self.doneCount) }()
+      case 5: try { try decoder.decodeSingularInt64Field(value: &self.warnCount) }()
+      case 6: try { try decoder.decodeSingularInt32Field(value: &self.rate) }()
+      case 7: try { try decoder.decodeSingularInt32Field(value: &self.avgProgress) }()
+      case 8: try { try decoder.decodeSingularInt32Field(value: &self.resourceCount) }()
+      case 9: try { try decoder.decodeSingularInt32Field(value: &self.videoCount) }()
+      case 10: try { try decoder.decodeSingularInt32Field(value: &self.coursewareCount) }()
+      case 11: try { try decoder.decodeSingularInt64Field(value: &self.teachingClassCount) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.courseID != 0 {
+      try visitor.visitSingularInt64Field(value: self.courseID, fieldNumber: 1)
+    }
+    if !self.courseName.isEmpty {
+      try visitor.visitSingularStringField(value: self.courseName, fieldNumber: 2)
+    }
+    if self.learnerCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.learnerCount, fieldNumber: 3)
+    }
+    if self.doneCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.doneCount, fieldNumber: 4)
+    }
+    if self.warnCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.warnCount, fieldNumber: 5)
+    }
+    if self.rate != 0 {
+      try visitor.visitSingularInt32Field(value: self.rate, fieldNumber: 6)
+    }
+    if self.avgProgress != 0 {
+      try visitor.visitSingularInt32Field(value: self.avgProgress, fieldNumber: 7)
+    }
+    if self.resourceCount != 0 {
+      try visitor.visitSingularInt32Field(value: self.resourceCount, fieldNumber: 8)
+    }
+    if self.videoCount != 0 {
+      try visitor.visitSingularInt32Field(value: self.videoCount, fieldNumber: 9)
+    }
+    if self.coursewareCount != 0 {
+      try visitor.visitSingularInt32Field(value: self.coursewareCount, fieldNumber: 10)
+    }
+    if self.teachingClassCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.teachingClassCount, fieldNumber: 11)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_ProgressExportCourseRow, rhs: GloryApi_ProgressExportCourseRow) -> Bool {
+    if lhs.courseID != rhs.courseID {return false}
+    if lhs.courseName != rhs.courseName {return false}
+    if lhs.learnerCount != rhs.learnerCount {return false}
+    if lhs.doneCount != rhs.doneCount {return false}
+    if lhs.warnCount != rhs.warnCount {return false}
+    if lhs.rate != rhs.rate {return false}
+    if lhs.avgProgress != rhs.avgProgress {return false}
+    if lhs.resourceCount != rhs.resourceCount {return false}
+    if lhs.videoCount != rhs.videoCount {return false}
+    if lhs.coursewareCount != rhs.coursewareCount {return false}
+    if lhs.teachingClassCount != rhs.teachingClassCount {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_ProgressExportLessonRow: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ProgressExportLessonRow"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}course_id\0\u{3}course_name\0\u{3}chapter_name\0\u{3}resource_id\0\u{3}resource_name\0\u{3}resource_type\0\u{3}learner_count\0\u{3}done_count\0\u{1}rate\0\u{3}avg_progress\0\u{3}avg_duration\0\u{3}avg_watched_duration\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularInt64Field(value: &self.courseID) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.courseName) }()
+      case 3: try { try decoder.decodeSingularStringField(value: &self.chapterName) }()
+      case 4: try { try decoder.decodeSingularInt64Field(value: &self.resourceID) }()
+      case 5: try { try decoder.decodeSingularStringField(value: &self.resourceName) }()
+      case 6: try { try decoder.decodeSingularInt32Field(value: &self.resourceType) }()
+      case 7: try { try decoder.decodeSingularInt64Field(value: &self.learnerCount) }()
+      case 8: try { try decoder.decodeSingularInt64Field(value: &self.doneCount) }()
+      case 9: try { try decoder.decodeSingularInt32Field(value: &self.rate) }()
+      case 10: try { try decoder.decodeSingularInt32Field(value: &self.avgProgress) }()
+      case 11: try { try decoder.decodeSingularInt64Field(value: &self.avgDuration) }()
+      case 12: try { try decoder.decodeSingularInt64Field(value: &self.avgWatchedDuration) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.courseID != 0 {
+      try visitor.visitSingularInt64Field(value: self.courseID, fieldNumber: 1)
+    }
+    if !self.courseName.isEmpty {
+      try visitor.visitSingularStringField(value: self.courseName, fieldNumber: 2)
+    }
+    if !self.chapterName.isEmpty {
+      try visitor.visitSingularStringField(value: self.chapterName, fieldNumber: 3)
+    }
+    if self.resourceID != 0 {
+      try visitor.visitSingularInt64Field(value: self.resourceID, fieldNumber: 4)
+    }
+    if !self.resourceName.isEmpty {
+      try visitor.visitSingularStringField(value: self.resourceName, fieldNumber: 5)
+    }
+    if self.resourceType != 0 {
+      try visitor.visitSingularInt32Field(value: self.resourceType, fieldNumber: 6)
+    }
+    if self.learnerCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.learnerCount, fieldNumber: 7)
+    }
+    if self.doneCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.doneCount, fieldNumber: 8)
+    }
+    if self.rate != 0 {
+      try visitor.visitSingularInt32Field(value: self.rate, fieldNumber: 9)
+    }
+    if self.avgProgress != 0 {
+      try visitor.visitSingularInt32Field(value: self.avgProgress, fieldNumber: 10)
+    }
+    if self.avgDuration != 0 {
+      try visitor.visitSingularInt64Field(value: self.avgDuration, fieldNumber: 11)
+    }
+    if self.avgWatchedDuration != 0 {
+      try visitor.visitSingularInt64Field(value: self.avgWatchedDuration, fieldNumber: 12)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_ProgressExportLessonRow, rhs: GloryApi_ProgressExportLessonRow) -> Bool {
+    if lhs.courseID != rhs.courseID {return false}
+    if lhs.courseName != rhs.courseName {return false}
+    if lhs.chapterName != rhs.chapterName {return false}
+    if lhs.resourceID != rhs.resourceID {return false}
+    if lhs.resourceName != rhs.resourceName {return false}
+    if lhs.resourceType != rhs.resourceType {return false}
+    if lhs.learnerCount != rhs.learnerCount {return false}
+    if lhs.doneCount != rhs.doneCount {return false}
+    if lhs.rate != rhs.rate {return false}
+    if lhs.avgProgress != rhs.avgProgress {return false}
+    if lhs.avgDuration != rhs.avgDuration {return false}
+    if lhs.avgWatchedDuration != rhs.avgWatchedDuration {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_ProgressExportStudentLessonRow: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ProgressExportStudentLessonRow"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}class_name\0\u{3}student_id\0\u{3}student_name\0\u{3}course_name\0\u{3}chapter_name\0\u{3}resource_id\0\u{3}resource_name\0\u{3}resource_type\0\u{1}progress\0\u{1}duration\0\u{3}watched_duration\0\u{3}play_position\0\u{1}state\0\u{3}updated_at\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularStringField(value: &self.className) }()
+      case 2: try { try decoder.decodeSingularInt64Field(value: &self.studentID) }()
+      case 3: try { try decoder.decodeSingularStringField(value: &self.studentName) }()
+      case 4: try { try decoder.decodeSingularStringField(value: &self.courseName) }()
+      case 5: try { try decoder.decodeSingularStringField(value: &self.chapterName) }()
+      case 6: try { try decoder.decodeSingularInt64Field(value: &self.resourceID) }()
+      case 7: try { try decoder.decodeSingularStringField(value: &self.resourceName) }()
+      case 8: try { try decoder.decodeSingularInt32Field(value: &self.resourceType) }()
+      case 9: try { try decoder.decodeSingularInt32Field(value: &self.progress) }()
+      case 10: try { try decoder.decodeSingularInt64Field(value: &self.duration) }()
+      case 11: try { try decoder.decodeSingularInt64Field(value: &self.watchedDuration) }()
+      case 12: try { try decoder.decodeSingularInt64Field(value: &self.playPosition) }()
+      case 13: try { try decoder.decodeSingularInt32Field(value: &self.state) }()
+      case 14: try { try decoder.decodeSingularStringField(value: &self.updatedAt) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if !self.className.isEmpty {
+      try visitor.visitSingularStringField(value: self.className, fieldNumber: 1)
+    }
+    if self.studentID != 0 {
+      try visitor.visitSingularInt64Field(value: self.studentID, fieldNumber: 2)
+    }
+    if !self.studentName.isEmpty {
+      try visitor.visitSingularStringField(value: self.studentName, fieldNumber: 3)
+    }
+    if !self.courseName.isEmpty {
+      try visitor.visitSingularStringField(value: self.courseName, fieldNumber: 4)
+    }
+    if !self.chapterName.isEmpty {
+      try visitor.visitSingularStringField(value: self.chapterName, fieldNumber: 5)
+    }
+    if self.resourceID != 0 {
+      try visitor.visitSingularInt64Field(value: self.resourceID, fieldNumber: 6)
+    }
+    if !self.resourceName.isEmpty {
+      try visitor.visitSingularStringField(value: self.resourceName, fieldNumber: 7)
+    }
+    if self.resourceType != 0 {
+      try visitor.visitSingularInt32Field(value: self.resourceType, fieldNumber: 8)
+    }
+    if self.progress != 0 {
+      try visitor.visitSingularInt32Field(value: self.progress, fieldNumber: 9)
+    }
+    if self.duration != 0 {
+      try visitor.visitSingularInt64Field(value: self.duration, fieldNumber: 10)
+    }
+    if self.watchedDuration != 0 {
+      try visitor.visitSingularInt64Field(value: self.watchedDuration, fieldNumber: 11)
+    }
+    if self.playPosition != 0 {
+      try visitor.visitSingularInt64Field(value: self.playPosition, fieldNumber: 12)
+    }
+    if self.state != 0 {
+      try visitor.visitSingularInt32Field(value: self.state, fieldNumber: 13)
+    }
+    if !self.updatedAt.isEmpty {
+      try visitor.visitSingularStringField(value: self.updatedAt, fieldNumber: 14)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_ProgressExportStudentLessonRow, rhs: GloryApi_ProgressExportStudentLessonRow) -> Bool {
+    if lhs.className != rhs.className {return false}
+    if lhs.studentID != rhs.studentID {return false}
+    if lhs.studentName != rhs.studentName {return false}
+    if lhs.courseName != rhs.courseName {return false}
+    if lhs.chapterName != rhs.chapterName {return false}
+    if lhs.resourceID != rhs.resourceID {return false}
+    if lhs.resourceName != rhs.resourceName {return false}
+    if lhs.resourceType != rhs.resourceType {return false}
+    if lhs.progress != rhs.progress {return false}
+    if lhs.duration != rhs.duration {return false}
+    if lhs.watchedDuration != rhs.watchedDuration {return false}
+    if lhs.playPosition != rhs.playPosition {return false}
+    if lhs.state != rhs.state {return false}
+    if lhs.updatedAt != rhs.updatedAt {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_ProgressExportSupplyRow: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ProgressExportSupplyRow"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}dimension\0\u{3}dimension_label\0\u{3}value_label\0\u{3}course_count\0\u{3}resource_count\0\u{3}video_count\0\u{3}courseware_count\0\u{1}hours\0")
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    while let fieldNumber = try decoder.nextFieldNumber() {
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every case branch when no optimizations are
+      // enabled. https://github.com/apple/swift-protobuf/issues/1034
+      switch fieldNumber {
+      case 1: try { try decoder.decodeSingularInt32Field(value: &self.dimension) }()
+      case 2: try { try decoder.decodeSingularStringField(value: &self.dimensionLabel) }()
+      case 3: try { try decoder.decodeSingularStringField(value: &self.valueLabel) }()
+      case 4: try { try decoder.decodeSingularInt64Field(value: &self.courseCount) }()
+      case 5: try { try decoder.decodeSingularInt32Field(value: &self.resourceCount) }()
+      case 6: try { try decoder.decodeSingularInt32Field(value: &self.videoCount) }()
+      case 7: try { try decoder.decodeSingularInt32Field(value: &self.coursewareCount) }()
+      case 8: try { try decoder.decodeSingularDoubleField(value: &self.hours) }()
+      default: break
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    if self.dimension != 0 {
+      try visitor.visitSingularInt32Field(value: self.dimension, fieldNumber: 1)
+    }
+    if !self.dimensionLabel.isEmpty {
+      try visitor.visitSingularStringField(value: self.dimensionLabel, fieldNumber: 2)
+    }
+    if !self.valueLabel.isEmpty {
+      try visitor.visitSingularStringField(value: self.valueLabel, fieldNumber: 3)
+    }
+    if self.courseCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.courseCount, fieldNumber: 4)
+    }
+    if self.resourceCount != 0 {
+      try visitor.visitSingularInt32Field(value: self.resourceCount, fieldNumber: 5)
+    }
+    if self.videoCount != 0 {
+      try visitor.visitSingularInt32Field(value: self.videoCount, fieldNumber: 6)
+    }
+    if self.coursewareCount != 0 {
+      try visitor.visitSingularInt32Field(value: self.coursewareCount, fieldNumber: 7)
+    }
+    if self.hours.bitPattern != 0 {
+      try visitor.visitSingularDoubleField(value: self.hours, fieldNumber: 8)
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_ProgressExportSupplyRow, rhs: GloryApi_ProgressExportSupplyRow) -> Bool {
+    if lhs.dimension != rhs.dimension {return false}
+    if lhs.dimensionLabel != rhs.dimensionLabel {return false}
+    if lhs.valueLabel != rhs.valueLabel {return false}
+    if lhs.courseCount != rhs.courseCount {return false}
+    if lhs.resourceCount != rhs.resourceCount {return false}
+    if lhs.videoCount != rhs.videoCount {return false}
+    if lhs.coursewareCount != rhs.coursewareCount {return false}
+    if lhs.hours != rhs.hours {return false}
+    if lhs.unknownFields != rhs.unknownFields {return false}
+    return true
+  }
+}
+
+nonisolated extension GloryApi_ExportProgressStatResponse: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
+  static let protoMessageName: String = _protobuf_package + ".ExportProgressStatResponse"
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}base_resp\0\u{1}overview\0\u{1}classes\0\u{1}students\0\u{1}courses\0\u{1}lessons\0\u{3}student_lessons\0\u{3}student_lesson_total\0\u{1}supplies\0")
+
+  fileprivate class _StorageClass {
+    var _baseResp: Base_BaseResponse? = nil
+    var _overview: GloryApi_ProgressExportOverview? = nil
+    var _classes: [GloryApi_ProgressExportClassRow] = []
+    var _students: [GloryApi_ProgressExportStudentRow] = []
+    var _courses: [GloryApi_ProgressExportCourseRow] = []
+    var _lessons: [GloryApi_ProgressExportLessonRow] = []
+    var _studentLessons: [GloryApi_ProgressExportStudentLessonRow] = []
+    var _studentLessonTotal: Int64 = 0
+    var _supplies: [GloryApi_ProgressExportSupplyRow] = []
+
+      // This property is used as the initial default value for new instances of the type.
+      // The type itself is protecting the reference to its storage via CoW semantics.
+      // This will force a copy to be made of this reference when the first mutation occurs;
+      // hence, it is safe to mark this as `nonisolated(unsafe)`.
+      static nonisolated(unsafe) let defaultInstance = _StorageClass()
+
+    private init() {}
+
+    init(copying source: _StorageClass) {
+      _baseResp = source._baseResp
+      _overview = source._overview
+      _classes = source._classes
+      _students = source._students
+      _courses = source._courses
+      _lessons = source._lessons
+      _studentLessons = source._studentLessons
+      _studentLessonTotal = source._studentLessonTotal
+      _supplies = source._supplies
+    }
+  }
+
+  fileprivate mutating func _uniqueStorage() -> _StorageClass {
+    if !isKnownUniquelyReferenced(&_storage) {
+      _storage = _StorageClass(copying: _storage)
+    }
+    return _storage
+  }
+
+  mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
+    _ = _uniqueStorage()
+    try withExtendedLifetime(_storage) { (_storage: _StorageClass) in
+      while let fieldNumber = try decoder.nextFieldNumber() {
+        // The use of inline closures is to circumvent an issue where the compiler
+        // allocates stack space for every case branch when no optimizations are
+        // enabled. https://github.com/apple/swift-protobuf/issues/1034
+        switch fieldNumber {
+        case 1: try { try decoder.decodeSingularMessageField(value: &_storage._baseResp) }()
+        case 2: try { try decoder.decodeSingularMessageField(value: &_storage._overview) }()
+        case 3: try { try decoder.decodeRepeatedMessageField(value: &_storage._classes) }()
+        case 4: try { try decoder.decodeRepeatedMessageField(value: &_storage._students) }()
+        case 5: try { try decoder.decodeRepeatedMessageField(value: &_storage._courses) }()
+        case 6: try { try decoder.decodeRepeatedMessageField(value: &_storage._lessons) }()
+        case 7: try { try decoder.decodeRepeatedMessageField(value: &_storage._studentLessons) }()
+        case 8: try { try decoder.decodeSingularInt64Field(value: &_storage._studentLessonTotal) }()
+        case 9: try { try decoder.decodeRepeatedMessageField(value: &_storage._supplies) }()
+        default: break
+        }
+      }
+    }
+  }
+
+  func traverse<V: SwiftProtobuf.Visitor>(visitor: inout V) throws {
+    try withExtendedLifetime(_storage) { (_storage: _StorageClass) in
+      // The use of inline closures is to circumvent an issue where the compiler
+      // allocates stack space for every if/case branch local when no optimizations
+      // are enabled. https://github.com/apple/swift-protobuf/issues/1034 and
+      // https://github.com/apple/swift-protobuf/issues/1182
+      try { if let v = _storage._baseResp {
+        try visitor.visitSingularMessageField(value: v, fieldNumber: 1)
+      } }()
+      try { if let v = _storage._overview {
+        try visitor.visitSingularMessageField(value: v, fieldNumber: 2)
+      } }()
+      if !_storage._classes.isEmpty {
+        try visitor.visitRepeatedMessageField(value: _storage._classes, fieldNumber: 3)
+      }
+      if !_storage._students.isEmpty {
+        try visitor.visitRepeatedMessageField(value: _storage._students, fieldNumber: 4)
+      }
+      if !_storage._courses.isEmpty {
+        try visitor.visitRepeatedMessageField(value: _storage._courses, fieldNumber: 5)
+      }
+      if !_storage._lessons.isEmpty {
+        try visitor.visitRepeatedMessageField(value: _storage._lessons, fieldNumber: 6)
+      }
+      if !_storage._studentLessons.isEmpty {
+        try visitor.visitRepeatedMessageField(value: _storage._studentLessons, fieldNumber: 7)
+      }
+      if _storage._studentLessonTotal != 0 {
+        try visitor.visitSingularInt64Field(value: _storage._studentLessonTotal, fieldNumber: 8)
+      }
+      if !_storage._supplies.isEmpty {
+        try visitor.visitRepeatedMessageField(value: _storage._supplies, fieldNumber: 9)
+      }
+    }
+    try unknownFields.traverse(visitor: &visitor)
+  }
+
+  static func ==(lhs: GloryApi_ExportProgressStatResponse, rhs: GloryApi_ExportProgressStatResponse) -> Bool {
+    if lhs._storage !== rhs._storage {
+      let storagesAreEqual: Bool = withExtendedLifetime((lhs._storage, rhs._storage)) { (_args: (_StorageClass, _StorageClass)) in
+        let _storage = _args.0
+        let rhs_storage = _args.1
+        if _storage._baseResp != rhs_storage._baseResp {return false}
+        if _storage._overview != rhs_storage._overview {return false}
+        if _storage._classes != rhs_storage._classes {return false}
+        if _storage._students != rhs_storage._students {return false}
+        if _storage._courses != rhs_storage._courses {return false}
+        if _storage._lessons != rhs_storage._lessons {return false}
+        if _storage._studentLessons != rhs_storage._studentLessons {return false}
+        if _storage._studentLessonTotal != rhs_storage._studentLessonTotal {return false}
+        if _storage._supplies != rhs_storage._supplies {return false}
+        return true
+      }
+      if !storagesAreEqual {return false}
+    }
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

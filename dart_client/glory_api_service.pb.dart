@@ -1077,6 +1077,9 @@ class glory_apiApi {
   $async.Future<$48.ListStudentLessonProgressResponse> listStudentLessonProgress($pb.ClientContext? ctx, $48.ListStudentLessonProgressRequest request) =>
     _client.invoke<$48.ListStudentLessonProgressResponse>(ctx, 'glory_api', 'ListStudentLessonProgress', request, $48.ListStudentLessonProgressResponse())
   ;
+  $async.Future<$48.ExportProgressStatResponse> exportProgressStat($pb.ClientContext? ctx, $48.ExportProgressStatRequest request) =>
+    _client.invoke<$48.ExportProgressStatResponse>(ctx, 'glory_api', 'ExportProgressStat', request, $48.ExportProgressStatResponse())
+  ;
   $async.Future<$49.ListTeachingPlanResponse> listTeachingPlan($pb.ClientContext? ctx, $49.ListTeachingPlanRequest request) =>
     _client.invoke<$49.ListTeachingPlanResponse>(ctx, 'glory_api', 'ListTeachingPlan', request, $49.ListTeachingPlanResponse())
   ;

@@ -2694,6 +2694,14 @@ export class glory_api {
     );
   }
 
+  ExportProgressStat(request) {
+    const uri = `${this.uriPrefix}/api/course/export_progress_stat`;
+    const body = JSONbigint.stringify(request);
+    return fetch(uri, { method: "POST", headers, body, credentials }).then(
+      handleResponse
+    );
+  }
+
   ListTeachingPlan(request) {
     const uri = `${this.uriPrefix}/api/course/list_teaching_plan`;
     const body = JSONbigint.stringify(request);

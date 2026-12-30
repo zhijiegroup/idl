@@ -304,3 +304,253 @@ final $typed_data.Uint8List listStudentLessonProgressResponseDescriptor = $conve
     'IuYmFzZS5CYXNlUmVzcG9uc2VSCGJhc2VSZXNwEjcKBmNvdXJzZRgCIAEoCzIfLmdsb3J5X2Fw'
     'aS5Db3Vyc2VMZXNzb25Qcm9ncmVzc1IGY291cnNl');
 
+@$core.Deprecated('Use exportProgressStatRequestDescriptor instead')
+const ExportProgressStatRequest$json = {
+  '1': 'ExportProgressStatRequest',
+  '2': [
+    {'1': 'base_request', '3': 1, '4': 1, '5': 11, '6': '.base.BaseRequest', '10': 'baseRequest'},
+    {'1': 'major_code', '3': 2, '4': 1, '5': 9, '10': 'majorCode'},
+    {'1': 'course_id', '3': 3, '4': 1, '5': 3, '10': 'courseId'},
+  ],
+};
+
+/// Descriptor for `ExportProgressStatRequest`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List exportProgressStatRequestDescriptor = $convert.base64Decode(
+    'ChlFeHBvcnRQcm9ncmVzc1N0YXRSZXF1ZXN0EjQKDGJhc2VfcmVxdWVzdBgBIAEoCzIRLmJhc2'
+    'UuQmFzZVJlcXVlc3RSC2Jhc2VSZXF1ZXN0Eh0KCm1ham9yX2NvZGUYAiABKAlSCW1ham9yQ29k'
+    'ZRIbCgljb3Vyc2VfaWQYAyABKANSCGNvdXJzZUlk');
+
+@$core.Deprecated('Use progressExportOverviewDescriptor instead')
+const ProgressExportOverview$json = {
+  '1': 'ProgressExportOverview',
+  '2': [
+    {'1': 'scope_name', '3': 1, '4': 1, '5': 9, '10': 'scopeName'},
+    {'1': 'dimension_name', '3': 2, '4': 1, '5': 9, '10': 'dimensionName'},
+    {'1': 'class_count', '3': 3, '4': 1, '5': 3, '10': 'classCount'},
+    {'1': 'student_count', '3': 4, '4': 1, '5': 3, '10': 'studentCount'},
+    {'1': 'course_count', '3': 5, '4': 1, '5': 3, '10': 'courseCount'},
+    {'1': 'teaching_task_count', '3': 6, '4': 1, '5': 3, '10': 'teachingTaskCount'},
+    {'1': 'avg_rate', '3': 7, '4': 1, '5': 5, '10': 'avgRate'},
+    {'1': 'done_student_count', '3': 8, '4': 1, '5': 3, '10': 'doneStudentCount'},
+    {'1': 'unfinished_student_count', '3': 9, '4': 1, '5': 3, '10': 'unfinishedStudentCount'},
+    {'1': 'warn_student_count', '3': 10, '4': 1, '5': 3, '10': 'warnStudentCount'},
+    {'1': 'not_started_student_count', '3': 11, '4': 1, '5': 3, '10': 'notStartedStudentCount'},
+    {'1': 'warn_threshold', '3': 12, '4': 1, '5': 5, '10': 'warnThreshold'},
+    {'1': 'generated_at', '3': 13, '4': 1, '5': 9, '10': 'generatedAt'},
+  ],
+};
+
+/// Descriptor for `ProgressExportOverview`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List progressExportOverviewDescriptor = $convert.base64Decode(
+    'ChZQcm9ncmVzc0V4cG9ydE92ZXJ2aWV3Eh0KCnNjb3BlX25hbWUYASABKAlSCXNjb3BlTmFtZR'
+    'IlCg5kaW1lbnNpb25fbmFtZRgCIAEoCVINZGltZW5zaW9uTmFtZRIfCgtjbGFzc19jb3VudBgD'
+    'IAEoA1IKY2xhc3NDb3VudBIjCg1zdHVkZW50X2NvdW50GAQgASgDUgxzdHVkZW50Q291bnQSIQ'
+    'oMY291cnNlX2NvdW50GAUgASgDUgtjb3Vyc2VDb3VudBIuChN0ZWFjaGluZ190YXNrX2NvdW50'
+    'GAYgASgDUhF0ZWFjaGluZ1Rhc2tDb3VudBIZCghhdmdfcmF0ZRgHIAEoBVIHYXZnUmF0ZRIsCh'
+    'Jkb25lX3N0dWRlbnRfY291bnQYCCABKANSEGRvbmVTdHVkZW50Q291bnQSOAoYdW5maW5pc2hl'
+    'ZF9zdHVkZW50X2NvdW50GAkgASgDUhZ1bmZpbmlzaGVkU3R1ZGVudENvdW50EiwKEndhcm5fc3'
+    'R1ZGVudF9jb3VudBgKIAEoA1IQd2FyblN0dWRlbnRDb3VudBI5Chlub3Rfc3RhcnRlZF9zdHVk'
+    'ZW50X2NvdW50GAsgASgDUhZub3RTdGFydGVkU3R1ZGVudENvdW50EiUKDndhcm5fdGhyZXNob2'
+    'xkGAwgASgFUg13YXJuVGhyZXNob2xkEiEKDGdlbmVyYXRlZF9hdBgNIAEoCVILZ2VuZXJhdGVk'
+    'QXQ=');
+
+@$core.Deprecated('Use progressExportClassRowDescriptor instead')
+const ProgressExportClassRow$json = {
+  '1': 'ProgressExportClassRow',
+  '2': [
+    {'1': 'class_id', '3': 1, '4': 1, '5': 3, '10': 'classId'},
+    {'1': 'class_name', '3': 2, '4': 1, '5': 9, '10': 'className'},
+    {'1': 'major_name', '3': 3, '4': 1, '5': 9, '10': 'majorName'},
+    {'1': 'student_count', '3': 4, '4': 1, '5': 3, '10': 'studentCount'},
+    {'1': 'done_count', '3': 5, '4': 1, '5': 3, '10': 'doneCount'},
+    {'1': 'warn_count', '3': 6, '4': 1, '5': 3, '10': 'warnCount'},
+    {'1': 'rate', '3': 7, '4': 1, '5': 5, '10': 'rate'},
+    {'1': 'teaching_task_count', '3': 8, '4': 1, '5': 3, '10': 'teachingTaskCount'},
+    {'1': 'teaching_progress', '3': 9, '4': 1, '5': 5, '10': 'teachingProgress'},
+    {'1': 'rank', '3': 10, '4': 1, '5': 5, '10': 'rank'},
+  ],
+};
+
+/// Descriptor for `ProgressExportClassRow`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List progressExportClassRowDescriptor = $convert.base64Decode(
+    'ChZQcm9ncmVzc0V4cG9ydENsYXNzUm93EhkKCGNsYXNzX2lkGAEgASgDUgdjbGFzc0lkEh0KCm'
+    'NsYXNzX25hbWUYAiABKAlSCWNsYXNzTmFtZRIdCgptYWpvcl9uYW1lGAMgASgJUgltYWpvck5h'
+    'bWUSIwoNc3R1ZGVudF9jb3VudBgEIAEoA1IMc3R1ZGVudENvdW50Eh0KCmRvbmVfY291bnQYBS'
+    'ABKANSCWRvbmVDb3VudBIdCgp3YXJuX2NvdW50GAYgASgDUgl3YXJuQ291bnQSEgoEcmF0ZRgH'
+    'IAEoBVIEcmF0ZRIuChN0ZWFjaGluZ190YXNrX2NvdW50GAggASgDUhF0ZWFjaGluZ1Rhc2tDb3'
+    'VudBIrChF0ZWFjaGluZ19wcm9ncmVzcxgJIAEoBVIQdGVhY2hpbmdQcm9ncmVzcxISCgRyYW5r'
+    'GAogASgFUgRyYW5r');
+
+@$core.Deprecated('Use progressExportStudentRowDescriptor instead')
+const ProgressExportStudentRow$json = {
+  '1': 'ProgressExportStudentRow',
+  '2': [
+    {'1': 'student_id', '3': 1, '4': 1, '5': 3, '10': 'studentId'},
+    {'1': 'student_name', '3': 2, '4': 1, '5': 9, '10': 'studentName'},
+    {'1': 'class_name', '3': 3, '4': 1, '5': 9, '10': 'className'},
+    {'1': 'major_name', '3': 4, '4': 1, '5': 9, '10': 'majorName'},
+    {'1': 'course_count', '3': 5, '4': 1, '5': 3, '10': 'courseCount'},
+    {'1': 'done_count', '3': 6, '4': 1, '5': 3, '10': 'doneCount'},
+    {'1': 'rate', '3': 7, '4': 1, '5': 5, '10': 'rate'},
+    {'1': 'status', '3': 8, '4': 1, '5': 5, '10': 'status'},
+    {'1': 'last_study_at', '3': 9, '4': 1, '5': 9, '10': 'lastStudyAt'},
+    {'1': 'inactive_days', '3': 10, '4': 1, '5': 5, '10': 'inactiveDays'},
+  ],
+};
+
+/// Descriptor for `ProgressExportStudentRow`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List progressExportStudentRowDescriptor = $convert.base64Decode(
+    'ChhQcm9ncmVzc0V4cG9ydFN0dWRlbnRSb3cSHQoKc3R1ZGVudF9pZBgBIAEoA1IJc3R1ZGVudE'
+    'lkEiEKDHN0dWRlbnRfbmFtZRgCIAEoCVILc3R1ZGVudE5hbWUSHQoKY2xhc3NfbmFtZRgDIAEo'
+    'CVIJY2xhc3NOYW1lEh0KCm1ham9yX25hbWUYBCABKAlSCW1ham9yTmFtZRIhCgxjb3Vyc2VfY2'
+    '91bnQYBSABKANSC2NvdXJzZUNvdW50Eh0KCmRvbmVfY291bnQYBiABKANSCWRvbmVDb3VudBIS'
+    'CgRyYXRlGAcgASgFUgRyYXRlEhYKBnN0YXR1cxgIIAEoBVIGc3RhdHVzEiIKDWxhc3Rfc3R1ZH'
+    'lfYXQYCSABKAlSC2xhc3RTdHVkeUF0EiMKDWluYWN0aXZlX2RheXMYCiABKAVSDGluYWN0aXZl'
+    'RGF5cw==');
+
+@$core.Deprecated('Use progressExportCourseRowDescriptor instead')
+const ProgressExportCourseRow$json = {
+  '1': 'ProgressExportCourseRow',
+  '2': [
+    {'1': 'course_id', '3': 1, '4': 1, '5': 3, '10': 'courseId'},
+    {'1': 'course_name', '3': 2, '4': 1, '5': 9, '10': 'courseName'},
+    {'1': 'learner_count', '3': 3, '4': 1, '5': 3, '10': 'learnerCount'},
+    {'1': 'done_count', '3': 4, '4': 1, '5': 3, '10': 'doneCount'},
+    {'1': 'warn_count', '3': 5, '4': 1, '5': 3, '10': 'warnCount'},
+    {'1': 'rate', '3': 6, '4': 1, '5': 5, '10': 'rate'},
+    {'1': 'avg_progress', '3': 7, '4': 1, '5': 5, '10': 'avgProgress'},
+    {'1': 'resource_count', '3': 8, '4': 1, '5': 5, '10': 'resourceCount'},
+    {'1': 'video_count', '3': 9, '4': 1, '5': 5, '10': 'videoCount'},
+    {'1': 'courseware_count', '3': 10, '4': 1, '5': 5, '10': 'coursewareCount'},
+    {'1': 'teaching_class_count', '3': 11, '4': 1, '5': 3, '10': 'teachingClassCount'},
+  ],
+};
+
+/// Descriptor for `ProgressExportCourseRow`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List progressExportCourseRowDescriptor = $convert.base64Decode(
+    'ChdQcm9ncmVzc0V4cG9ydENvdXJzZVJvdxIbCgljb3Vyc2VfaWQYASABKANSCGNvdXJzZUlkEh'
+    '8KC2NvdXJzZV9uYW1lGAIgASgJUgpjb3Vyc2VOYW1lEiMKDWxlYXJuZXJfY291bnQYAyABKANS'
+    'DGxlYXJuZXJDb3VudBIdCgpkb25lX2NvdW50GAQgASgDUglkb25lQ291bnQSHQoKd2Fybl9jb3'
+    'VudBgFIAEoA1IJd2FybkNvdW50EhIKBHJhdGUYBiABKAVSBHJhdGUSIQoMYXZnX3Byb2dyZXNz'
+    'GAcgASgFUgthdmdQcm9ncmVzcxIlCg5yZXNvdXJjZV9jb3VudBgIIAEoBVINcmVzb3VyY2VDb3'
+    'VudBIfCgt2aWRlb19jb3VudBgJIAEoBVIKdmlkZW9Db3VudBIpChBjb3Vyc2V3YXJlX2NvdW50'
+    'GAogASgFUg9jb3Vyc2V3YXJlQ291bnQSMAoUdGVhY2hpbmdfY2xhc3NfY291bnQYCyABKANSEn'
+    'RlYWNoaW5nQ2xhc3NDb3VudA==');
+
+@$core.Deprecated('Use progressExportLessonRowDescriptor instead')
+const ProgressExportLessonRow$json = {
+  '1': 'ProgressExportLessonRow',
+  '2': [
+    {'1': 'course_id', '3': 1, '4': 1, '5': 3, '10': 'courseId'},
+    {'1': 'course_name', '3': 2, '4': 1, '5': 9, '10': 'courseName'},
+    {'1': 'chapter_name', '3': 3, '4': 1, '5': 9, '10': 'chapterName'},
+    {'1': 'resource_id', '3': 4, '4': 1, '5': 3, '10': 'resourceId'},
+    {'1': 'resource_name', '3': 5, '4': 1, '5': 9, '10': 'resourceName'},
+    {'1': 'resource_type', '3': 6, '4': 1, '5': 5, '10': 'resourceType'},
+    {'1': 'learner_count', '3': 7, '4': 1, '5': 3, '10': 'learnerCount'},
+    {'1': 'done_count', '3': 8, '4': 1, '5': 3, '10': 'doneCount'},
+    {'1': 'rate', '3': 9, '4': 1, '5': 5, '10': 'rate'},
+    {'1': 'avg_progress', '3': 10, '4': 1, '5': 5, '10': 'avgProgress'},
+    {'1': 'avg_duration', '3': 11, '4': 1, '5': 3, '10': 'avgDuration'},
+    {'1': 'avg_watched_duration', '3': 12, '4': 1, '5': 3, '10': 'avgWatchedDuration'},
+  ],
+};
+
+/// Descriptor for `ProgressExportLessonRow`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List progressExportLessonRowDescriptor = $convert.base64Decode(
+    'ChdQcm9ncmVzc0V4cG9ydExlc3NvblJvdxIbCgljb3Vyc2VfaWQYASABKANSCGNvdXJzZUlkEh'
+    '8KC2NvdXJzZV9uYW1lGAIgASgJUgpjb3Vyc2VOYW1lEiEKDGNoYXB0ZXJfbmFtZRgDIAEoCVIL'
+    'Y2hhcHRlck5hbWUSHwoLcmVzb3VyY2VfaWQYBCABKANSCnJlc291cmNlSWQSIwoNcmVzb3VyY2'
+    'VfbmFtZRgFIAEoCVIMcmVzb3VyY2VOYW1lEiMKDXJlc291cmNlX3R5cGUYBiABKAVSDHJlc291'
+    'cmNlVHlwZRIjCg1sZWFybmVyX2NvdW50GAcgASgDUgxsZWFybmVyQ291bnQSHQoKZG9uZV9jb3'
+    'VudBgIIAEoA1IJZG9uZUNvdW50EhIKBHJhdGUYCSABKAVSBHJhdGUSIQoMYXZnX3Byb2dyZXNz'
+    'GAogASgFUgthdmdQcm9ncmVzcxIhCgxhdmdfZHVyYXRpb24YCyABKANSC2F2Z0R1cmF0aW9uEj'
+    'AKFGF2Z193YXRjaGVkX2R1cmF0aW9uGAwgASgDUhJhdmdXYXRjaGVkRHVyYXRpb24=');
+
+@$core.Deprecated('Use progressExportStudentLessonRowDescriptor instead')
+const ProgressExportStudentLessonRow$json = {
+  '1': 'ProgressExportStudentLessonRow',
+  '2': [
+    {'1': 'class_name', '3': 1, '4': 1, '5': 9, '10': 'className'},
+    {'1': 'student_id', '3': 2, '4': 1, '5': 3, '10': 'studentId'},
+    {'1': 'student_name', '3': 3, '4': 1, '5': 9, '10': 'studentName'},
+    {'1': 'course_name', '3': 4, '4': 1, '5': 9, '10': 'courseName'},
+    {'1': 'chapter_name', '3': 5, '4': 1, '5': 9, '10': 'chapterName'},
+    {'1': 'resource_id', '3': 6, '4': 1, '5': 3, '10': 'resourceId'},
+    {'1': 'resource_name', '3': 7, '4': 1, '5': 9, '10': 'resourceName'},
+    {'1': 'resource_type', '3': 8, '4': 1, '5': 5, '10': 'resourceType'},
+    {'1': 'progress', '3': 9, '4': 1, '5': 5, '10': 'progress'},
+    {'1': 'duration', '3': 10, '4': 1, '5': 3, '10': 'duration'},
+    {'1': 'watched_duration', '3': 11, '4': 1, '5': 3, '10': 'watchedDuration'},
+    {'1': 'play_position', '3': 12, '4': 1, '5': 3, '10': 'playPosition'},
+    {'1': 'state', '3': 13, '4': 1, '5': 5, '10': 'state'},
+    {'1': 'updated_at', '3': 14, '4': 1, '5': 9, '10': 'updatedAt'},
+  ],
+};
+
+/// Descriptor for `ProgressExportStudentLessonRow`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List progressExportStudentLessonRowDescriptor = $convert.base64Decode(
+    'Ch5Qcm9ncmVzc0V4cG9ydFN0dWRlbnRMZXNzb25Sb3cSHQoKY2xhc3NfbmFtZRgBIAEoCVIJY2'
+    'xhc3NOYW1lEh0KCnN0dWRlbnRfaWQYAiABKANSCXN0dWRlbnRJZBIhCgxzdHVkZW50X25hbWUY'
+    'AyABKAlSC3N0dWRlbnROYW1lEh8KC2NvdXJzZV9uYW1lGAQgASgJUgpjb3Vyc2VOYW1lEiEKDG'
+    'NoYXB0ZXJfbmFtZRgFIAEoCVILY2hhcHRlck5hbWUSHwoLcmVzb3VyY2VfaWQYBiABKANSCnJl'
+    'c291cmNlSWQSIwoNcmVzb3VyY2VfbmFtZRgHIAEoCVIMcmVzb3VyY2VOYW1lEiMKDXJlc291cm'
+    'NlX3R5cGUYCCABKAVSDHJlc291cmNlVHlwZRIaCghwcm9ncmVzcxgJIAEoBVIIcHJvZ3Jlc3MS'
+    'GgoIZHVyYXRpb24YCiABKANSCGR1cmF0aW9uEikKEHdhdGNoZWRfZHVyYXRpb24YCyABKANSD3'
+    'dhdGNoZWREdXJhdGlvbhIjCg1wbGF5X3Bvc2l0aW9uGAwgASgDUgxwbGF5UG9zaXRpb24SFAoF'
+    'c3RhdGUYDSABKAVSBXN0YXRlEh0KCnVwZGF0ZWRfYXQYDiABKAlSCXVwZGF0ZWRBdA==');
+
+@$core.Deprecated('Use progressExportSupplyRowDescriptor instead')
+const ProgressExportSupplyRow$json = {
+  '1': 'ProgressExportSupplyRow',
+  '2': [
+    {'1': 'dimension', '3': 1, '4': 1, '5': 5, '10': 'dimension'},
+    {'1': 'dimension_label', '3': 2, '4': 1, '5': 9, '10': 'dimensionLabel'},
+    {'1': 'value_label', '3': 3, '4': 1, '5': 9, '10': 'valueLabel'},
+    {'1': 'course_count', '3': 4, '4': 1, '5': 3, '10': 'courseCount'},
+    {'1': 'resource_count', '3': 5, '4': 1, '5': 5, '10': 'resourceCount'},
+    {'1': 'video_count', '3': 6, '4': 1, '5': 5, '10': 'videoCount'},
+    {'1': 'courseware_count', '3': 7, '4': 1, '5': 5, '10': 'coursewareCount'},
+    {'1': 'hours', '3': 8, '4': 1, '5': 1, '10': 'hours'},
+  ],
+};
+
+/// Descriptor for `ProgressExportSupplyRow`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List progressExportSupplyRowDescriptor = $convert.base64Decode(
+    'ChdQcm9ncmVzc0V4cG9ydFN1cHBseVJvdxIcCglkaW1lbnNpb24YASABKAVSCWRpbWVuc2lvbh'
+    'InCg9kaW1lbnNpb25fbGFiZWwYAiABKAlSDmRpbWVuc2lvbkxhYmVsEh8KC3ZhbHVlX2xhYmVs'
+    'GAMgASgJUgp2YWx1ZUxhYmVsEiEKDGNvdXJzZV9jb3VudBgEIAEoA1ILY291cnNlQ291bnQSJQ'
+    'oOcmVzb3VyY2VfY291bnQYBSABKAVSDXJlc291cmNlQ291bnQSHwoLdmlkZW9fY291bnQYBiAB'
+    'KAVSCnZpZGVvQ291bnQSKQoQY291cnNld2FyZV9jb3VudBgHIAEoBVIPY291cnNld2FyZUNvdW'
+    '50EhQKBWhvdXJzGAggASgBUgVob3Vycw==');
+
+@$core.Deprecated('Use exportProgressStatResponseDescriptor instead')
+const ExportProgressStatResponse$json = {
+  '1': 'ExportProgressStatResponse',
+  '2': [
+    {'1': 'base_resp', '3': 1, '4': 1, '5': 11, '6': '.base.BaseResponse', '10': 'baseResp'},
+    {'1': 'overview', '3': 2, '4': 1, '5': 11, '6': '.glory_api.ProgressExportOverview', '10': 'overview'},
+    {'1': 'classes', '3': 3, '4': 3, '5': 11, '6': '.glory_api.ProgressExportClassRow', '10': 'classes'},
+    {'1': 'students', '3': 4, '4': 3, '5': 11, '6': '.glory_api.ProgressExportStudentRow', '10': 'students'},
+    {'1': 'courses', '3': 5, '4': 3, '5': 11, '6': '.glory_api.ProgressExportCourseRow', '10': 'courses'},
+    {'1': 'lessons', '3': 6, '4': 3, '5': 11, '6': '.glory_api.ProgressExportLessonRow', '10': 'lessons'},
+    {'1': 'student_lessons', '3': 7, '4': 3, '5': 11, '6': '.glory_api.ProgressExportStudentLessonRow', '10': 'studentLessons'},
+    {'1': 'student_lesson_total', '3': 8, '4': 1, '5': 3, '10': 'studentLessonTotal'},
+    {'1': 'supplies', '3': 9, '4': 3, '5': 11, '6': '.glory_api.ProgressExportSupplyRow', '10': 'supplies'},
+  ],
+};
+
+/// Descriptor for `ExportProgressStatResponse`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List exportProgressStatResponseDescriptor = $convert.base64Decode(
+    'ChpFeHBvcnRQcm9ncmVzc1N0YXRSZXNwb25zZRIvCgliYXNlX3Jlc3AYASABKAsyEi5iYXNlLk'
+    'Jhc2VSZXNwb25zZVIIYmFzZVJlc3ASPQoIb3ZlcnZpZXcYAiABKAsyIS5nbG9yeV9hcGkuUHJv'
+    'Z3Jlc3NFeHBvcnRPdmVydmlld1IIb3ZlcnZpZXcSOwoHY2xhc3NlcxgDIAMoCzIhLmdsb3J5X2'
+    'FwaS5Qcm9ncmVzc0V4cG9ydENsYXNzUm93UgdjbGFzc2VzEj8KCHN0dWRlbnRzGAQgAygLMiMu'
+    'Z2xvcnlfYXBpLlByb2dyZXNzRXhwb3J0U3R1ZGVudFJvd1IIc3R1ZGVudHMSPAoHY291cnNlcx'
+    'gFIAMoCzIiLmdsb3J5X2FwaS5Qcm9ncmVzc0V4cG9ydENvdXJzZVJvd1IHY291cnNlcxI8Cgds'
+    'ZXNzb25zGAYgAygLMiIuZ2xvcnlfYXBpLlByb2dyZXNzRXhwb3J0TGVzc29uUm93UgdsZXNzb2'
+    '5zElIKD3N0dWRlbnRfbGVzc29ucxgHIAMoCzIpLmdsb3J5X2FwaS5Qcm9ncmVzc0V4cG9ydFN0'
+    'dWRlbnRMZXNzb25Sb3dSDnN0dWRlbnRMZXNzb25zEjAKFHN0dWRlbnRfbGVzc29uX3RvdGFsGA'
+    'ggASgDUhJzdHVkZW50TGVzc29uVG90YWwSPgoIc3VwcGxpZXMYCSADKAsyIi5nbG9yeV9hcGku'
+    'UHJvZ3Jlc3NFeHBvcnRTdXBwbHlSb3dSCHN1cHBsaWVz');
+

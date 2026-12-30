@@ -1538,6 +1538,11 @@ CreateLivePlanProduct create live plan product */
     request: progress_stat.ListStudentLessonProgressRequest
   ): Promise<progress_stat.ListStudentLessonProgressResponse>;
 
+  /** 学情分析数据导出（多 Sheet 聚合数据，前端生成 Excel） */
+  ExportProgressStat(
+    request: progress_stat.ExportProgressStatRequest
+  ): Promise<progress_stat.ExportProgressStatResponse>;
+
   /** 教案管理 */
   ListTeachingPlan(
     request: teaching_plan.ListTeachingPlanRequest

@@ -94,6 +94,51 @@ public final class ProgressStat {
   static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_glory_api_ListStudentLessonProgressResponse_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ExportProgressStatRequest_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ExportProgressStatRequest_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ProgressExportOverview_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ProgressExportOverview_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ProgressExportClassRow_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ProgressExportClassRow_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ProgressExportStudentRow_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ProgressExportStudentRow_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ProgressExportCourseRow_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ProgressExportCourseRow_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ProgressExportLessonRow_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ProgressExportLessonRow_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ProgressExportStudentLessonRow_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ProgressExportStudentLessonRow_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ProgressExportSupplyRow_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ProgressExportSupplyRow_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_glory_api_ExportProgressStatResponse_descriptor;
+  static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_glory_api_ExportProgressStatResponse_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -160,8 +205,70 @@ public final class ProgressStat {
       "(\003\"{\n!ListStudentLessonProgressResponse\022" +
       "%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022/" +
       "\n\006course\030\002 \001(\0132\037.glory_api.CourseLessonP" +
-      "rogressB%\n!com.zhijiejiaoyu.glory_api.co" +
-      "urseP\001b\006proto3"
+      "rogress\"k\n\031ExportProgressStatRequest\022\'\n\014" +
+      "base_request\030\001 \001(\0132\021.base.BaseRequest\022\022\n" +
+      "\nmajor_code\030\002 \001(\t\022\021\n\tcourse_id\030\003 \001(\003\"\340\002\n" +
+      "\026ProgressExportOverview\022\022\n\nscope_name\030\001 " +
+      "\001(\t\022\026\n\016dimension_name\030\002 \001(\t\022\023\n\013class_cou" +
+      "nt\030\003 \001(\003\022\025\n\rstudent_count\030\004 \001(\003\022\024\n\014cours" +
+      "e_count\030\005 \001(\003\022\033\n\023teaching_task_count\030\006 \001" +
+      "(\003\022\020\n\010avg_rate\030\007 \001(\005\022\032\n\022done_student_cou" +
+      "nt\030\010 \001(\003\022 \n\030unfinished_student_count\030\t \001" +
+      "(\003\022\032\n\022warn_student_count\030\n \001(\003\022!\n\031not_st" +
+      "arted_student_count\030\013 \001(\003\022\026\n\016warn_thresh" +
+      "old\030\014 \001(\005\022\024\n\014generated_at\030\r \001(\t\"\345\001\n\026Prog" +
+      "ressExportClassRow\022\020\n\010class_id\030\001 \001(\003\022\022\n\n" +
+      "class_name\030\002 \001(\t\022\022\n\nmajor_name\030\003 \001(\t\022\025\n\r" +
+      "student_count\030\004 \001(\003\022\022\n\ndone_count\030\005 \001(\003\022" +
+      "\022\n\nwarn_count\030\006 \001(\003\022\014\n\004rate\030\007 \001(\005\022\033\n\023tea" +
+      "ching_task_count\030\010 \001(\003\022\031\n\021teaching_progr" +
+      "ess\030\t \001(\005\022\014\n\004rank\030\n \001(\005\"\342\001\n\030ProgressExpo" +
+      "rtStudentRow\022\022\n\nstudent_id\030\001 \001(\003\022\024\n\014stud" +
+      "ent_name\030\002 \001(\t\022\022\n\nclass_name\030\003 \001(\t\022\022\n\nma" +
+      "jor_name\030\004 \001(\t\022\024\n\014course_count\030\005 \001(\003\022\022\n\n" +
+      "done_count\030\006 \001(\003\022\014\n\004rate\030\007 \001(\005\022\016\n\006status" +
+      "\030\010 \001(\005\022\025\n\rlast_study_at\030\t \001(\t\022\025\n\rinactiv" +
+      "e_days\030\n \001(\005\"\211\002\n\027ProgressExportCourseRow" +
+      "\022\021\n\tcourse_id\030\001 \001(\003\022\023\n\013course_name\030\002 \001(\t" +
+      "\022\025\n\rlearner_count\030\003 \001(\003\022\022\n\ndone_count\030\004 " +
+      "\001(\003\022\022\n\nwarn_count\030\005 \001(\003\022\014\n\004rate\030\006 \001(\005\022\024\n" +
+      "\014avg_progress\030\007 \001(\005\022\026\n\016resource_count\030\010 " +
+      "\001(\005\022\023\n\013video_count\030\t \001(\005\022\030\n\020courseware_c" +
+      "ount\030\n \001(\005\022\034\n\024teaching_class_count\030\013 \001(\003" +
+      "\"\235\002\n\027ProgressExportLessonRow\022\021\n\tcourse_i" +
+      "d\030\001 \001(\003\022\023\n\013course_name\030\002 \001(\t\022\024\n\014chapter_" +
+      "name\030\003 \001(\t\022\023\n\013resource_id\030\004 \001(\003\022\025\n\rresou" +
+      "rce_name\030\005 \001(\t\022\025\n\rresource_type\030\006 \001(\005\022\025\n" +
+      "\rlearner_count\030\007 \001(\003\022\022\n\ndone_count\030\010 \001(\003" +
+      "\022\014\n\004rate\030\t \001(\005\022\024\n\014avg_progress\030\n \001(\005\022\024\n\014" +
+      "avg_duration\030\013 \001(\003\022\034\n\024avg_watched_durati" +
+      "on\030\014 \001(\003\"\304\002\n\036ProgressExportStudentLesson" +
+      "Row\022\022\n\nclass_name\030\001 \001(\t\022\022\n\nstudent_id\030\002 " +
+      "\001(\003\022\024\n\014student_name\030\003 \001(\t\022\023\n\013course_name" +
+      "\030\004 \001(\t\022\024\n\014chapter_name\030\005 \001(\t\022\023\n\013resource" +
+      "_id\030\006 \001(\003\022\025\n\rresource_name\030\007 \001(\t\022\025\n\rreso" +
+      "urce_type\030\010 \001(\005\022\020\n\010progress\030\t \001(\005\022\020\n\010dur" +
+      "ation\030\n \001(\003\022\030\n\020watched_duration\030\013 \001(\003\022\025\n" +
+      "\rplay_position\030\014 \001(\003\022\r\n\005state\030\r \001(\005\022\022\n\nu" +
+      "pdated_at\030\016 \001(\t\"\306\001\n\027ProgressExportSupply" +
+      "Row\022\021\n\tdimension\030\001 \001(\005\022\027\n\017dimension_labe" +
+      "l\030\002 \001(\t\022\023\n\013value_label\030\003 \001(\t\022\024\n\014course_c" +
+      "ount\030\004 \001(\003\022\026\n\016resource_count\030\005 \001(\005\022\023\n\013vi" +
+      "deo_count\030\006 \001(\005\022\030\n\020courseware_count\030\007 \001(" +
+      "\005\022\r\n\005hours\030\010 \001(\001\"\345\003\n\032ExportProgressStatR" +
+      "esponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRe" +
+      "sponse\0223\n\010overview\030\002 \001(\0132!.glory_api.Pro" +
+      "gressExportOverview\0222\n\007classes\030\003 \003(\0132!.g" +
+      "lory_api.ProgressExportClassRow\0225\n\010stude" +
+      "nts\030\004 \003(\0132#.glory_api.ProgressExportStud" +
+      "entRow\0223\n\007courses\030\005 \003(\0132\".glory_api.Prog" +
+      "ressExportCourseRow\0223\n\007lessons\030\006 \003(\0132\".g" +
+      "lory_api.ProgressExportLessonRow\022B\n\017stud" +
+      "ent_lessons\030\007 \003(\0132).glory_api.ProgressEx" +
+      "portStudentLessonRow\022\034\n\024student_lesson_t" +
+      "otal\030\010 \001(\003\0224\n\010supplies\030\t \003(\0132\".glory_api" +
+      ".ProgressExportSupplyRowB%\n!com.zhijieji" +
+      "aoyu.glory_api.courseP\001b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -264,6 +371,60 @@ public final class ProgressStat {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListStudentLessonProgressResponse_descriptor,
         new java.lang.String[] { "BaseResp", "Course", });
+    internal_static_glory_api_ExportProgressStatRequest_descriptor =
+      getDescriptor().getMessageTypes().get(16);
+    internal_static_glory_api_ExportProgressStatRequest_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ExportProgressStatRequest_descriptor,
+        new java.lang.String[] { "BaseRequest", "MajorCode", "CourseId", });
+    internal_static_glory_api_ProgressExportOverview_descriptor =
+      getDescriptor().getMessageTypes().get(17);
+    internal_static_glory_api_ProgressExportOverview_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ProgressExportOverview_descriptor,
+        new java.lang.String[] { "ScopeName", "DimensionName", "ClassCount", "StudentCount", "CourseCount", "TeachingTaskCount", "AvgRate", "DoneStudentCount", "UnfinishedStudentCount", "WarnStudentCount", "NotStartedStudentCount", "WarnThreshold", "GeneratedAt", });
+    internal_static_glory_api_ProgressExportClassRow_descriptor =
+      getDescriptor().getMessageTypes().get(18);
+    internal_static_glory_api_ProgressExportClassRow_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ProgressExportClassRow_descriptor,
+        new java.lang.String[] { "ClassId", "ClassName", "MajorName", "StudentCount", "DoneCount", "WarnCount", "Rate", "TeachingTaskCount", "TeachingProgress", "Rank", });
+    internal_static_glory_api_ProgressExportStudentRow_descriptor =
+      getDescriptor().getMessageTypes().get(19);
+    internal_static_glory_api_ProgressExportStudentRow_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ProgressExportStudentRow_descriptor,
+        new java.lang.String[] { "StudentId", "StudentName", "ClassName", "MajorName", "CourseCount", "DoneCount", "Rate", "Status", "LastStudyAt", "InactiveDays", });
+    internal_static_glory_api_ProgressExportCourseRow_descriptor =
+      getDescriptor().getMessageTypes().get(20);
+    internal_static_glory_api_ProgressExportCourseRow_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ProgressExportCourseRow_descriptor,
+        new java.lang.String[] { "CourseId", "CourseName", "LearnerCount", "DoneCount", "WarnCount", "Rate", "AvgProgress", "ResourceCount", "VideoCount", "CoursewareCount", "TeachingClassCount", });
+    internal_static_glory_api_ProgressExportLessonRow_descriptor =
+      getDescriptor().getMessageTypes().get(21);
+    internal_static_glory_api_ProgressExportLessonRow_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ProgressExportLessonRow_descriptor,
+        new java.lang.String[] { "CourseId", "CourseName", "ChapterName", "ResourceId", "ResourceName", "ResourceType", "LearnerCount", "DoneCount", "Rate", "AvgProgress", "AvgDuration", "AvgWatchedDuration", });
+    internal_static_glory_api_ProgressExportStudentLessonRow_descriptor =
+      getDescriptor().getMessageTypes().get(22);
+    internal_static_glory_api_ProgressExportStudentLessonRow_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ProgressExportStudentLessonRow_descriptor,
+        new java.lang.String[] { "ClassName", "StudentId", "StudentName", "CourseName", "ChapterName", "ResourceId", "ResourceName", "ResourceType", "Progress", "Duration", "WatchedDuration", "PlayPosition", "State", "UpdatedAt", });
+    internal_static_glory_api_ProgressExportSupplyRow_descriptor =
+      getDescriptor().getMessageTypes().get(23);
+    internal_static_glory_api_ProgressExportSupplyRow_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ProgressExportSupplyRow_descriptor,
+        new java.lang.String[] { "Dimension", "DimensionLabel", "ValueLabel", "CourseCount", "ResourceCount", "VideoCount", "CoursewareCount", "Hours", });
+    internal_static_glory_api_ExportProgressStatResponse_descriptor =
+      getDescriptor().getMessageTypes().get(24);
+    internal_static_glory_api_ExportProgressStatResponse_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_glory_api_ExportProgressStatResponse_descriptor,
+        new java.lang.String[] { "BaseResp", "Overview", "Classes", "Students", "Courses", "Lessons", "StudentLessons", "StudentLessonTotal", "Supplies", });
     com.zhijiejiaoyu.base.Base.getDescriptor();
   }
 
