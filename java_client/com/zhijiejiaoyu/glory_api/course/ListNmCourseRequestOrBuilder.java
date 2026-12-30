@@ -41,6 +41,26 @@ public interface ListNmCourseRequestOrBuilder extends
       getValueBytes();
 
   /**
+   * <pre>
+   * 课程名称模糊搜索（平台后台非模块化课程列表）
+   * </pre>
+   *
+   * <code>string key = 4;</code>
+   * @return The key.
+   */
+  java.lang.String getKey();
+  /**
+   * <pre>
+   * 课程名称模糊搜索（平台后台非模块化课程列表）
+   * </pre>
+   *
+   * <code>string key = 4;</code>
+   * @return The bytes for key.
+   */
+  com.google.protobuf.ByteString
+      getKeyBytes();
+
+  /**
    * <code>.base.PaginationRequest pagination = 100;</code>
    * @return Whether the pagination field is set.
    */

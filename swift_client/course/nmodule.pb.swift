@@ -654,6 +654,9 @@ nonisolated struct GloryApi_ListNmCourseRequest: Sendable {
 
   var value: String = String()
 
+  /// 课程名称模糊搜索（平台后台非模块化课程列表）
+  var key: String = String()
+
   var pagination: Base_PaginationRequest {
     get {_pagination ?? Base_PaginationRequest()}
     set {_pagination = newValue}
@@ -1807,7 +1810,7 @@ nonisolated extension GloryApi_NmCourseDetailResponse: SwiftProtobuf.Message, Sw
 
 nonisolated extension GloryApi_ListNmCourseRequest: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".ListNmCourseRequest"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}base_request\0\u{1}classification\0\u{1}value\0\u{2}a\u{1}pagination\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}base_request\0\u{1}classification\0\u{1}value\0\u{1}key\0\u{2}`\u{1}pagination\0")
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
@@ -1818,6 +1821,7 @@ nonisolated extension GloryApi_ListNmCourseRequest: SwiftProtobuf.Message, Swift
       case 1: try { try decoder.decodeSingularMessageField(value: &self._baseRequest) }()
       case 2: try { try decoder.decodeSingularInt32Field(value: &self.classification) }()
       case 3: try { try decoder.decodeSingularStringField(value: &self.value) }()
+      case 4: try { try decoder.decodeSingularStringField(value: &self.key) }()
       case 100: try { try decoder.decodeSingularMessageField(value: &self._pagination) }()
       default: break
       }
@@ -1838,6 +1842,9 @@ nonisolated extension GloryApi_ListNmCourseRequest: SwiftProtobuf.Message, Swift
     if !self.value.isEmpty {
       try visitor.visitSingularStringField(value: self.value, fieldNumber: 3)
     }
+    if !self.key.isEmpty {
+      try visitor.visitSingularStringField(value: self.key, fieldNumber: 4)
+    }
     try { if let v = self._pagination {
       try visitor.visitSingularMessageField(value: v, fieldNumber: 100)
     } }()
@@ -1848,6 +1855,7 @@ nonisolated extension GloryApi_ListNmCourseRequest: SwiftProtobuf.Message, Swift
     if lhs._baseRequest != rhs._baseRequest {return false}
     if lhs.classification != rhs.classification {return false}
     if lhs.value != rhs.value {return false}
+    if lhs.key != rhs.key {return false}
     if lhs._pagination != rhs._pagination {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true

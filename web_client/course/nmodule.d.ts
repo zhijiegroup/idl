@@ -165,6 +165,8 @@ export interface ListNmCourseRequest {
   base_request?: base.BaseRequest;
   classification?: number;
   value?: string;
+  /** 课程名称模糊搜索（平台后台非模块化课程列表） */
+  key?: string;
   pagination?: base.PaginationRequest;
 }
 

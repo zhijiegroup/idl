@@ -180,20 +180,20 @@ public final class Nmodule {
       "\030\001 \001(\0132\022.base.BaseResponse\022#\n\006course\030\002 \001" +
       "(\0132\023.glory_api.NmCourse\022\021\n\tis_joined\030\004 \001" +
       "(\010\022\027\n\017course_progress\030\003 \001(\005\022,\n\tlast_play" +
-      "\030\005 \001(\0132\031.glory_api.CourseLastPlay\"\222\001\n\023Li" +
+      "\030\005 \001(\0132\031.glory_api.CourseLastPlay\"\237\001\n\023Li" +
       "stNmCourseRequest\022\'\n\014base_request\030\001 \001(\0132" +
       "\021.base.BaseRequest\022\026\n\016classification\030\002 \001" +
-      "(\005\022\r\n\005value\030\003 \001(\t\022+\n\npagination\030d \001(\0132\027." +
-      "base.PaginationRequest\"\221\001\n\024ListNmCourseR" +
-      "esponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRe" +
-      "sponse\022$\n\007courses\030\002 \003(\0132\023.glory_api.NmCo" +
-      "urse\022,\n\npagination\030d \001(\0132\030.base.Paginati" +
-      "onResponse\"S\n\025DeleteNmCourseRequest\022\'\n\014b" +
-      "ase_request\030\001 \001(\0132\021.base.BaseRequest\022\021\n\t" +
-      "course_id\030\002 \001(\003\"?\n\026DeleteNmCourseRespons" +
-      "e\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse" +
-      "B%\n!com.zhijiejiaoyu.glory_api.courseP\001b" +
-      "\006proto3"
+      "(\005\022\r\n\005value\030\003 \001(\t\022\013\n\003key\030\004 \001(\t\022+\n\npagina" +
+      "tion\030d \001(\0132\027.base.PaginationRequest\"\221\001\n\024" +
+      "ListNmCourseResponse\022%\n\tbase_resp\030\001 \001(\0132" +
+      "\022.base.BaseResponse\022$\n\007courses\030\002 \003(\0132\023.g" +
+      "lory_api.NmCourse\022,\n\npagination\030d \001(\0132\030." +
+      "base.PaginationResponse\"S\n\025DeleteNmCours" +
+      "eRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.Ba" +
+      "seRequest\022\021\n\tcourse_id\030\002 \001(\003\"?\n\026DeleteNm" +
+      "CourseResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base" +
+      ".BaseResponseB%\n!com.zhijiejiaoyu.glory_" +
+      "api.courseP\001b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -284,7 +284,7 @@ public final class Nmodule {
     internal_static_glory_api_ListNmCourseRequest_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ListNmCourseRequest_descriptor,
-        new java.lang.String[] { "BaseRequest", "Classification", "Value", "Pagination", });
+        new java.lang.String[] { "BaseRequest", "Classification", "Value", "Key", "Pagination", });
     internal_static_glory_api_ListNmCourseResponse_descriptor =
       getDescriptor().getMessageTypes().get(14);
     internal_static_glory_api_ListNmCourseResponse_fieldAccessorTable = new
