@@ -18,34 +18,35 @@ import 'account/account_operation.pb.dart' as $26;
 import 'admin/admin_tenant.pb.dart' as $22;
 import 'admin/admin_user.pb.dart' as $23;
 import 'admin/config.pb.dart' as $21;
-import 'app/app.pb.dart' as $52;
-import 'approval_flow/approval_flow.pb.dart' as $64;
+import 'app/app.pb.dart' as $53;
+import 'approval_flow/approval_flow.pb.dart' as $65;
 import 'course/cmodule.pb.dart' as $43;
 import 'course/course.pb.dart' as $41;
-import 'course/edu_scheme.pb.dart' as $50;
-import 'course/graph.pb.dart' as $45;
-import 'course/job.pb.dart' as $53;
+import 'course/edu_scheme.pb.dart' as $51;
+import 'course/graph.pb.dart' as $46;
+import 'course/job.pb.dart' as $54;
 import 'course/material.pb.dart' as $40;
 import 'course/module.pb.dart' as $42;
 import 'course/nmodule.pb.dart' as $44;
-import 'course/progress_report.pb.dart' as $47;
-import 'course/progress_stat.pb.dart' as $48;
-import 'course/teaching_plan.pb.dart' as $49;
-import 'course/user_course.pb.dart' as $46;
+import 'course/progress_report.pb.dart' as $48;
+import 'course/progress_stat.pb.dart' as $49;
+import 'course/resource_stats.pb.dart' as $45;
+import 'course/teaching_plan.pb.dart' as $50;
+import 'course/user_course.pb.dart' as $47;
 import 'currency/virtual_currency.pb.dart' as $25;
-import 'doc/doc.pb.dart' as $51;
+import 'doc/doc.pb.dart' as $52;
 import 'example/example.pb.dart' as $0;
-import 'live/live_board.pb.dart' as $62;
-import 'live/live_control.pb.dart' as $55;
+import 'live/live_board.pb.dart' as $63;
+import 'live/live_control.pb.dart' as $56;
 import 'live/live_evaluate.pb.dart' as $32;
 import 'live/live_plan.pb.dart' as $28;
-import 'live/live_quick_evaluate.pb.dart' as $56;
+import 'live/live_quick_evaluate.pb.dart' as $57;
 import 'live/live_room.pb.dart' as $27;
 import 'live/live_text.pb.dart' as $31;
 import 'live/live_token.pb.dart' as $29;
 import 'live/live_user.pb.dart' as $30;
 import 'mall/mall_index.pb.dart' as $7;
-import 'notification/notification.pb.dart' as $61;
+import 'notification/notification.pb.dart' as $62;
 import 'payment/payment.pb.dart' as $20;
 import 'role/role.pb.dart' as $3;
 import 'seller/attachment.pb.dart' as $18;
@@ -66,16 +67,16 @@ import 'shop/shop.pb.dart' as $4;
 import 'shop/sku.pb.dart' as $11;
 import 'shop/statistics.pb.dart' as $16;
 import 'short_video/short_video.pb.dart' as $37;
-import 'smart_article/article.pb.dart' as $63;
-import 'task/student_task.pb.dart' as $60;
-import 'task/system_task.pb.dart' as $57;
-import 'task/teacher_task.pb.dart' as $59;
-import 'task/teacher_task_template.pb.dart' as $58;
+import 'smart_article/article.pb.dart' as $64;
+import 'task/student_task.pb.dart' as $61;
+import 'task/system_task.pb.dart' as $58;
+import 'task/teacher_task.pb.dart' as $60;
+import 'task/teacher_task_template.pb.dart' as $59;
 import 'tenant/tenant.pb.dart' as $33;
 import 'tenant/tenant_config.pb.dart' as $36;
 import 'tenant/tenant_dept.pb.dart' as $34;
 import 'tenant/tenant_user.pb.dart' as $35;
-import 'traffic/live_traffic.pb.dart' as $54;
+import 'traffic/live_traffic.pb.dart' as $55;
 import 'user/address.pb.dart' as $2;
 import 'user/user.pb.dart' as $1;
 import 'wxpay/wxpay.pb.dart' as $24;
@@ -1014,6 +1015,15 @@ class glory_apiApi {
   $async.Future<$44.DeleteNmCourseResponse> deleteNmCourse($pb.ClientContext? ctx, $44.DeleteNmCourseRequest request) =>
     _client.invoke<$44.DeleteNmCourseResponse>(ctx, 'glory_api', 'DeleteNmCourse', request, $44.DeleteNmCourseResponse())
   ;
+  $async.Future<$45.GetResourceStatsResponse> getResourceStats($pb.ClientContext? ctx, $45.GetResourceStatsRequest request) =>
+    _client.invoke<$45.GetResourceStatsResponse>(ctx, 'glory_api', 'GetResourceStats', request, $45.GetResourceStatsResponse())
+  ;
+  $async.Future<$45.StartResourceStatsTaskResponse> startResourceStatsTask($pb.ClientContext? ctx, $45.StartResourceStatsTaskRequest request) =>
+    _client.invoke<$45.StartResourceStatsTaskResponse>(ctx, 'glory_api', 'StartResourceStatsTask', request, $45.StartResourceStatsTaskResponse())
+  ;
+  $async.Future<$45.ExportResourceStatsResponse> exportResourceStats($pb.ClientContext? ctx, $45.ExportResourceStatsRequest request) =>
+    _client.invoke<$45.ExportResourceStatsResponse>(ctx, 'glory_api', 'ExportResourceStats', request, $45.ExportResourceStatsResponse())
+  ;
   $async.Future<$41.CreateCourseResponse> createCourse($pb.ClientContext? ctx, $41.CreateCourseRequest request) =>
     _client.invoke<$41.CreateCourseResponse>(ctx, 'glory_api', 'CreateCourse', request, $41.CreateCourseResponse())
   ;
@@ -1032,539 +1042,539 @@ class glory_apiApi {
   $async.Future<$41.ListCourseResponse> listCourse($pb.ClientContext? ctx, $41.ListCourseRequest request) =>
     _client.invoke<$41.ListCourseResponse>(ctx, 'glory_api', 'ListCourse', request, $41.ListCourseResponse())
   ;
-  $async.Future<$45.CreateKnowledgeGraphResponse> createKnowledgeGraph($pb.ClientContext? ctx, $45.CreateKnowledgeGraphRequest request) =>
-    _client.invoke<$45.CreateKnowledgeGraphResponse>(ctx, 'glory_api', 'CreateKnowledgeGraph', request, $45.CreateKnowledgeGraphResponse())
+  $async.Future<$46.CreateKnowledgeGraphResponse> createKnowledgeGraph($pb.ClientContext? ctx, $46.CreateKnowledgeGraphRequest request) =>
+    _client.invoke<$46.CreateKnowledgeGraphResponse>(ctx, 'glory_api', 'CreateKnowledgeGraph', request, $46.CreateKnowledgeGraphResponse())
   ;
-  $async.Future<$45.GetKnowledgeGraphResponse> getKnowledgeGraph($pb.ClientContext? ctx, $45.GetKnowledgeGraphRequest request) =>
-    _client.invoke<$45.GetKnowledgeGraphResponse>(ctx, 'glory_api', 'GetKnowledgeGraph', request, $45.GetKnowledgeGraphResponse())
+  $async.Future<$46.GetKnowledgeGraphResponse> getKnowledgeGraph($pb.ClientContext? ctx, $46.GetKnowledgeGraphRequest request) =>
+    _client.invoke<$46.GetKnowledgeGraphResponse>(ctx, 'glory_api', 'GetKnowledgeGraph', request, $46.GetKnowledgeGraphResponse())
   ;
-  $async.Future<$45.GetKnowledgeGraphNodeResponse> getKnowledgeGraphNode($pb.ClientContext? ctx, $45.GetKnowledgeGraphNodeRequest request) =>
-    _client.invoke<$45.GetKnowledgeGraphNodeResponse>(ctx, 'glory_api', 'GetKnowledgeGraphNode', request, $45.GetKnowledgeGraphNodeResponse())
+  $async.Future<$46.GetKnowledgeGraphNodeResponse> getKnowledgeGraphNode($pb.ClientContext? ctx, $46.GetKnowledgeGraphNodeRequest request) =>
+    _client.invoke<$46.GetKnowledgeGraphNodeResponse>(ctx, 'glory_api', 'GetKnowledgeGraphNode', request, $46.GetKnowledgeGraphNodeResponse())
   ;
   $async.Future<$41.GetCourseIdsResponse> getCourseIds($pb.ClientContext? ctx, $41.GetCourseIdsRequest request) =>
     _client.invoke<$41.GetCourseIdsResponse>(ctx, 'glory_api', 'GetCourseIds', request, $41.GetCourseIdsResponse())
   ;
-  $async.Future<$46.EnrollCourseResponse> enrollCourse($pb.ClientContext? ctx, $46.EnrollCourseRequest request) =>
-    _client.invoke<$46.EnrollCourseResponse>(ctx, 'glory_api', 'EnrollCourse', request, $46.EnrollCourseResponse())
+  $async.Future<$47.EnrollCourseResponse> enrollCourse($pb.ClientContext? ctx, $47.EnrollCourseRequest request) =>
+    _client.invoke<$47.EnrollCourseResponse>(ctx, 'glory_api', 'EnrollCourse', request, $47.EnrollCourseResponse())
   ;
-  $async.Future<$46.DeleteMyCourseResponse> deleteMyCourse($pb.ClientContext? ctx, $46.DeleteMyCourseRequest request) =>
-    _client.invoke<$46.DeleteMyCourseResponse>(ctx, 'glory_api', 'DeleteMyCourse', request, $46.DeleteMyCourseResponse())
+  $async.Future<$47.DeleteMyCourseResponse> deleteMyCourse($pb.ClientContext? ctx, $47.DeleteMyCourseRequest request) =>
+    _client.invoke<$47.DeleteMyCourseResponse>(ctx, 'glory_api', 'DeleteMyCourse', request, $47.DeleteMyCourseResponse())
   ;
-  $async.Future<$46.UpdateCourseProgressResponse> updateCourseProgress($pb.ClientContext? ctx, $46.UpdateCourseProgressRequest request) =>
-    _client.invoke<$46.UpdateCourseProgressResponse>(ctx, 'glory_api', 'UpdateCourseProgress', request, $46.UpdateCourseProgressResponse())
+  $async.Future<$47.UpdateCourseProgressResponse> updateCourseProgress($pb.ClientContext? ctx, $47.UpdateCourseProgressRequest request) =>
+    _client.invoke<$47.UpdateCourseProgressResponse>(ctx, 'glory_api', 'UpdateCourseProgress', request, $47.UpdateCourseProgressResponse())
   ;
-  $async.Future<$47.ReportCourseProgressResponse> reportCourseProgress($pb.ClientContext? ctx, $47.ReportCourseProgressRequest request) =>
-    _client.invoke<$47.ReportCourseProgressResponse>(ctx, 'glory_api', 'ReportCourseProgress', request, $47.ReportCourseProgressResponse())
+  $async.Future<$48.ReportCourseProgressResponse> reportCourseProgress($pb.ClientContext? ctx, $48.ReportCourseProgressRequest request) =>
+    _client.invoke<$48.ReportCourseProgressResponse>(ctx, 'glory_api', 'ReportCourseProgress', request, $48.ReportCourseProgressResponse())
   ;
-  $async.Future<$46.ListMyCourseResponse> listMyCourse($pb.ClientContext? ctx, $46.ListMyCourseRequest request) =>
-    _client.invoke<$46.ListMyCourseResponse>(ctx, 'glory_api', 'ListMyCourse', request, $46.ListMyCourseResponse())
+  $async.Future<$47.ListMyCourseResponse> listMyCourse($pb.ClientContext? ctx, $47.ListMyCourseRequest request) =>
+    _client.invoke<$47.ListMyCourseResponse>(ctx, 'glory_api', 'ListMyCourse', request, $47.ListMyCourseResponse())
   ;
-  $async.Future<$46.FavoriteLessonResponse> favoriteLesson($pb.ClientContext? ctx, $46.FavoriteLessonRequest request) =>
-    _client.invoke<$46.FavoriteLessonResponse>(ctx, 'glory_api', 'FavoriteLesson', request, $46.FavoriteLessonResponse())
+  $async.Future<$47.FavoriteLessonResponse> favoriteLesson($pb.ClientContext? ctx, $47.FavoriteLessonRequest request) =>
+    _client.invoke<$47.FavoriteLessonResponse>(ctx, 'glory_api', 'FavoriteLesson', request, $47.FavoriteLessonResponse())
   ;
-  $async.Future<$46.ListMyFavoriteLessonResponse> listMyFavoriteLesson($pb.ClientContext? ctx, $46.ListMyFavoriteLessonRequest request) =>
-    _client.invoke<$46.ListMyFavoriteLessonResponse>(ctx, 'glory_api', 'ListMyFavoriteLesson', request, $46.ListMyFavoriteLessonResponse())
+  $async.Future<$47.ListMyFavoriteLessonResponse> listMyFavoriteLesson($pb.ClientContext? ctx, $47.ListMyFavoriteLessonRequest request) =>
+    _client.invoke<$47.ListMyFavoriteLessonResponse>(ctx, 'glory_api', 'ListMyFavoriteLesson', request, $47.ListMyFavoriteLessonResponse())
   ;
-  $async.Future<$48.ProgressStatOverviewResponse> progressStatOverview($pb.ClientContext? ctx, $48.ProgressStatOverviewRequest request) =>
-    _client.invoke<$48.ProgressStatOverviewResponse>(ctx, 'glory_api', 'ProgressStatOverview', request, $48.ProgressStatOverviewResponse())
+  $async.Future<$49.ProgressStatOverviewResponse> progressStatOverview($pb.ClientContext? ctx, $49.ProgressStatOverviewRequest request) =>
+    _client.invoke<$49.ProgressStatOverviewResponse>(ctx, 'glory_api', 'ProgressStatOverview', request, $49.ProgressStatOverviewResponse())
   ;
-  $async.Future<$48.ListProgressClassStudentResponse> listProgressClassStudent($pb.ClientContext? ctx, $48.ListProgressClassStudentRequest request) =>
-    _client.invoke<$48.ListProgressClassStudentResponse>(ctx, 'glory_api', 'ListProgressClassStudent', request, $48.ListProgressClassStudentResponse())
+  $async.Future<$49.ListProgressClassStudentResponse> listProgressClassStudent($pb.ClientContext? ctx, $49.ListProgressClassStudentRequest request) =>
+    _client.invoke<$49.ListProgressClassStudentResponse>(ctx, 'glory_api', 'ListProgressClassStudent', request, $49.ListProgressClassStudentResponse())
   ;
-  $async.Future<$48.ListClassCourseProgressResponse> listClassCourseProgress($pb.ClientContext? ctx, $48.ListClassCourseProgressRequest request) =>
-    _client.invoke<$48.ListClassCourseProgressResponse>(ctx, 'glory_api', 'ListClassCourseProgress', request, $48.ListClassCourseProgressResponse())
+  $async.Future<$49.ListClassCourseProgressResponse> listClassCourseProgress($pb.ClientContext? ctx, $49.ListClassCourseProgressRequest request) =>
+    _client.invoke<$49.ListClassCourseProgressResponse>(ctx, 'glory_api', 'ListClassCourseProgress', request, $49.ListClassCourseProgressResponse())
   ;
-  $async.Future<$48.ListStudentLessonProgressResponse> listStudentLessonProgress($pb.ClientContext? ctx, $48.ListStudentLessonProgressRequest request) =>
-    _client.invoke<$48.ListStudentLessonProgressResponse>(ctx, 'glory_api', 'ListStudentLessonProgress', request, $48.ListStudentLessonProgressResponse())
+  $async.Future<$49.ListStudentLessonProgressResponse> listStudentLessonProgress($pb.ClientContext? ctx, $49.ListStudentLessonProgressRequest request) =>
+    _client.invoke<$49.ListStudentLessonProgressResponse>(ctx, 'glory_api', 'ListStudentLessonProgress', request, $49.ListStudentLessonProgressResponse())
   ;
-  $async.Future<$48.ExportProgressStatResponse> exportProgressStat($pb.ClientContext? ctx, $48.ExportProgressStatRequest request) =>
-    _client.invoke<$48.ExportProgressStatResponse>(ctx, 'glory_api', 'ExportProgressStat', request, $48.ExportProgressStatResponse())
+  $async.Future<$49.ExportProgressStatResponse> exportProgressStat($pb.ClientContext? ctx, $49.ExportProgressStatRequest request) =>
+    _client.invoke<$49.ExportProgressStatResponse>(ctx, 'glory_api', 'ExportProgressStat', request, $49.ExportProgressStatResponse())
   ;
-  $async.Future<$49.ListTeachingPlanResponse> listTeachingPlan($pb.ClientContext? ctx, $49.ListTeachingPlanRequest request) =>
-    _client.invoke<$49.ListTeachingPlanResponse>(ctx, 'glory_api', 'ListTeachingPlan', request, $49.ListTeachingPlanResponse())
+  $async.Future<$50.ListTeachingPlanResponse> listTeachingPlan($pb.ClientContext? ctx, $50.ListTeachingPlanRequest request) =>
+    _client.invoke<$50.ListTeachingPlanResponse>(ctx, 'glory_api', 'ListTeachingPlan', request, $50.ListTeachingPlanResponse())
   ;
-  $async.Future<$49.CreateTeachingPlanResponse> createTeachingPlan($pb.ClientContext? ctx, $49.CreateTeachingPlanRequest request) =>
-    _client.invoke<$49.CreateTeachingPlanResponse>(ctx, 'glory_api', 'CreateTeachingPlan', request, $49.CreateTeachingPlanResponse())
+  $async.Future<$50.CreateTeachingPlanResponse> createTeachingPlan($pb.ClientContext? ctx, $50.CreateTeachingPlanRequest request) =>
+    _client.invoke<$50.CreateTeachingPlanResponse>(ctx, 'glory_api', 'CreateTeachingPlan', request, $50.CreateTeachingPlanResponse())
   ;
-  $async.Future<$49.UpdateTeachingPlanResponse> updateTeachingPlan($pb.ClientContext? ctx, $49.UpdateTeachingPlanRequest request) =>
-    _client.invoke<$49.UpdateTeachingPlanResponse>(ctx, 'glory_api', 'UpdateTeachingPlan', request, $49.UpdateTeachingPlanResponse())
+  $async.Future<$50.UpdateTeachingPlanResponse> updateTeachingPlan($pb.ClientContext? ctx, $50.UpdateTeachingPlanRequest request) =>
+    _client.invoke<$50.UpdateTeachingPlanResponse>(ctx, 'glory_api', 'UpdateTeachingPlan', request, $50.UpdateTeachingPlanResponse())
   ;
-  $async.Future<$49.DeleteTeachingPlanResponse> deleteTeachingPlan($pb.ClientContext? ctx, $49.DeleteTeachingPlanRequest request) =>
-    _client.invoke<$49.DeleteTeachingPlanResponse>(ctx, 'glory_api', 'DeleteTeachingPlan', request, $49.DeleteTeachingPlanResponse())
+  $async.Future<$50.DeleteTeachingPlanResponse> deleteTeachingPlan($pb.ClientContext? ctx, $50.DeleteTeachingPlanRequest request) =>
+    _client.invoke<$50.DeleteTeachingPlanResponse>(ctx, 'glory_api', 'DeleteTeachingPlan', request, $50.DeleteTeachingPlanResponse())
   ;
-  $async.Future<$49.UpdateTeachingCourseProgressResponse> updateTeachingCourseProgress($pb.ClientContext? ctx, $49.UpdateTeachingCourseProgressRequest request) =>
-    _client.invoke<$49.UpdateTeachingCourseProgressResponse>(ctx, 'glory_api', 'UpdateTeachingCourseProgress', request, $49.UpdateTeachingCourseProgressResponse())
+  $async.Future<$50.UpdateTeachingCourseProgressResponse> updateTeachingCourseProgress($pb.ClientContext? ctx, $50.UpdateTeachingCourseProgressRequest request) =>
+    _client.invoke<$50.UpdateTeachingCourseProgressResponse>(ctx, 'glory_api', 'UpdateTeachingCourseProgress', request, $50.UpdateTeachingCourseProgressResponse())
   ;
-  $async.Future<$49.ListTeachingTaskResponse> listTeachingTask($pb.ClientContext? ctx, $49.ListTeachingTaskRequest request) =>
-    _client.invoke<$49.ListTeachingTaskResponse>(ctx, 'glory_api', 'ListTeachingTask', request, $49.ListTeachingTaskResponse())
+  $async.Future<$50.ListTeachingTaskResponse> listTeachingTask($pb.ClientContext? ctx, $50.ListTeachingTaskRequest request) =>
+    _client.invoke<$50.ListTeachingTaskResponse>(ctx, 'glory_api', 'ListTeachingTask', request, $50.ListTeachingTaskResponse())
   ;
-  $async.Future<$49.CreateTeachingTaskResponse> createTeachingTask($pb.ClientContext? ctx, $49.CreateTeachingTaskRequest request) =>
-    _client.invoke<$49.CreateTeachingTaskResponse>(ctx, 'glory_api', 'CreateTeachingTask', request, $49.CreateTeachingTaskResponse())
+  $async.Future<$50.CreateTeachingTaskResponse> createTeachingTask($pb.ClientContext? ctx, $50.CreateTeachingTaskRequest request) =>
+    _client.invoke<$50.CreateTeachingTaskResponse>(ctx, 'glory_api', 'CreateTeachingTask', request, $50.CreateTeachingTaskResponse())
   ;
-  $async.Future<$49.DeleteTeachingTaskResponse> deleteTeachingTask($pb.ClientContext? ctx, $49.DeleteTeachingTaskRequest request) =>
-    _client.invoke<$49.DeleteTeachingTaskResponse>(ctx, 'glory_api', 'DeleteTeachingTask', request, $49.DeleteTeachingTaskResponse())
+  $async.Future<$50.DeleteTeachingTaskResponse> deleteTeachingTask($pb.ClientContext? ctx, $50.DeleteTeachingTaskRequest request) =>
+    _client.invoke<$50.DeleteTeachingTaskResponse>(ctx, 'glory_api', 'DeleteTeachingTask', request, $50.DeleteTeachingTaskResponse())
   ;
-  $async.Future<$49.FinishTeachingTaskResponse> finishTeachingTask($pb.ClientContext? ctx, $49.FinishTeachingTaskRequest request) =>
-    _client.invoke<$49.FinishTeachingTaskResponse>(ctx, 'glory_api', 'FinishTeachingTask', request, $49.FinishTeachingTaskResponse())
+  $async.Future<$50.FinishTeachingTaskResponse> finishTeachingTask($pb.ClientContext? ctx, $50.FinishTeachingTaskRequest request) =>
+    _client.invoke<$50.FinishTeachingTaskResponse>(ctx, 'glory_api', 'FinishTeachingTask', request, $50.FinishTeachingTaskResponse())
   ;
-  $async.Future<$49.ReopenTeachingTaskResponse> reopenTeachingTask($pb.ClientContext? ctx, $49.ReopenTeachingTaskRequest request) =>
-    _client.invoke<$49.ReopenTeachingTaskResponse>(ctx, 'glory_api', 'ReopenTeachingTask', request, $49.ReopenTeachingTaskResponse())
+  $async.Future<$50.ReopenTeachingTaskResponse> reopenTeachingTask($pb.ClientContext? ctx, $50.ReopenTeachingTaskRequest request) =>
+    _client.invoke<$50.ReopenTeachingTaskResponse>(ctx, 'glory_api', 'ReopenTeachingTask', request, $50.ReopenTeachingTaskResponse())
   ;
-  $async.Future<$50.CreateEduSchemeResponse> createEduScheme($pb.ClientContext? ctx, $50.CreateEduSchemeRequest request) =>
-    _client.invoke<$50.CreateEduSchemeResponse>(ctx, 'glory_api', 'CreateEduScheme', request, $50.CreateEduSchemeResponse())
+  $async.Future<$51.CreateEduSchemeResponse> createEduScheme($pb.ClientContext? ctx, $51.CreateEduSchemeRequest request) =>
+    _client.invoke<$51.CreateEduSchemeResponse>(ctx, 'glory_api', 'CreateEduScheme', request, $51.CreateEduSchemeResponse())
   ;
-  $async.Future<$50.UpdateEduSchemeResponse> updateEduScheme($pb.ClientContext? ctx, $50.UpdateEduSchemeRequest request) =>
-    _client.invoke<$50.UpdateEduSchemeResponse>(ctx, 'glory_api', 'UpdateEduScheme', request, $50.UpdateEduSchemeResponse())
+  $async.Future<$51.UpdateEduSchemeResponse> updateEduScheme($pb.ClientContext? ctx, $51.UpdateEduSchemeRequest request) =>
+    _client.invoke<$51.UpdateEduSchemeResponse>(ctx, 'glory_api', 'UpdateEduScheme', request, $51.UpdateEduSchemeResponse())
   ;
-  $async.Future<$50.ListEduSchemeResponse> listEduScheme($pb.ClientContext? ctx, $50.ListEduSchemeRequest request) =>
-    _client.invoke<$50.ListEduSchemeResponse>(ctx, 'glory_api', 'ListEduScheme', request, $50.ListEduSchemeResponse())
+  $async.Future<$51.ListEduSchemeResponse> listEduScheme($pb.ClientContext? ctx, $51.ListEduSchemeRequest request) =>
+    _client.invoke<$51.ListEduSchemeResponse>(ctx, 'glory_api', 'ListEduScheme', request, $51.ListEduSchemeResponse())
   ;
-  $async.Future<$50.EduSchemeDetailResponse> eduSchemeDetail($pb.ClientContext? ctx, $50.EduSchemeDetailRequest request) =>
-    _client.invoke<$50.EduSchemeDetailResponse>(ctx, 'glory_api', 'EduSchemeDetail', request, $50.EduSchemeDetailResponse())
+  $async.Future<$51.EduSchemeDetailResponse> eduSchemeDetail($pb.ClientContext? ctx, $51.EduSchemeDetailRequest request) =>
+    _client.invoke<$51.EduSchemeDetailResponse>(ctx, 'glory_api', 'EduSchemeDetail', request, $51.EduSchemeDetailResponse())
   ;
-  $async.Future<$50.DeleteEduSchemeResponse> deleteEduScheme($pb.ClientContext? ctx, $50.DeleteEduSchemeRequest request) =>
-    _client.invoke<$50.DeleteEduSchemeResponse>(ctx, 'glory_api', 'DeleteEduScheme', request, $50.DeleteEduSchemeResponse())
+  $async.Future<$51.DeleteEduSchemeResponse> deleteEduScheme($pb.ClientContext? ctx, $51.DeleteEduSchemeRequest request) =>
+    _client.invoke<$51.DeleteEduSchemeResponse>(ctx, 'glory_api', 'DeleteEduScheme', request, $51.DeleteEduSchemeResponse())
   ;
-  $async.Future<$50.DistributeEduSchemeResponse> distributeEduScheme($pb.ClientContext? ctx, $50.DistributeEduSchemeRequest request) =>
-    _client.invoke<$50.DistributeEduSchemeResponse>(ctx, 'glory_api', 'DistributeEduScheme', request, $50.DistributeEduSchemeResponse())
+  $async.Future<$51.DistributeEduSchemeResponse> distributeEduScheme($pb.ClientContext? ctx, $51.DistributeEduSchemeRequest request) =>
+    _client.invoke<$51.DistributeEduSchemeResponse>(ctx, 'glory_api', 'DistributeEduScheme', request, $51.DistributeEduSchemeResponse())
   ;
-  $async.Future<$50.GetEduSchemeLikeCourseResponse> getEduSchemeLikeCourse($pb.ClientContext? ctx, $50.GetEduSchemeLikeCourseRequest request) =>
-    _client.invoke<$50.GetEduSchemeLikeCourseResponse>(ctx, 'glory_api', 'GetEduSchemeLikeCourse', request, $50.GetEduSchemeLikeCourseResponse())
+  $async.Future<$51.GetEduSchemeLikeCourseResponse> getEduSchemeLikeCourse($pb.ClientContext? ctx, $51.GetEduSchemeLikeCourseRequest request) =>
+    _client.invoke<$51.GetEduSchemeLikeCourseResponse>(ctx, 'glory_api', 'GetEduSchemeLikeCourse', request, $51.GetEduSchemeLikeCourseResponse())
   ;
-  $async.Future<$51.ListSchoolDocResponse> listSchoolDoc($pb.ClientContext? ctx, $51.ListSchoolDocRequest request) =>
-    _client.invoke<$51.ListSchoolDocResponse>(ctx, 'glory_api', 'ListSchoolDoc', request, $51.ListSchoolDocResponse())
+  $async.Future<$52.ListSchoolDocResponse> listSchoolDoc($pb.ClientContext? ctx, $52.ListSchoolDocRequest request) =>
+    _client.invoke<$52.ListSchoolDocResponse>(ctx, 'glory_api', 'ListSchoolDoc', request, $52.ListSchoolDocResponse())
   ;
-  $async.Future<$51.CreateSchoolDocResponse> createSchoolDoc($pb.ClientContext? ctx, $51.CreateSchoolDocRequest request) =>
-    _client.invoke<$51.CreateSchoolDocResponse>(ctx, 'glory_api', 'CreateSchoolDoc', request, $51.CreateSchoolDocResponse())
+  $async.Future<$52.CreateSchoolDocResponse> createSchoolDoc($pb.ClientContext? ctx, $52.CreateSchoolDocRequest request) =>
+    _client.invoke<$52.CreateSchoolDocResponse>(ctx, 'glory_api', 'CreateSchoolDoc', request, $52.CreateSchoolDocResponse())
   ;
-  $async.Future<$51.UpdateSchoolDocResponse> updateSchoolDoc($pb.ClientContext? ctx, $51.UpdateSchoolDocRequest request) =>
-    _client.invoke<$51.UpdateSchoolDocResponse>(ctx, 'glory_api', 'UpdateSchoolDoc', request, $51.UpdateSchoolDocResponse())
+  $async.Future<$52.UpdateSchoolDocResponse> updateSchoolDoc($pb.ClientContext? ctx, $52.UpdateSchoolDocRequest request) =>
+    _client.invoke<$52.UpdateSchoolDocResponse>(ctx, 'glory_api', 'UpdateSchoolDoc', request, $52.UpdateSchoolDocResponse())
   ;
-  $async.Future<$51.DeleteSchoolDocResponse> deleteSchoolDoc($pb.ClientContext? ctx, $51.DeleteSchoolDocRequest request) =>
-    _client.invoke<$51.DeleteSchoolDocResponse>(ctx, 'glory_api', 'DeleteSchoolDoc', request, $51.DeleteSchoolDocResponse())
+  $async.Future<$52.DeleteSchoolDocResponse> deleteSchoolDoc($pb.ClientContext? ctx, $52.DeleteSchoolDocRequest request) =>
+    _client.invoke<$52.DeleteSchoolDocResponse>(ctx, 'glory_api', 'DeleteSchoolDoc', request, $52.DeleteSchoolDocResponse())
   ;
-  $async.Future<$51.FavoriteSchoolDocResponse> favoriteSchoolDoc($pb.ClientContext? ctx, $51.FavoriteSchoolDocRequest request) =>
-    _client.invoke<$51.FavoriteSchoolDocResponse>(ctx, 'glory_api', 'FavoriteSchoolDoc', request, $51.FavoriteSchoolDocResponse())
+  $async.Future<$52.FavoriteSchoolDocResponse> favoriteSchoolDoc($pb.ClientContext? ctx, $52.FavoriteSchoolDocRequest request) =>
+    _client.invoke<$52.FavoriteSchoolDocResponse>(ctx, 'glory_api', 'FavoriteSchoolDoc', request, $52.FavoriteSchoolDocResponse())
   ;
-  $async.Future<$51.ListMyFavoriteSchoolDocResponse> listMyFavoriteSchoolDoc($pb.ClientContext? ctx, $51.ListMyFavoriteSchoolDocRequest request) =>
-    _client.invoke<$51.ListMyFavoriteSchoolDocResponse>(ctx, 'glory_api', 'ListMyFavoriteSchoolDoc', request, $51.ListMyFavoriteSchoolDocResponse())
+  $async.Future<$52.ListMyFavoriteSchoolDocResponse> listMyFavoriteSchoolDoc($pb.ClientContext? ctx, $52.ListMyFavoriteSchoolDocRequest request) =>
+    _client.invoke<$52.ListMyFavoriteSchoolDocResponse>(ctx, 'glory_api', 'ListMyFavoriteSchoolDoc', request, $52.ListMyFavoriteSchoolDocResponse())
   ;
-  $async.Future<$51.DownloadSchoolDocResponse> downloadSchoolDoc($pb.ClientContext? ctx, $51.DownloadSchoolDocRequest request) =>
-    _client.invoke<$51.DownloadSchoolDocResponse>(ctx, 'glory_api', 'DownloadSchoolDoc', request, $51.DownloadSchoolDocResponse())
+  $async.Future<$52.DownloadSchoolDocResponse> downloadSchoolDoc($pb.ClientContext? ctx, $52.DownloadSchoolDocRequest request) =>
+    _client.invoke<$52.DownloadSchoolDocResponse>(ctx, 'glory_api', 'DownloadSchoolDoc', request, $52.DownloadSchoolDocResponse())
   ;
-  $async.Future<$51.ListRegionResponse> listRegion($pb.ClientContext? ctx, $51.ListRegionRequest request) =>
-    _client.invoke<$51.ListRegionResponse>(ctx, 'glory_api', 'ListRegion', request, $51.ListRegionResponse())
+  $async.Future<$52.ListRegionResponse> listRegion($pb.ClientContext? ctx, $52.ListRegionRequest request) =>
+    _client.invoke<$52.ListRegionResponse>(ctx, 'glory_api', 'ListRegion', request, $52.ListRegionResponse())
   ;
-  $async.Future<$51.ListPolicyDocProvinceResponse> listPolicyDocProvince($pb.ClientContext? ctx, $51.ListPolicyDocProvinceRequest request) =>
-    _client.invoke<$51.ListPolicyDocProvinceResponse>(ctx, 'glory_api', 'ListPolicyDocProvince', request, $51.ListPolicyDocProvinceResponse())
+  $async.Future<$52.ListPolicyDocProvinceResponse> listPolicyDocProvince($pb.ClientContext? ctx, $52.ListPolicyDocProvinceRequest request) =>
+    _client.invoke<$52.ListPolicyDocProvinceResponse>(ctx, 'glory_api', 'ListPolicyDocProvince', request, $52.ListPolicyDocProvinceResponse())
   ;
-  $async.Future<$51.CreateMyDocFolderResponse> createMyDocFolder($pb.ClientContext? ctx, $51.CreateMyDocFolderRequest request) =>
-    _client.invoke<$51.CreateMyDocFolderResponse>(ctx, 'glory_api', 'CreateMyDocFolder', request, $51.CreateMyDocFolderResponse())
+  $async.Future<$52.CreateMyDocFolderResponse> createMyDocFolder($pb.ClientContext? ctx, $52.CreateMyDocFolderRequest request) =>
+    _client.invoke<$52.CreateMyDocFolderResponse>(ctx, 'glory_api', 'CreateMyDocFolder', request, $52.CreateMyDocFolderResponse())
   ;
-  $async.Future<$51.RenameMyDocFolderResponse> renameMyDocFolder($pb.ClientContext? ctx, $51.RenameMyDocFolderRequest request) =>
-    _client.invoke<$51.RenameMyDocFolderResponse>(ctx, 'glory_api', 'RenameMyDocFolder', request, $51.RenameMyDocFolderResponse())
+  $async.Future<$52.RenameMyDocFolderResponse> renameMyDocFolder($pb.ClientContext? ctx, $52.RenameMyDocFolderRequest request) =>
+    _client.invoke<$52.RenameMyDocFolderResponse>(ctx, 'glory_api', 'RenameMyDocFolder', request, $52.RenameMyDocFolderResponse())
   ;
-  $async.Future<$51.DeleteMyDocFolderResponse> deleteMyDocFolder($pb.ClientContext? ctx, $51.DeleteMyDocFolderRequest request) =>
-    _client.invoke<$51.DeleteMyDocFolderResponse>(ctx, 'glory_api', 'DeleteMyDocFolder', request, $51.DeleteMyDocFolderResponse())
+  $async.Future<$52.DeleteMyDocFolderResponse> deleteMyDocFolder($pb.ClientContext? ctx, $52.DeleteMyDocFolderRequest request) =>
+    _client.invoke<$52.DeleteMyDocFolderResponse>(ctx, 'glory_api', 'DeleteMyDocFolder', request, $52.DeleteMyDocFolderResponse())
   ;
-  $async.Future<$51.ListMyDocFolderResponse> listMyDocFolder($pb.ClientContext? ctx, $51.ListMyDocFolderRequest request) =>
-    _client.invoke<$51.ListMyDocFolderResponse>(ctx, 'glory_api', 'ListMyDocFolder', request, $51.ListMyDocFolderResponse())
+  $async.Future<$52.ListMyDocFolderResponse> listMyDocFolder($pb.ClientContext? ctx, $52.ListMyDocFolderRequest request) =>
+    _client.invoke<$52.ListMyDocFolderResponse>(ctx, 'glory_api', 'ListMyDocFolder', request, $52.ListMyDocFolderResponse())
   ;
-  $async.Future<$51.ListMyDocResponse> listMyDoc($pb.ClientContext? ctx, $51.ListMyDocRequest request) =>
-    _client.invoke<$51.ListMyDocResponse>(ctx, 'glory_api', 'ListMyDoc', request, $51.ListMyDocResponse())
+  $async.Future<$52.ListMyDocResponse> listMyDoc($pb.ClientContext? ctx, $52.ListMyDocRequest request) =>
+    _client.invoke<$52.ListMyDocResponse>(ctx, 'glory_api', 'ListMyDoc', request, $52.ListMyDocResponse())
   ;
-  $async.Future<$51.ListAllMyDocResponse> listAllMyDoc($pb.ClientContext? ctx, $51.ListAllMyDocRequest request) =>
-    _client.invoke<$51.ListAllMyDocResponse>(ctx, 'glory_api', 'ListAllMyDoc', request, $51.ListAllMyDocResponse())
+  $async.Future<$52.ListAllMyDocResponse> listAllMyDoc($pb.ClientContext? ctx, $52.ListAllMyDocRequest request) =>
+    _client.invoke<$52.ListAllMyDocResponse>(ctx, 'glory_api', 'ListAllMyDoc', request, $52.ListAllMyDocResponse())
   ;
-  $async.Future<$51.MoveOutMyDocResponse> moveOutMyDoc($pb.ClientContext? ctx, $51.MoveOutMyDocRequest request) =>
-    _client.invoke<$51.MoveOutMyDocResponse>(ctx, 'glory_api', 'MoveOutMyDoc', request, $51.MoveOutMyDocResponse())
+  $async.Future<$52.MoveOutMyDocResponse> moveOutMyDoc($pb.ClientContext? ctx, $52.MoveOutMyDocRequest request) =>
+    _client.invoke<$52.MoveOutMyDocResponse>(ctx, 'glory_api', 'MoveOutMyDoc', request, $52.MoveOutMyDocResponse())
   ;
-  $async.Future<$51.UpdateMyDocPinnedResponse> updateMyDocPinned($pb.ClientContext? ctx, $51.UpdateMyDocPinnedRequest request) =>
-    _client.invoke<$51.UpdateMyDocPinnedResponse>(ctx, 'glory_api', 'UpdateMyDocPinned', request, $51.UpdateMyDocPinnedResponse())
+  $async.Future<$52.UpdateMyDocPinnedResponse> updateMyDocPinned($pb.ClientContext? ctx, $52.UpdateMyDocPinnedRequest request) =>
+    _client.invoke<$52.UpdateMyDocPinnedResponse>(ctx, 'glory_api', 'UpdateMyDocPinned', request, $52.UpdateMyDocPinnedResponse())
   ;
-  $async.Future<$51.DeleteMyDocResponse> deleteMyDoc($pb.ClientContext? ctx, $51.DeleteMyDocRequest request) =>
-    _client.invoke<$51.DeleteMyDocResponse>(ctx, 'glory_api', 'DeleteMyDoc', request, $51.DeleteMyDocResponse())
+  $async.Future<$52.DeleteMyDocResponse> deleteMyDoc($pb.ClientContext? ctx, $52.DeleteMyDocRequest request) =>
+    _client.invoke<$52.DeleteMyDocResponse>(ctx, 'glory_api', 'DeleteMyDoc', request, $52.DeleteMyDocResponse())
   ;
-  $async.Future<$51.DownloadMyDocResponse> downloadMyDoc($pb.ClientContext? ctx, $51.DownloadMyDocRequest request) =>
-    _client.invoke<$51.DownloadMyDocResponse>(ctx, 'glory_api', 'DownloadMyDoc', request, $51.DownloadMyDocResponse())
+  $async.Future<$52.DownloadMyDocResponse> downloadMyDoc($pb.ClientContext? ctx, $52.DownloadMyDocRequest request) =>
+    _client.invoke<$52.DownloadMyDocResponse>(ctx, 'glory_api', 'DownloadMyDoc', request, $52.DownloadMyDocResponse())
   ;
-  $async.Future<$51.GetMyDocQuotaResponse> getMyDocQuota($pb.ClientContext? ctx, $51.GetMyDocQuotaRequest request) =>
-    _client.invoke<$51.GetMyDocQuotaResponse>(ctx, 'glory_api', 'GetMyDocQuota', request, $51.GetMyDocQuotaResponse())
+  $async.Future<$52.GetMyDocQuotaResponse> getMyDocQuota($pb.ClientContext? ctx, $52.GetMyDocQuotaRequest request) =>
+    _client.invoke<$52.GetMyDocQuotaResponse>(ctx, 'glory_api', 'GetMyDocQuota', request, $52.GetMyDocQuotaResponse())
   ;
-  $async.Future<$51.UploadFileResponse> uploadFile($pb.ClientContext? ctx, $51.UploadFileRequest request) =>
-    _client.invoke<$51.UploadFileResponse>(ctx, 'glory_api', 'UploadFile', request, $51.UploadFileResponse())
+  $async.Future<$52.UploadFileResponse> uploadFile($pb.ClientContext? ctx, $52.UploadFileRequest request) =>
+    _client.invoke<$52.UploadFileResponse>(ctx, 'glory_api', 'UploadFile', request, $52.UploadFileResponse())
   ;
-  $async.Future<$52.GetAndroidQRCodeResponse> getAndroidQRcode($pb.ClientContext? ctx, $52.GetAndroidQRCodeRequest request) =>
-    _client.invoke<$52.GetAndroidQRCodeResponse>(ctx, 'glory_api', 'GetAndroidQRcode', request, $52.GetAndroidQRCodeResponse())
+  $async.Future<$53.GetAndroidQRCodeResponse> getAndroidQRcode($pb.ClientContext? ctx, $53.GetAndroidQRCodeRequest request) =>
+    _client.invoke<$53.GetAndroidQRCodeResponse>(ctx, 'glory_api', 'GetAndroidQRcode', request, $53.GetAndroidQRCodeResponse())
   ;
-  $async.Future<$53.CreateJobResponse> createJob($pb.ClientContext? ctx, $53.CreateJobRequest request) =>
-    _client.invoke<$53.CreateJobResponse>(ctx, 'glory_api', 'CreateJob', request, $53.CreateJobResponse())
+  $async.Future<$54.CreateJobResponse> createJob($pb.ClientContext? ctx, $54.CreateJobRequest request) =>
+    _client.invoke<$54.CreateJobResponse>(ctx, 'glory_api', 'CreateJob', request, $54.CreateJobResponse())
   ;
-  $async.Future<$53.UpdateJobResponse> updateJob($pb.ClientContext? ctx, $53.UpdateJobRequest request) =>
-    _client.invoke<$53.UpdateJobResponse>(ctx, 'glory_api', 'UpdateJob', request, $53.UpdateJobResponse())
+  $async.Future<$54.UpdateJobResponse> updateJob($pb.ClientContext? ctx, $54.UpdateJobRequest request) =>
+    _client.invoke<$54.UpdateJobResponse>(ctx, 'glory_api', 'UpdateJob', request, $54.UpdateJobResponse())
   ;
-  $async.Future<$53.DeleteJobResponse> deleteJob($pb.ClientContext? ctx, $53.DeleteJobRequest request) =>
-    _client.invoke<$53.DeleteJobResponse>(ctx, 'glory_api', 'DeleteJob', request, $53.DeleteJobResponse())
+  $async.Future<$54.DeleteJobResponse> deleteJob($pb.ClientContext? ctx, $54.DeleteJobRequest request) =>
+    _client.invoke<$54.DeleteJobResponse>(ctx, 'glory_api', 'DeleteJob', request, $54.DeleteJobResponse())
   ;
-  $async.Future<$53.ListJobResponse> listJob($pb.ClientContext? ctx, $53.ListJobRequest request) =>
-    _client.invoke<$53.ListJobResponse>(ctx, 'glory_api', 'ListJob', request, $53.ListJobResponse())
+  $async.Future<$54.ListJobResponse> listJob($pb.ClientContext? ctx, $54.ListJobRequest request) =>
+    _client.invoke<$54.ListJobResponse>(ctx, 'glory_api', 'ListJob', request, $54.ListJobResponse())
   ;
-  $async.Future<$54.GetSchoolLiveTrafficChartResponse> getSchooLiveChart($pb.ClientContext? ctx, $54.GetSchoolLiveTrafficChartRequest request) =>
-    _client.invoke<$54.GetSchoolLiveTrafficChartResponse>(ctx, 'glory_api', 'GetSchooLiveChart', request, $54.GetSchoolLiveTrafficChartResponse())
+  $async.Future<$55.GetSchoolLiveTrafficChartResponse> getSchooLiveChart($pb.ClientContext? ctx, $55.GetSchoolLiveTrafficChartRequest request) =>
+    _client.invoke<$55.GetSchoolLiveTrafficChartResponse>(ctx, 'glory_api', 'GetSchooLiveChart', request, $55.GetSchoolLiveTrafficChartResponse())
   ;
-  $async.Future<$54.ListSchoolLiveTrafficResponse> listSchooLiveTraffic($pb.ClientContext? ctx, $54.ListSchoolLiveTrafficRequest request) =>
-    _client.invoke<$54.ListSchoolLiveTrafficResponse>(ctx, 'glory_api', 'ListSchooLiveTraffic', request, $54.ListSchoolLiveTrafficResponse())
+  $async.Future<$55.ListSchoolLiveTrafficResponse> listSchooLiveTraffic($pb.ClientContext? ctx, $55.ListSchoolLiveTrafficRequest request) =>
+    _client.invoke<$55.ListSchoolLiveTrafficResponse>(ctx, 'glory_api', 'ListSchooLiveTraffic', request, $55.ListSchoolLiveTrafficResponse())
   ;
-  $async.Future<$54.GetAllLiveTrafficResponse> getLiveAllTraffic($pb.ClientContext? ctx, $54.GetAllLiveTrafficRequest request) =>
-    _client.invoke<$54.GetAllLiveTrafficResponse>(ctx, 'glory_api', 'GetLiveAllTraffic', request, $54.GetAllLiveTrafficResponse())
+  $async.Future<$55.GetAllLiveTrafficResponse> getLiveAllTraffic($pb.ClientContext? ctx, $55.GetAllLiveTrafficRequest request) =>
+    _client.invoke<$55.GetAllLiveTrafficResponse>(ctx, 'glory_api', 'GetLiveAllTraffic', request, $55.GetAllLiveTrafficResponse())
   ;
-  $async.Future<$54.GetSchooLiveTrafficResponse> getSchooLiveTraffic($pb.ClientContext? ctx, $54.GetSchooLiveTrafficRequest request) =>
-    _client.invoke<$54.GetSchooLiveTrafficResponse>(ctx, 'glory_api', 'GetSchooLiveTraffic', request, $54.GetSchooLiveTrafficResponse())
+  $async.Future<$55.GetSchooLiveTrafficResponse> getSchooLiveTraffic($pb.ClientContext? ctx, $55.GetSchooLiveTrafficRequest request) =>
+    _client.invoke<$55.GetSchooLiveTrafficResponse>(ctx, 'glory_api', 'GetSchooLiveTraffic', request, $55.GetSchooLiveTrafficResponse())
   ;
-  $async.Future<$54.ListTenantLiveTrafficConfigResponse> listTenantTrafficConfig($pb.ClientContext? ctx, $54.ListTenantLiveTrafficConfigRequest request) =>
-    _client.invoke<$54.ListTenantLiveTrafficConfigResponse>(ctx, 'glory_api', 'ListTenantTrafficConfig', request, $54.ListTenantLiveTrafficConfigResponse())
+  $async.Future<$55.ListTenantLiveTrafficConfigResponse> listTenantTrafficConfig($pb.ClientContext? ctx, $55.ListTenantLiveTrafficConfigRequest request) =>
+    _client.invoke<$55.ListTenantLiveTrafficConfigResponse>(ctx, 'glory_api', 'ListTenantTrafficConfig', request, $55.ListTenantLiveTrafficConfigResponse())
   ;
-  $async.Future<$54.UpdateTenantLiveTrafficConfigResponse> updateTenantTrafficConfig($pb.ClientContext? ctx, $54.UpdateTenantLiveTrafficConfigRequest request) =>
-    _client.invoke<$54.UpdateTenantLiveTrafficConfigResponse>(ctx, 'glory_api', 'UpdateTenantTrafficConfig', request, $54.UpdateTenantLiveTrafficConfigResponse())
+  $async.Future<$55.UpdateTenantLiveTrafficConfigResponse> updateTenantTrafficConfig($pb.ClientContext? ctx, $55.UpdateTenantLiveTrafficConfigRequest request) =>
+    _client.invoke<$55.UpdateTenantLiveTrafficConfigResponse>(ctx, 'glory_api', 'UpdateTenantTrafficConfig', request, $55.UpdateTenantLiveTrafficConfigResponse())
   ;
-  $async.Future<$54.ListTrafficWarningResponse> listTrafficWarning($pb.ClientContext? ctx, $54.ListTrafficWarningRequest request) =>
-    _client.invoke<$54.ListTrafficWarningResponse>(ctx, 'glory_api', 'ListTrafficWarning', request, $54.ListTrafficWarningResponse())
+  $async.Future<$55.ListTrafficWarningResponse> listTrafficWarning($pb.ClientContext? ctx, $55.ListTrafficWarningRequest request) =>
+    _client.invoke<$55.ListTrafficWarningResponse>(ctx, 'glory_api', 'ListTrafficWarning', request, $55.ListTrafficWarningResponse())
   ;
-  $async.Future<$54.DeleteTrafficWarningResponse> deleteTrafficWarning($pb.ClientContext? ctx, $54.DeleteTrafficWarningRequest request) =>
-    _client.invoke<$54.DeleteTrafficWarningResponse>(ctx, 'glory_api', 'DeleteTrafficWarning', request, $54.DeleteTrafficWarningResponse())
+  $async.Future<$55.DeleteTrafficWarningResponse> deleteTrafficWarning($pb.ClientContext? ctx, $55.DeleteTrafficWarningRequest request) =>
+    _client.invoke<$55.DeleteTrafficWarningResponse>(ctx, 'glory_api', 'DeleteTrafficWarning', request, $55.DeleteTrafficWarningResponse())
   ;
-  $async.Future<$55.CreateLiveControlResponse> createLiveControl($pb.ClientContext? ctx, $55.CreateLiveControlRequest request) =>
-    _client.invoke<$55.CreateLiveControlResponse>(ctx, 'glory_api', 'CreateLiveControl', request, $55.CreateLiveControlResponse())
+  $async.Future<$56.CreateLiveControlResponse> createLiveControl($pb.ClientContext? ctx, $56.CreateLiveControlRequest request) =>
+    _client.invoke<$56.CreateLiveControlResponse>(ctx, 'glory_api', 'CreateLiveControl', request, $56.CreateLiveControlResponse())
   ;
-  $async.Future<$55.UpdateLiveControlResponse> updateLiveControl($pb.ClientContext? ctx, $55.UpdateLiveControlRequest request) =>
-    _client.invoke<$55.UpdateLiveControlResponse>(ctx, 'glory_api', 'UpdateLiveControl', request, $55.UpdateLiveControlResponse())
+  $async.Future<$56.UpdateLiveControlResponse> updateLiveControl($pb.ClientContext? ctx, $56.UpdateLiveControlRequest request) =>
+    _client.invoke<$56.UpdateLiveControlResponse>(ctx, 'glory_api', 'UpdateLiveControl', request, $56.UpdateLiveControlResponse())
   ;
-  $async.Future<$55.ListLiveControlResponse> listLiveControl($pb.ClientContext? ctx, $55.ListLiveControlRequest request) =>
-    _client.invoke<$55.ListLiveControlResponse>(ctx, 'glory_api', 'ListLiveControl', request, $55.ListLiveControlResponse())
+  $async.Future<$56.ListLiveControlResponse> listLiveControl($pb.ClientContext? ctx, $56.ListLiveControlRequest request) =>
+    _client.invoke<$56.ListLiveControlResponse>(ctx, 'glory_api', 'ListLiveControl', request, $56.ListLiveControlResponse())
   ;
-  $async.Future<$55.DeleteLiveControlResponse> deleteLiveControl($pb.ClientContext? ctx, $55.DeleteLiveControlRequest request) =>
-    _client.invoke<$55.DeleteLiveControlResponse>(ctx, 'glory_api', 'DeleteLiveControl', request, $55.DeleteLiveControlResponse())
+  $async.Future<$56.DeleteLiveControlResponse> deleteLiveControl($pb.ClientContext? ctx, $56.DeleteLiveControlRequest request) =>
+    _client.invoke<$56.DeleteLiveControlResponse>(ctx, 'glory_api', 'DeleteLiveControl', request, $56.DeleteLiveControlResponse())
   ;
-  $async.Future<$56.CreateQuickEvaluationResponse> createQuickEvaluationStandard($pb.ClientContext? ctx, $56.CreateQuickEvaluationRequest request) =>
-    _client.invoke<$56.CreateQuickEvaluationResponse>(ctx, 'glory_api', 'CreateQuickEvaluationStandard', request, $56.CreateQuickEvaluationResponse())
+  $async.Future<$57.CreateQuickEvaluationResponse> createQuickEvaluationStandard($pb.ClientContext? ctx, $57.CreateQuickEvaluationRequest request) =>
+    _client.invoke<$57.CreateQuickEvaluationResponse>(ctx, 'glory_api', 'CreateQuickEvaluationStandard', request, $57.CreateQuickEvaluationResponse())
   ;
-  $async.Future<$56.UpdateQuickEvaluationResponse> updateQuickEvaluationStandard($pb.ClientContext? ctx, $56.UpdateQuickEvaluationRequest request) =>
-    _client.invoke<$56.UpdateQuickEvaluationResponse>(ctx, 'glory_api', 'UpdateQuickEvaluationStandard', request, $56.UpdateQuickEvaluationResponse())
+  $async.Future<$57.UpdateQuickEvaluationResponse> updateQuickEvaluationStandard($pb.ClientContext? ctx, $57.UpdateQuickEvaluationRequest request) =>
+    _client.invoke<$57.UpdateQuickEvaluationResponse>(ctx, 'glory_api', 'UpdateQuickEvaluationStandard', request, $57.UpdateQuickEvaluationResponse())
   ;
-  $async.Future<$56.DeleteQuickEvaluationResponse> deleteQuickEvaluationStandard($pb.ClientContext? ctx, $56.DeleteQuickEvaluationRequest request) =>
-    _client.invoke<$56.DeleteQuickEvaluationResponse>(ctx, 'glory_api', 'DeleteQuickEvaluationStandard', request, $56.DeleteQuickEvaluationResponse())
+  $async.Future<$57.DeleteQuickEvaluationResponse> deleteQuickEvaluationStandard($pb.ClientContext? ctx, $57.DeleteQuickEvaluationRequest request) =>
+    _client.invoke<$57.DeleteQuickEvaluationResponse>(ctx, 'glory_api', 'DeleteQuickEvaluationStandard', request, $57.DeleteQuickEvaluationResponse())
   ;
-  $async.Future<$56.ListQuickEvaluationResponse> listQuickEvaluationStandard($pb.ClientContext? ctx, $56.ListQuickEvaluationRequest request) =>
-    _client.invoke<$56.ListQuickEvaluationResponse>(ctx, 'glory_api', 'ListQuickEvaluationStandard', request, $56.ListQuickEvaluationResponse())
+  $async.Future<$57.ListQuickEvaluationResponse> listQuickEvaluationStandard($pb.ClientContext? ctx, $57.ListQuickEvaluationRequest request) =>
+    _client.invoke<$57.ListQuickEvaluationResponse>(ctx, 'glory_api', 'ListQuickEvaluationStandard', request, $57.ListQuickEvaluationResponse())
   ;
   $async.Future<$27.GetLiveReplayResponse> getLiveReplay($pb.ClientContext? ctx, $27.GetLiveReplayRequest request) =>
     _client.invoke<$27.GetLiveReplayResponse>(ctx, 'glory_api', 'GetLiveReplay', request, $27.GetLiveReplayResponse())
   ;
-  $async.Future<$56.CreateQuickEvaluationReportResponse> createQuickEvaluationReport($pb.ClientContext? ctx, $56.CreateQuickEvaluationReportRequest request) =>
-    _client.invoke<$56.CreateQuickEvaluationReportResponse>(ctx, 'glory_api', 'CreateQuickEvaluationReport', request, $56.CreateQuickEvaluationReportResponse())
+  $async.Future<$57.CreateQuickEvaluationReportResponse> createQuickEvaluationReport($pb.ClientContext? ctx, $57.CreateQuickEvaluationReportRequest request) =>
+    _client.invoke<$57.CreateQuickEvaluationReportResponse>(ctx, 'glory_api', 'CreateQuickEvaluationReport', request, $57.CreateQuickEvaluationReportResponse())
   ;
-  $async.Future<$56.ListQuickEvaluationReportResponse> listQuickEvaluationReport($pb.ClientContext? ctx, $56.ListQuickEvaluationReportRequest request) =>
-    _client.invoke<$56.ListQuickEvaluationReportResponse>(ctx, 'glory_api', 'ListQuickEvaluationReport', request, $56.ListQuickEvaluationReportResponse())
+  $async.Future<$57.ListQuickEvaluationReportResponse> listQuickEvaluationReport($pb.ClientContext? ctx, $57.ListQuickEvaluationReportRequest request) =>
+    _client.invoke<$57.ListQuickEvaluationReportResponse>(ctx, 'glory_api', 'ListQuickEvaluationReport', request, $57.ListQuickEvaluationReportResponse())
   ;
-  $async.Future<$56.GetQuickEvaluationReportResponse> getQuickEvaluationReport($pb.ClientContext? ctx, $56.GetQuickEvaluationReportRequest request) =>
-    _client.invoke<$56.GetQuickEvaluationReportResponse>(ctx, 'glory_api', 'GetQuickEvaluationReport', request, $56.GetQuickEvaluationReportResponse())
+  $async.Future<$57.GetQuickEvaluationReportResponse> getQuickEvaluationReport($pb.ClientContext? ctx, $57.GetQuickEvaluationReportRequest request) =>
+    _client.invoke<$57.GetQuickEvaluationReportResponse>(ctx, 'glory_api', 'GetQuickEvaluationReport', request, $57.GetQuickEvaluationReportResponse())
   ;
-  $async.Future<$56.GetQuickEvaluationTotalReportResponse> getQuickEvaluationTotalReport($pb.ClientContext? ctx, $56.GetQuickEvaluationTotalReportRequest request) =>
-    _client.invoke<$56.GetQuickEvaluationTotalReportResponse>(ctx, 'glory_api', 'GetQuickEvaluationTotalReport', request, $56.GetQuickEvaluationTotalReportResponse())
+  $async.Future<$57.GetQuickEvaluationTotalReportResponse> getQuickEvaluationTotalReport($pb.ClientContext? ctx, $57.GetQuickEvaluationTotalReportRequest request) =>
+    _client.invoke<$57.GetQuickEvaluationTotalReportResponse>(ctx, 'glory_api', 'GetQuickEvaluationTotalReport', request, $57.GetQuickEvaluationTotalReportResponse())
   ;
-  $async.Future<$56.DeleteQuickEvaluationReportResponse> deleteQuickEvaluationReport($pb.ClientContext? ctx, $56.DeleteQuickEvaluationReportRequest request) =>
-    _client.invoke<$56.DeleteQuickEvaluationReportResponse>(ctx, 'glory_api', 'DeleteQuickEvaluationReport', request, $56.DeleteQuickEvaluationReportResponse())
+  $async.Future<$57.DeleteQuickEvaluationReportResponse> deleteQuickEvaluationReport($pb.ClientContext? ctx, $57.DeleteQuickEvaluationReportRequest request) =>
+    _client.invoke<$57.DeleteQuickEvaluationReportResponse>(ctx, 'glory_api', 'DeleteQuickEvaluationReport', request, $57.DeleteQuickEvaluationReportResponse())
   ;
-  $async.Future<$56.GetQuickEvaluationDetailResponse> getQuickEvaluationDetail($pb.ClientContext? ctx, $56.GetQuickEvaluationDetailRequest request) =>
-    _client.invoke<$56.GetQuickEvaluationDetailResponse>(ctx, 'glory_api', 'GetQuickEvaluationDetail', request, $56.GetQuickEvaluationDetailResponse())
+  $async.Future<$57.GetQuickEvaluationDetailResponse> getQuickEvaluationDetail($pb.ClientContext? ctx, $57.GetQuickEvaluationDetailRequest request) =>
+    _client.invoke<$57.GetQuickEvaluationDetailResponse>(ctx, 'glory_api', 'GetQuickEvaluationDetail', request, $57.GetQuickEvaluationDetailResponse())
   ;
-  $async.Future<$56.GetTenantTrafficTotalReportResponse> getTenantTrafficTotalReport($pb.ClientContext? ctx, $56.GetTenantTrafficTotalReportRequest request) =>
-    _client.invoke<$56.GetTenantTrafficTotalReportResponse>(ctx, 'glory_api', 'GetTenantTrafficTotalReport', request, $56.GetTenantTrafficTotalReportResponse())
+  $async.Future<$57.GetTenantTrafficTotalReportResponse> getTenantTrafficTotalReport($pb.ClientContext? ctx, $57.GetTenantTrafficTotalReportRequest request) =>
+    _client.invoke<$57.GetTenantTrafficTotalReportResponse>(ctx, 'glory_api', 'GetTenantTrafficTotalReport', request, $57.GetTenantTrafficTotalReportResponse())
   ;
-  $async.Future<$52.CreateVersionLogResponse> createVersionLog($pb.ClientContext? ctx, $52.CreateVersionLogRequest request) =>
-    _client.invoke<$52.CreateVersionLogResponse>(ctx, 'glory_api', 'CreateVersionLog', request, $52.CreateVersionLogResponse())
+  $async.Future<$53.CreateVersionLogResponse> createVersionLog($pb.ClientContext? ctx, $53.CreateVersionLogRequest request) =>
+    _client.invoke<$53.CreateVersionLogResponse>(ctx, 'glory_api', 'CreateVersionLog', request, $53.CreateVersionLogResponse())
   ;
-  $async.Future<$52.UpdateVersionLogResponse> updateVersionLog($pb.ClientContext? ctx, $52.UpdateVersionLogRequest request) =>
-    _client.invoke<$52.UpdateVersionLogResponse>(ctx, 'glory_api', 'UpdateVersionLog', request, $52.UpdateVersionLogResponse())
+  $async.Future<$53.UpdateVersionLogResponse> updateVersionLog($pb.ClientContext? ctx, $53.UpdateVersionLogRequest request) =>
+    _client.invoke<$53.UpdateVersionLogResponse>(ctx, 'glory_api', 'UpdateVersionLog', request, $53.UpdateVersionLogResponse())
   ;
-  $async.Future<$52.ListVersionLogResponse> listVersionLog($pb.ClientContext? ctx, $52.ListVersionLogRequest request) =>
-    _client.invoke<$52.ListVersionLogResponse>(ctx, 'glory_api', 'ListVersionLog', request, $52.ListVersionLogResponse())
+  $async.Future<$53.ListVersionLogResponse> listVersionLog($pb.ClientContext? ctx, $53.ListVersionLogRequest request) =>
+    _client.invoke<$53.ListVersionLogResponse>(ctx, 'glory_api', 'ListVersionLog', request, $53.ListVersionLogResponse())
   ;
-  $async.Future<$52.DeleteVersionLogResponse> deleteVersionLog($pb.ClientContext? ctx, $52.DeleteVersionLogRequest request) =>
-    _client.invoke<$52.DeleteVersionLogResponse>(ctx, 'glory_api', 'DeleteVersionLog', request, $52.DeleteVersionLogResponse())
+  $async.Future<$53.DeleteVersionLogResponse> deleteVersionLog($pb.ClientContext? ctx, $53.DeleteVersionLogRequest request) =>
+    _client.invoke<$53.DeleteVersionLogResponse>(ctx, 'glory_api', 'DeleteVersionLog', request, $53.DeleteVersionLogResponse())
   ;
-  $async.Future<$52.GetLatestVersionResponse> getLatestVersion($pb.ClientContext? ctx, $52.GetLatestVersionRequest request) =>
-    _client.invoke<$52.GetLatestVersionResponse>(ctx, 'glory_api', 'GetLatestVersion', request, $52.GetLatestVersionResponse())
+  $async.Future<$53.GetLatestVersionResponse> getLatestVersion($pb.ClientContext? ctx, $53.GetLatestVersionRequest request) =>
+    _client.invoke<$53.GetLatestVersionResponse>(ctx, 'glory_api', 'GetLatestVersion', request, $53.GetLatestVersionResponse())
   ;
-  $async.Future<$57.GetTaskConfigResponse> getTaskConfig($pb.ClientContext? ctx, $57.GetTaskConfigRequest request) =>
-    _client.invoke<$57.GetTaskConfigResponse>(ctx, 'glory_api', 'GetTaskConfig', request, $57.GetTaskConfigResponse())
+  $async.Future<$58.GetTaskConfigResponse> getTaskConfig($pb.ClientContext? ctx, $58.GetTaskConfigRequest request) =>
+    _client.invoke<$58.GetTaskConfigResponse>(ctx, 'glory_api', 'GetTaskConfig', request, $58.GetTaskConfigResponse())
   ;
-  $async.Future<$57.CreateSystemTaskResponse> createSystemTask($pb.ClientContext? ctx, $57.CreateSystemTaskRequest request) =>
-    _client.invoke<$57.CreateSystemTaskResponse>(ctx, 'glory_api', 'CreateSystemTask', request, $57.CreateSystemTaskResponse())
+  $async.Future<$58.CreateSystemTaskResponse> createSystemTask($pb.ClientContext? ctx, $58.CreateSystemTaskRequest request) =>
+    _client.invoke<$58.CreateSystemTaskResponse>(ctx, 'glory_api', 'CreateSystemTask', request, $58.CreateSystemTaskResponse())
   ;
-  $async.Future<$57.ListSystemTaskResponse> listSystemTask($pb.ClientContext? ctx, $57.ListSystemTaskRequest request) =>
-    _client.invoke<$57.ListSystemTaskResponse>(ctx, 'glory_api', 'ListSystemTask', request, $57.ListSystemTaskResponse())
+  $async.Future<$58.ListSystemTaskResponse> listSystemTask($pb.ClientContext? ctx, $58.ListSystemTaskRequest request) =>
+    _client.invoke<$58.ListSystemTaskResponse>(ctx, 'glory_api', 'ListSystemTask', request, $58.ListSystemTaskResponse())
   ;
-  $async.Future<$57.GetSystemTaskResponse> getSystemTask($pb.ClientContext? ctx, $57.GetSystemTaskRequest request) =>
-    _client.invoke<$57.GetSystemTaskResponse>(ctx, 'glory_api', 'GetSystemTask', request, $57.GetSystemTaskResponse())
+  $async.Future<$58.GetSystemTaskResponse> getSystemTask($pb.ClientContext? ctx, $58.GetSystemTaskRequest request) =>
+    _client.invoke<$58.GetSystemTaskResponse>(ctx, 'glory_api', 'GetSystemTask', request, $58.GetSystemTaskResponse())
   ;
-  $async.Future<$57.UpdateSystemTaskResponse> updateSystemTask($pb.ClientContext? ctx, $57.UpdateSystemTaskRequest request) =>
-    _client.invoke<$57.UpdateSystemTaskResponse>(ctx, 'glory_api', 'UpdateSystemTask', request, $57.UpdateSystemTaskResponse())
+  $async.Future<$58.UpdateSystemTaskResponse> updateSystemTask($pb.ClientContext? ctx, $58.UpdateSystemTaskRequest request) =>
+    _client.invoke<$58.UpdateSystemTaskResponse>(ctx, 'glory_api', 'UpdateSystemTask', request, $58.UpdateSystemTaskResponse())
   ;
-  $async.Future<$57.DeleteSystemTaskResponse> deleteSystemTask($pb.ClientContext? ctx, $57.DeleteSystemTaskRequest request) =>
-    _client.invoke<$57.DeleteSystemTaskResponse>(ctx, 'glory_api', 'DeleteSystemTask', request, $57.DeleteSystemTaskResponse())
+  $async.Future<$58.DeleteSystemTaskResponse> deleteSystemTask($pb.ClientContext? ctx, $58.DeleteSystemTaskRequest request) =>
+    _client.invoke<$58.DeleteSystemTaskResponse>(ctx, 'glory_api', 'DeleteSystemTask', request, $58.DeleteSystemTaskResponse())
   ;
-  $async.Future<$58.CreateTeacherTaskTemplateResponse> createTeacherTaskTemplate($pb.ClientContext? ctx, $58.CreateTeacherTaskTemplateRequest request) =>
-    _client.invoke<$58.CreateTeacherTaskTemplateResponse>(ctx, 'glory_api', 'CreateTeacherTaskTemplate', request, $58.CreateTeacherTaskTemplateResponse())
+  $async.Future<$59.CreateTeacherTaskTemplateResponse> createTeacherTaskTemplate($pb.ClientContext? ctx, $59.CreateTeacherTaskTemplateRequest request) =>
+    _client.invoke<$59.CreateTeacherTaskTemplateResponse>(ctx, 'glory_api', 'CreateTeacherTaskTemplate', request, $59.CreateTeacherTaskTemplateResponse())
   ;
-  $async.Future<$58.UpdateTeacherTaskTemplateResponse> updateTeacherTaskTemplate($pb.ClientContext? ctx, $58.UpdateTeacherTaskTemplateRequest request) =>
-    _client.invoke<$58.UpdateTeacherTaskTemplateResponse>(ctx, 'glory_api', 'UpdateTeacherTaskTemplate', request, $58.UpdateTeacherTaskTemplateResponse())
+  $async.Future<$59.UpdateTeacherTaskTemplateResponse> updateTeacherTaskTemplate($pb.ClientContext? ctx, $59.UpdateTeacherTaskTemplateRequest request) =>
+    _client.invoke<$59.UpdateTeacherTaskTemplateResponse>(ctx, 'glory_api', 'UpdateTeacherTaskTemplate', request, $59.UpdateTeacherTaskTemplateResponse())
   ;
-  $async.Future<$58.ListTeacherTaskTemplateResponse> listTeacherTaskTemplate($pb.ClientContext? ctx, $58.ListTeacherTaskTemplateRequest request) =>
-    _client.invoke<$58.ListTeacherTaskTemplateResponse>(ctx, 'glory_api', 'ListTeacherTaskTemplate', request, $58.ListTeacherTaskTemplateResponse())
+  $async.Future<$59.ListTeacherTaskTemplateResponse> listTeacherTaskTemplate($pb.ClientContext? ctx, $59.ListTeacherTaskTemplateRequest request) =>
+    _client.invoke<$59.ListTeacherTaskTemplateResponse>(ctx, 'glory_api', 'ListTeacherTaskTemplate', request, $59.ListTeacherTaskTemplateResponse())
   ;
-  $async.Future<$58.GetTeacherTaskTemplateResponse> getTeacherTaskTemplate($pb.ClientContext? ctx, $58.GetTeacherTaskTemplateRequest request) =>
-    _client.invoke<$58.GetTeacherTaskTemplateResponse>(ctx, 'glory_api', 'GetTeacherTaskTemplate', request, $58.GetTeacherTaskTemplateResponse())
+  $async.Future<$59.GetTeacherTaskTemplateResponse> getTeacherTaskTemplate($pb.ClientContext? ctx, $59.GetTeacherTaskTemplateRequest request) =>
+    _client.invoke<$59.GetTeacherTaskTemplateResponse>(ctx, 'glory_api', 'GetTeacherTaskTemplate', request, $59.GetTeacherTaskTemplateResponse())
   ;
-  $async.Future<$58.DeleteTeacherTaskTemplateResponse> deleteTeacherTaskTemplate($pb.ClientContext? ctx, $58.DeleteTeacherTaskTemplateRequest request) =>
-    _client.invoke<$58.DeleteTeacherTaskTemplateResponse>(ctx, 'glory_api', 'DeleteTeacherTaskTemplate', request, $58.DeleteTeacherTaskTemplateResponse())
+  $async.Future<$59.DeleteTeacherTaskTemplateResponse> deleteTeacherTaskTemplate($pb.ClientContext? ctx, $59.DeleteTeacherTaskTemplateRequest request) =>
+    _client.invoke<$59.DeleteTeacherTaskTemplateResponse>(ctx, 'glory_api', 'DeleteTeacherTaskTemplate', request, $59.DeleteTeacherTaskTemplateResponse())
   ;
-  $async.Future<$59.CreateTeacherTaskResponse> createTeacherTask($pb.ClientContext? ctx, $59.CreateTeacherTaskRequest request) =>
-    _client.invoke<$59.CreateTeacherTaskResponse>(ctx, 'glory_api', 'CreateTeacherTask', request, $59.CreateTeacherTaskResponse())
+  $async.Future<$60.CreateTeacherTaskResponse> createTeacherTask($pb.ClientContext? ctx, $60.CreateTeacherTaskRequest request) =>
+    _client.invoke<$60.CreateTeacherTaskResponse>(ctx, 'glory_api', 'CreateTeacherTask', request, $60.CreateTeacherTaskResponse())
   ;
-  $async.Future<$59.UpdateTeacherTaskResponse> updateTeacherTask($pb.ClientContext? ctx, $59.UpdateTeacherTaskRequest request) =>
-    _client.invoke<$59.UpdateTeacherTaskResponse>(ctx, 'glory_api', 'UpdateTeacherTask', request, $59.UpdateTeacherTaskResponse())
+  $async.Future<$60.UpdateTeacherTaskResponse> updateTeacherTask($pb.ClientContext? ctx, $60.UpdateTeacherTaskRequest request) =>
+    _client.invoke<$60.UpdateTeacherTaskResponse>(ctx, 'glory_api', 'UpdateTeacherTask', request, $60.UpdateTeacherTaskResponse())
   ;
-  $async.Future<$59.ListTeacherTaskResponse> listTeacherTask($pb.ClientContext? ctx, $59.ListTeacherTaskRequest request) =>
-    _client.invoke<$59.ListTeacherTaskResponse>(ctx, 'glory_api', 'ListTeacherTask', request, $59.ListTeacherTaskResponse())
+  $async.Future<$60.ListTeacherTaskResponse> listTeacherTask($pb.ClientContext? ctx, $60.ListTeacherTaskRequest request) =>
+    _client.invoke<$60.ListTeacherTaskResponse>(ctx, 'glory_api', 'ListTeacherTask', request, $60.ListTeacherTaskResponse())
   ;
-  $async.Future<$59.GetTeacherTaskResponse> getTeacherTask($pb.ClientContext? ctx, $59.GetTeacherTaskRequest request) =>
-    _client.invoke<$59.GetTeacherTaskResponse>(ctx, 'glory_api', 'GetTeacherTask', request, $59.GetTeacherTaskResponse())
+  $async.Future<$60.GetTeacherTaskResponse> getTeacherTask($pb.ClientContext? ctx, $60.GetTeacherTaskRequest request) =>
+    _client.invoke<$60.GetTeacherTaskResponse>(ctx, 'glory_api', 'GetTeacherTask', request, $60.GetTeacherTaskResponse())
   ;
-  $async.Future<$59.GetTeacherTaskProgressResponse> getTeacherTaskProgress($pb.ClientContext? ctx, $59.GetTeacherTaskProgressRequest request) =>
-    _client.invoke<$59.GetTeacherTaskProgressResponse>(ctx, 'glory_api', 'GetTeacherTaskProgress', request, $59.GetTeacherTaskProgressResponse())
+  $async.Future<$60.GetTeacherTaskProgressResponse> getTeacherTaskProgress($pb.ClientContext? ctx, $60.GetTeacherTaskProgressRequest request) =>
+    _client.invoke<$60.GetTeacherTaskProgressResponse>(ctx, 'glory_api', 'GetTeacherTaskProgress', request, $60.GetTeacherTaskProgressResponse())
   ;
-  $async.Future<$59.DeleteTeacherTaskResponse> deleteTeacherTask($pb.ClientContext? ctx, $59.DeleteTeacherTaskRequest request) =>
-    _client.invoke<$59.DeleteTeacherTaskResponse>(ctx, 'glory_api', 'DeleteTeacherTask', request, $59.DeleteTeacherTaskResponse())
+  $async.Future<$60.DeleteTeacherTaskResponse> deleteTeacherTask($pb.ClientContext? ctx, $60.DeleteTeacherTaskRequest request) =>
+    _client.invoke<$60.DeleteTeacherTaskResponse>(ctx, 'glory_api', 'DeleteTeacherTask', request, $60.DeleteTeacherTaskResponse())
   ;
-  $async.Future<$59.TeacherTaskStatsResponse> teacherTaskStats($pb.ClientContext? ctx, $59.TeacherTaskStatsRequest request) =>
-    _client.invoke<$59.TeacherTaskStatsResponse>(ctx, 'glory_api', 'TeacherTaskStats', request, $59.TeacherTaskStatsResponse())
+  $async.Future<$60.TeacherTaskStatsResponse> teacherTaskStats($pb.ClientContext? ctx, $60.TeacherTaskStatsRequest request) =>
+    _client.invoke<$60.TeacherTaskStatsResponse>(ctx, 'glory_api', 'TeacherTaskStats', request, $60.TeacherTaskStatsResponse())
   ;
-  $async.Future<$59.ListTaskStudentResponse> teacherTaskStudents($pb.ClientContext? ctx, $59.ListTaskStudentRequest request) =>
-    _client.invoke<$59.ListTaskStudentResponse>(ctx, 'glory_api', 'TeacherTaskStudents', request, $59.ListTaskStudentResponse())
+  $async.Future<$60.ListTaskStudentResponse> teacherTaskStudents($pb.ClientContext? ctx, $60.ListTaskStudentRequest request) =>
+    _client.invoke<$60.ListTaskStudentResponse>(ctx, 'glory_api', 'TeacherTaskStudents', request, $60.ListTaskStudentResponse())
   ;
-  $async.Future<$59.CountClassSubmitResponse> countClassSubmit($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountClassSubmitResponse>(ctx, 'glory_api', 'CountClassSubmit', request, $59.CountClassSubmitResponse())
+  $async.Future<$60.CountClassSubmitResponse> countClassSubmit($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountClassSubmitResponse>(ctx, 'glory_api', 'CountClassSubmit', request, $60.CountClassSubmitResponse())
   ;
-  $async.Future<$59.CountClassSubmitListResponse> countClassSubmitList($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountClassSubmitListResponse>(ctx, 'glory_api', 'CountClassSubmitList', request, $59.CountClassSubmitListResponse())
+  $async.Future<$60.CountClassSubmitListResponse> countClassSubmitList($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountClassSubmitListResponse>(ctx, 'glory_api', 'CountClassSubmitList', request, $60.CountClassSubmitListResponse())
   ;
-  $async.Future<$59.CountPositiveListResponse> countPositiveList($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountPositiveListResponse>(ctx, 'glory_api', 'CountPositiveList', request, $59.CountPositiveListResponse())
+  $async.Future<$60.CountPositiveListResponse> countPositiveList($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountPositiveListResponse>(ctx, 'glory_api', 'CountPositiveList', request, $60.CountPositiveListResponse())
   ;
-  $async.Future<$59.CountPotentialListResponse> countPotentialList($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountPotentialListResponse>(ctx, 'glory_api', 'CountPotentialList', request, $59.CountPotentialListResponse())
+  $async.Future<$60.CountPotentialListResponse> countPotentialList($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountPotentialListResponse>(ctx, 'glory_api', 'CountPotentialList', request, $60.CountPotentialListResponse())
   ;
-  $async.Future<$59.CountSubmitListResponse> countSubmitList($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountSubmitListResponse>(ctx, 'glory_api', 'CountSubmitList', request, $59.CountSubmitListResponse())
+  $async.Future<$60.CountSubmitListResponse> countSubmitList($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountSubmitListResponse>(ctx, 'glory_api', 'CountSubmitList', request, $60.CountSubmitListResponse())
   ;
-  $async.Future<$59.CountClassPassResponse> countClassPass($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountClassPassResponse>(ctx, 'glory_api', 'CountClassPass', request, $59.CountClassPassResponse())
+  $async.Future<$60.CountClassPassResponse> countClassPass($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountClassPassResponse>(ctx, 'glory_api', 'CountClassPass', request, $60.CountClassPassResponse())
   ;
-  $async.Future<$59.CountClassPassListResponse> countClassPassList($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountClassPassListResponse>(ctx, 'glory_api', 'CountClassPassList', request, $59.CountClassPassListResponse())
+  $async.Future<$60.CountClassPassListResponse> countClassPassList($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountClassPassListResponse>(ctx, 'glory_api', 'CountClassPassList', request, $60.CountClassPassListResponse())
   ;
-  $async.Future<$59.CountSuperStudentListResponse> countSuperStudentList($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountSuperStudentListResponse>(ctx, 'glory_api', 'CountSuperStudentList', request, $59.CountSuperStudentListResponse())
+  $async.Future<$60.CountSuperStudentListResponse> countSuperStudentList($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountSuperStudentListResponse>(ctx, 'glory_api', 'CountSuperStudentList', request, $60.CountSuperStudentListResponse())
   ;
-  $async.Future<$59.CountLaggingStudentListResponse> countLaggingStudentList($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountLaggingStudentListResponse>(ctx, 'glory_api', 'CountLaggingStudentList', request, $59.CountLaggingStudentListResponse())
+  $async.Future<$60.CountLaggingStudentListResponse> countLaggingStudentList($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountLaggingStudentListResponse>(ctx, 'glory_api', 'CountLaggingStudentList', request, $60.CountLaggingStudentListResponse())
   ;
-  $async.Future<$59.CountPassListResponse> countPassList($pb.ClientContext? ctx, $59.CountTeacherTaskRequest request) =>
-    _client.invoke<$59.CountPassListResponse>(ctx, 'glory_api', 'CountPassList', request, $59.CountPassListResponse())
+  $async.Future<$60.CountPassListResponse> countPassList($pb.ClientContext? ctx, $60.CountTeacherTaskRequest request) =>
+    _client.invoke<$60.CountPassListResponse>(ctx, 'glory_api', 'CountPassList', request, $60.CountPassListResponse())
   ;
-  $async.Future<$59.CountHistoryTaskResponse> countHistoryTask($pb.ClientContext? ctx, $59.CountHistoryTaskRequest request) =>
-    _client.invoke<$59.CountHistoryTaskResponse>(ctx, 'glory_api', 'CountHistoryTask', request, $59.CountHistoryTaskResponse())
+  $async.Future<$60.CountHistoryTaskResponse> countHistoryTask($pb.ClientContext? ctx, $60.CountHistoryTaskRequest request) =>
+    _client.invoke<$60.CountHistoryTaskResponse>(ctx, 'glory_api', 'CountHistoryTask', request, $60.CountHistoryTaskResponse())
   ;
-  $async.Future<$60.ListStudentTaskResponse> listStudentTask($pb.ClientContext? ctx, $60.ListStudentTaskRequest request) =>
-    _client.invoke<$60.ListStudentTaskResponse>(ctx, 'glory_api', 'ListStudentTask', request, $60.ListStudentTaskResponse())
+  $async.Future<$61.ListStudentTaskResponse> listStudentTask($pb.ClientContext? ctx, $61.ListStudentTaskRequest request) =>
+    _client.invoke<$61.ListStudentTaskResponse>(ctx, 'glory_api', 'ListStudentTask', request, $61.ListStudentTaskResponse())
   ;
-  $async.Future<$60.SubmitStudentTaskResponse> submitStudentTask($pb.ClientContext? ctx, $60.SubmitStudentTaskRequest request) =>
-    _client.invoke<$60.SubmitStudentTaskResponse>(ctx, 'glory_api', 'SubmitStudentTask', request, $60.SubmitStudentTaskResponse())
+  $async.Future<$61.SubmitStudentTaskResponse> submitStudentTask($pb.ClientContext? ctx, $61.SubmitStudentTaskRequest request) =>
+    _client.invoke<$61.SubmitStudentTaskResponse>(ctx, 'glory_api', 'SubmitStudentTask', request, $61.SubmitStudentTaskResponse())
   ;
-  $async.Future<$60.GetStudentTaskResponse> getStudentTask($pb.ClientContext? ctx, $60.GetStudentTaskRequest request) =>
-    _client.invoke<$60.GetStudentTaskResponse>(ctx, 'glory_api', 'GetStudentTask', request, $60.GetStudentTaskResponse())
+  $async.Future<$61.GetStudentTaskResponse> getStudentTask($pb.ClientContext? ctx, $61.GetStudentTaskRequest request) =>
+    _client.invoke<$61.GetStudentTaskResponse>(ctx, 'glory_api', 'GetStudentTask', request, $61.GetStudentTaskResponse())
   ;
-  $async.Future<$60.TeacherListStudentTaskResponse> teacherListStudentTask($pb.ClientContext? ctx, $60.TeacherListStudentTaskRequest request) =>
-    _client.invoke<$60.TeacherListStudentTaskResponse>(ctx, 'glory_api', 'TeacherListStudentTask', request, $60.TeacherListStudentTaskResponse())
+  $async.Future<$61.TeacherListStudentTaskResponse> teacherListStudentTask($pb.ClientContext? ctx, $61.TeacherListStudentTaskRequest request) =>
+    _client.invoke<$61.TeacherListStudentTaskResponse>(ctx, 'glory_api', 'TeacherListStudentTask', request, $61.TeacherListStudentTaskResponse())
   ;
-  $async.Future<$60.TeacherEvaluateStudentTaskResponse> teacherEvaluateStudentTask($pb.ClientContext? ctx, $60.TeacherEvaluateStudentTaskRequest request) =>
-    _client.invoke<$60.TeacherEvaluateStudentTaskResponse>(ctx, 'glory_api', 'TeacherEvaluateStudentTask', request, $60.TeacherEvaluateStudentTaskResponse())
+  $async.Future<$61.TeacherEvaluateStudentTaskResponse> teacherEvaluateStudentTask($pb.ClientContext? ctx, $61.TeacherEvaluateStudentTaskRequest request) =>
+    _client.invoke<$61.TeacherEvaluateStudentTaskResponse>(ctx, 'glory_api', 'TeacherEvaluateStudentTask', request, $61.TeacherEvaluateStudentTaskResponse())
   ;
-  $async.Future<$60.StudentTaskStatsResponse> studentTaskStats($pb.ClientContext? ctx, $60.StudentTaskStatsRequest request) =>
-    _client.invoke<$60.StudentTaskStatsResponse>(ctx, 'glory_api', 'StudentTaskStats', request, $60.StudentTaskStatsResponse())
+  $async.Future<$61.StudentTaskStatsResponse> studentTaskStats($pb.ClientContext? ctx, $61.StudentTaskStatsRequest request) =>
+    _client.invoke<$61.StudentTaskStatsResponse>(ctx, 'glory_api', 'StudentTaskStats', request, $61.StudentTaskStatsResponse())
   ;
-  $async.Future<$60.StudentTaskEvaluateStatsResponse> studentTaskEvaluateStats($pb.ClientContext? ctx, $60.StudentTaskEvaluateStatsRequest request) =>
-    _client.invoke<$60.StudentTaskEvaluateStatsResponse>(ctx, 'glory_api', 'StudentTaskEvaluateStats', request, $60.StudentTaskEvaluateStatsResponse())
+  $async.Future<$61.StudentTaskEvaluateStatsResponse> studentTaskEvaluateStats($pb.ClientContext? ctx, $61.StudentTaskEvaluateStatsRequest request) =>
+    _client.invoke<$61.StudentTaskEvaluateStatsResponse>(ctx, 'glory_api', 'StudentTaskEvaluateStats', request, $61.StudentTaskEvaluateStatsResponse())
   ;
-  $async.Future<$60.StartStudentTaskTimeResponse> startStudentTaskTime($pb.ClientContext? ctx, $60.StartStudentTaskTimeRequest request) =>
-    _client.invoke<$60.StartStudentTaskTimeResponse>(ctx, 'glory_api', 'StartStudentTaskTime', request, $60.StartStudentTaskTimeResponse())
+  $async.Future<$61.StartStudentTaskTimeResponse> startStudentTaskTime($pb.ClientContext? ctx, $61.StartStudentTaskTimeRequest request) =>
+    _client.invoke<$61.StartStudentTaskTimeResponse>(ctx, 'glory_api', 'StartStudentTaskTime', request, $61.StartStudentTaskTimeResponse())
   ;
-  $async.Future<$59.DownloadTeacherTaskResponse> downloadTeacherTask($pb.ClientContext? ctx, $59.DownloadTeacherTaskRequest request) =>
-    _client.invoke<$59.DownloadTeacherTaskResponse>(ctx, 'glory_api', 'DownloadTeacherTask', request, $59.DownloadTeacherTaskResponse())
+  $async.Future<$60.DownloadTeacherTaskResponse> downloadTeacherTask($pb.ClientContext? ctx, $60.DownloadTeacherTaskRequest request) =>
+    _client.invoke<$60.DownloadTeacherTaskResponse>(ctx, 'glory_api', 'DownloadTeacherTask', request, $60.DownloadTeacherTaskResponse())
   ;
-  $async.Future<$61.ListNotificationResponse> listNotification($pb.ClientContext? ctx, $61.ListNotificationRequest request) =>
-    _client.invoke<$61.ListNotificationResponse>(ctx, 'glory_api', 'ListNotification', request, $61.ListNotificationResponse())
+  $async.Future<$62.ListNotificationResponse> listNotification($pb.ClientContext? ctx, $62.ListNotificationRequest request) =>
+    _client.invoke<$62.ListNotificationResponse>(ctx, 'glory_api', 'ListNotification', request, $62.ListNotificationResponse())
   ;
-  $async.Future<$61.CountNotificationResponse> countNotification($pb.ClientContext? ctx, $61.CountNotificationRequest request) =>
-    _client.invoke<$61.CountNotificationResponse>(ctx, 'glory_api', 'CountNotification', request, $61.CountNotificationResponse())
+  $async.Future<$62.CountNotificationResponse> countNotification($pb.ClientContext? ctx, $62.CountNotificationRequest request) =>
+    _client.invoke<$62.CountNotificationResponse>(ctx, 'glory_api', 'CountNotification', request, $62.CountNotificationResponse())
   ;
-  $async.Future<$61.ReadNotificationResponse> readNotification($pb.ClientContext? ctx, $61.ReadNotificationRequest request) =>
-    _client.invoke<$61.ReadNotificationResponse>(ctx, 'glory_api', 'ReadNotification', request, $61.ReadNotificationResponse())
+  $async.Future<$62.ReadNotificationResponse> readNotification($pb.ClientContext? ctx, $62.ReadNotificationRequest request) =>
+    _client.invoke<$62.ReadNotificationResponse>(ctx, 'glory_api', 'ReadNotification', request, $62.ReadNotificationResponse())
   ;
-  $async.Future<$61.TestNotificationResponse> testNotification($pb.ClientContext? ctx, $61.TestNotificationRequest request) =>
-    _client.invoke<$61.TestNotificationResponse>(ctx, 'glory_api', 'TestNotification', request, $61.TestNotificationResponse())
+  $async.Future<$62.TestNotificationResponse> testNotification($pb.ClientContext? ctx, $62.TestNotificationRequest request) =>
+    _client.invoke<$62.TestNotificationResponse>(ctx, 'glory_api', 'TestNotification', request, $62.TestNotificationResponse())
   ;
-  $async.Future<$61.DeleteNotificationResponse> deleteNotification($pb.ClientContext? ctx, $61.DeleteNotificationRequest request) =>
-    _client.invoke<$61.DeleteNotificationResponse>(ctx, 'glory_api', 'DeleteNotification', request, $61.DeleteNotificationResponse())
+  $async.Future<$62.DeleteNotificationResponse> deleteNotification($pb.ClientContext? ctx, $62.DeleteNotificationRequest request) =>
+    _client.invoke<$62.DeleteNotificationResponse>(ctx, 'glory_api', 'DeleteNotification', request, $62.DeleteNotificationResponse())
   ;
-  $async.Future<$62.ListUserMajorAndClasResponse> listUserMajorAndClass($pb.ClientContext? ctx, $62.ListUserMajorAndClasRequest request) =>
-    _client.invoke<$62.ListUserMajorAndClasResponse>(ctx, 'glory_api', 'ListUserMajorAndClass', request, $62.ListUserMajorAndClasResponse())
+  $async.Future<$63.ListUserMajorAndClasResponse> listUserMajorAndClass($pb.ClientContext? ctx, $63.ListUserMajorAndClasRequest request) =>
+    _client.invoke<$63.ListUserMajorAndClasResponse>(ctx, 'glory_api', 'ListUserMajorAndClass', request, $63.ListUserMajorAndClasResponse())
   ;
-  $async.Future<$62.GetAggregationLiveUrlResponse> getAggregationLiveUrl($pb.ClientContext? ctx, $62.GetAggregationLiveUrlRequest request) =>
-    _client.invoke<$62.GetAggregationLiveUrlResponse>(ctx, 'glory_api', 'GetAggregationLiveUrl', request, $62.GetAggregationLiveUrlResponse())
+  $async.Future<$63.GetAggregationLiveUrlResponse> getAggregationLiveUrl($pb.ClientContext? ctx, $63.GetAggregationLiveUrlRequest request) =>
+    _client.invoke<$63.GetAggregationLiveUrlResponse>(ctx, 'glory_api', 'GetAggregationLiveUrl', request, $63.GetAggregationLiveUrlResponse())
   ;
-  $async.Future<$62.GetLiveBoardDataResponse> getLiveBoardData($pb.ClientContext? ctx, $62.GetLiveBoardDataRequest request) =>
-    _client.invoke<$62.GetLiveBoardDataResponse>(ctx, 'glory_api', 'GetLiveBoardData', request, $62.GetLiveBoardDataResponse())
+  $async.Future<$63.GetLiveBoardDataResponse> getLiveBoardData($pb.ClientContext? ctx, $63.GetLiveBoardDataRequest request) =>
+    _client.invoke<$63.GetLiveBoardDataResponse>(ctx, 'glory_api', 'GetLiveBoardData', request, $63.GetLiveBoardDataResponse())
   ;
-  $async.Future<$62.GetLiveBoardCommentsResponse> getLiveBoardComments($pb.ClientContext? ctx, $62.GetLiveBoardCommentsRequest request) =>
-    _client.invoke<$62.GetLiveBoardCommentsResponse>(ctx, 'glory_api', 'GetLiveBoardComments', request, $62.GetLiveBoardCommentsResponse())
+  $async.Future<$63.GetLiveBoardCommentsResponse> getLiveBoardComments($pb.ClientContext? ctx, $63.GetLiveBoardCommentsRequest request) =>
+    _client.invoke<$63.GetLiveBoardCommentsResponse>(ctx, 'glory_api', 'GetLiveBoardComments', request, $63.GetLiveBoardCommentsResponse())
   ;
-  $async.Future<$62.ListLivingUserResponse> listBoardLivingUser($pb.ClientContext? ctx, $62.ListLivingUserRequest request) =>
-    _client.invoke<$62.ListLivingUserResponse>(ctx, 'glory_api', 'ListBoardLivingUser', request, $62.ListLivingUserResponse())
+  $async.Future<$63.ListLivingUserResponse> listBoardLivingUser($pb.ClientContext? ctx, $63.ListLivingUserRequest request) =>
+    _client.invoke<$63.ListLivingUserResponse>(ctx, 'glory_api', 'ListBoardLivingUser', request, $63.ListLivingUserResponse())
   ;
-  $async.Future<$62.CloseCasterResponse> closeCaster($pb.ClientContext? ctx, $62.CloseCasterRequest request) =>
-    _client.invoke<$62.CloseCasterResponse>(ctx, 'glory_api', 'CloseCaster', request, $62.CloseCasterResponse())
+  $async.Future<$63.CloseCasterResponse> closeCaster($pb.ClientContext? ctx, $63.CloseCasterRequest request) =>
+    _client.invoke<$63.CloseCasterResponse>(ctx, 'glory_api', 'CloseCaster', request, $63.CloseCasterResponse())
   ;
-  $async.Future<$63.CreateArticleCreationResponse> createArticleCreation($pb.ClientContext? ctx, $63.CreateArticleCreationRequest request) =>
-    _client.invoke<$63.CreateArticleCreationResponse>(ctx, 'glory_api', 'CreateArticleCreation', request, $63.CreateArticleCreationResponse())
+  $async.Future<$64.CreateArticleCreationResponse> createArticleCreation($pb.ClientContext? ctx, $64.CreateArticleCreationRequest request) =>
+    _client.invoke<$64.CreateArticleCreationResponse>(ctx, 'glory_api', 'CreateArticleCreation', request, $64.CreateArticleCreationResponse())
   ;
-  $async.Future<$63.CreateModifiedArticleCreationResponse> createModifiedArticleCreation($pb.ClientContext? ctx, $63.CreateModifiedArticleCreationRequest request) =>
-    _client.invoke<$63.CreateModifiedArticleCreationResponse>(ctx, 'glory_api', 'CreateModifiedArticleCreation', request, $63.CreateModifiedArticleCreationResponse())
+  $async.Future<$64.CreateModifiedArticleCreationResponse> createModifiedArticleCreation($pb.ClientContext? ctx, $64.CreateModifiedArticleCreationRequest request) =>
+    _client.invoke<$64.CreateModifiedArticleCreationResponse>(ctx, 'glory_api', 'CreateModifiedArticleCreation', request, $64.CreateModifiedArticleCreationResponse())
   ;
-  $async.Future<$63.GetArticleDetailResponse> getArticleDetail($pb.ClientContext? ctx, $63.GetArticleDetailRequest request) =>
-    _client.invoke<$63.GetArticleDetailResponse>(ctx, 'glory_api', 'GetArticleDetail', request, $63.GetArticleDetailResponse())
+  $async.Future<$64.GetArticleDetailResponse> getArticleDetail($pb.ClientContext? ctx, $64.GetArticleDetailRequest request) =>
+    _client.invoke<$64.GetArticleDetailResponse>(ctx, 'glory_api', 'GetArticleDetail', request, $64.GetArticleDetailResponse())
   ;
-  $async.Future<$63.ListMyArticleCreationResponse> listMyArticleCreation($pb.ClientContext? ctx, $63.ListMyArticleCreationRequest request) =>
-    _client.invoke<$63.ListMyArticleCreationResponse>(ctx, 'glory_api', 'ListMyArticleCreation', request, $63.ListMyArticleCreationResponse())
+  $async.Future<$64.ListMyArticleCreationResponse> listMyArticleCreation($pb.ClientContext? ctx, $64.ListMyArticleCreationRequest request) =>
+    _client.invoke<$64.ListMyArticleCreationResponse>(ctx, 'glory_api', 'ListMyArticleCreation', request, $64.ListMyArticleCreationResponse())
   ;
-  $async.Future<$63.CreateArticleCreationDraftResponse> createArticleCreationDraft($pb.ClientContext? ctx, $63.CreateArticleCreationDraftRequest request) =>
-    _client.invoke<$63.CreateArticleCreationDraftResponse>(ctx, 'glory_api', 'CreateArticleCreationDraft', request, $63.CreateArticleCreationDraftResponse())
+  $async.Future<$64.CreateArticleCreationDraftResponse> createArticleCreationDraft($pb.ClientContext? ctx, $64.CreateArticleCreationDraftRequest request) =>
+    _client.invoke<$64.CreateArticleCreationDraftResponse>(ctx, 'glory_api', 'CreateArticleCreationDraft', request, $64.CreateArticleCreationDraftResponse())
   ;
-  $async.Future<$63.ListMyArticleCreationDraftResponse> listMyDraftArticleCreation($pb.ClientContext? ctx, $63.ListMyArticleCreationDraftRequest request) =>
-    _client.invoke<$63.ListMyArticleCreationDraftResponse>(ctx, 'glory_api', 'ListMyDraftArticleCreation', request, $63.ListMyArticleCreationDraftResponse())
+  $async.Future<$64.ListMyArticleCreationDraftResponse> listMyDraftArticleCreation($pb.ClientContext? ctx, $64.ListMyArticleCreationDraftRequest request) =>
+    _client.invoke<$64.ListMyArticleCreationDraftResponse>(ctx, 'glory_api', 'ListMyDraftArticleCreation', request, $64.ListMyArticleCreationDraftResponse())
   ;
-  $async.Future<$63.ArticleCreationDraftDetailResponse> draftArticleCreationDetail($pb.ClientContext? ctx, $63.ArticleCreationDraftDetailRequest request) =>
-    _client.invoke<$63.ArticleCreationDraftDetailResponse>(ctx, 'glory_api', 'DraftArticleCreationDetail', request, $63.ArticleCreationDraftDetailResponse())
+  $async.Future<$64.ArticleCreationDraftDetailResponse> draftArticleCreationDetail($pb.ClientContext? ctx, $64.ArticleCreationDraftDetailRequest request) =>
+    _client.invoke<$64.ArticleCreationDraftDetailResponse>(ctx, 'glory_api', 'DraftArticleCreationDetail', request, $64.ArticleCreationDraftDetailResponse())
   ;
-  $async.Future<$63.DeleteArticleCreationDraftResponse> deleteDraftArticleCreation($pb.ClientContext? ctx, $63.DeleteArticleCreationDraftRequest request) =>
-    _client.invoke<$63.DeleteArticleCreationDraftResponse>(ctx, 'glory_api', 'DeleteDraftArticleCreation', request, $63.DeleteArticleCreationDraftResponse())
+  $async.Future<$64.DeleteArticleCreationDraftResponse> deleteDraftArticleCreation($pb.ClientContext? ctx, $64.DeleteArticleCreationDraftRequest request) =>
+    _client.invoke<$64.DeleteArticleCreationDraftResponse>(ctx, 'glory_api', 'DeleteDraftArticleCreation', request, $64.DeleteArticleCreationDraftResponse())
   ;
-  $async.Future<$63.ArticleCreationStatisticsResponse> articleCreationStatistics($pb.ClientContext? ctx, $63.ArticleCreationStatisticsRequest request) =>
-    _client.invoke<$63.ArticleCreationStatisticsResponse>(ctx, 'glory_api', 'ArticleCreationStatistics', request, $63.ArticleCreationStatisticsResponse())
+  $async.Future<$64.ArticleCreationStatisticsResponse> articleCreationStatistics($pb.ClientContext? ctx, $64.ArticleCreationStatisticsRequest request) =>
+    _client.invoke<$64.ArticleCreationStatisticsResponse>(ctx, 'glory_api', 'ArticleCreationStatistics', request, $64.ArticleCreationStatisticsResponse())
   ;
-  $async.Future<$63.GetExampleArticleResponse> getExampleArticle($pb.ClientContext? ctx, $63.GetExampleArticleRequest request) =>
-    _client.invoke<$63.GetExampleArticleResponse>(ctx, 'glory_api', 'GetExampleArticle', request, $63.GetExampleArticleResponse())
+  $async.Future<$64.GetExampleArticleResponse> getExampleArticle($pb.ClientContext? ctx, $64.GetExampleArticleRequest request) =>
+    _client.invoke<$64.GetExampleArticleResponse>(ctx, 'glory_api', 'GetExampleArticle', request, $64.GetExampleArticleResponse())
   ;
-  $async.Future<$63.GetEvaluationStandardResponse> getEvaluationStandard($pb.ClientContext? ctx, $63.GetEvaluationStandardRequest request) =>
-    _client.invoke<$63.GetEvaluationStandardResponse>(ctx, 'glory_api', 'GetEvaluationStandard', request, $63.GetEvaluationStandardResponse())
+  $async.Future<$64.GetEvaluationStandardResponse> getEvaluationStandard($pb.ClientContext? ctx, $64.GetEvaluationStandardRequest request) =>
+    _client.invoke<$64.GetEvaluationStandardResponse>(ctx, 'glory_api', 'GetEvaluationStandard', request, $64.GetEvaluationStandardResponse())
   ;
-  $async.Future<$63.CreateEvaluationConfigResponse> createEvaluationConfig($pb.ClientContext? ctx, $63.CreateEvaluationConfigRequest request) =>
-    _client.invoke<$63.CreateEvaluationConfigResponse>(ctx, 'glory_api', 'CreateEvaluationConfig', request, $63.CreateEvaluationConfigResponse())
+  $async.Future<$64.CreateEvaluationConfigResponse> createEvaluationConfig($pb.ClientContext? ctx, $64.CreateEvaluationConfigRequest request) =>
+    _client.invoke<$64.CreateEvaluationConfigResponse>(ctx, 'glory_api', 'CreateEvaluationConfig', request, $64.CreateEvaluationConfigResponse())
   ;
-  $async.Future<$63.ListEvaluationConfigResponse> listEvaluationConfig($pb.ClientContext? ctx, $63.ListEvaluationConfigRequest request) =>
-    _client.invoke<$63.ListEvaluationConfigResponse>(ctx, 'glory_api', 'ListEvaluationConfig', request, $63.ListEvaluationConfigResponse())
+  $async.Future<$64.ListEvaluationConfigResponse> listEvaluationConfig($pb.ClientContext? ctx, $64.ListEvaluationConfigRequest request) =>
+    _client.invoke<$64.ListEvaluationConfigResponse>(ctx, 'glory_api', 'ListEvaluationConfig', request, $64.ListEvaluationConfigResponse())
   ;
-  $async.Future<$63.BatchEvaluateArticleResponse> batchEvaluateArticleCreation($pb.ClientContext? ctx, $63.BatchEvaluateArticleRequest request) =>
-    _client.invoke<$63.BatchEvaluateArticleResponse>(ctx, 'glory_api', 'BatchEvaluateArticleCreation', request, $63.BatchEvaluateArticleResponse())
+  $async.Future<$64.BatchEvaluateArticleResponse> batchEvaluateArticleCreation($pb.ClientContext? ctx, $64.BatchEvaluateArticleRequest request) =>
+    _client.invoke<$64.BatchEvaluateArticleResponse>(ctx, 'glory_api', 'BatchEvaluateArticleCreation', request, $64.BatchEvaluateArticleResponse())
   ;
-  $async.Future<$63.ListStudentArticleCreationResponse> listStudentArticleCreation($pb.ClientContext? ctx, $63.ListStudentArticleCreationRequest request) =>
-    _client.invoke<$63.ListStudentArticleCreationResponse>(ctx, 'glory_api', 'ListStudentArticleCreation', request, $63.ListStudentArticleCreationResponse())
+  $async.Future<$64.ListStudentArticleCreationResponse> listStudentArticleCreation($pb.ClientContext? ctx, $64.ListStudentArticleCreationRequest request) =>
+    _client.invoke<$64.ListStudentArticleCreationResponse>(ctx, 'glory_api', 'ListStudentArticleCreation', request, $64.ListStudentArticleCreationResponse())
   ;
-  $async.Future<$63.StudentArticleCreationEvaluationDetailResponse> studentArticleCreationEvaluationDetail($pb.ClientContext? ctx, $63.StudentArticleCreationEvaluationDetailRequest request) =>
-    _client.invoke<$63.StudentArticleCreationEvaluationDetailResponse>(ctx, 'glory_api', 'StudentArticleCreationEvaluationDetail', request, $63.StudentArticleCreationEvaluationDetailResponse())
+  $async.Future<$64.StudentArticleCreationEvaluationDetailResponse> studentArticleCreationEvaluationDetail($pb.ClientContext? ctx, $64.StudentArticleCreationEvaluationDetailRequest request) =>
+    _client.invoke<$64.StudentArticleCreationEvaluationDetailResponse>(ctx, 'glory_api', 'StudentArticleCreationEvaluationDetail', request, $64.StudentArticleCreationEvaluationDetailResponse())
   ;
-  $async.Future<$63.CorrectSentenceResponse> correctSentence($pb.ClientContext? ctx, $63.CorrectSentenceRequest request) =>
-    _client.invoke<$63.CorrectSentenceResponse>(ctx, 'glory_api', 'CorrectSentence', request, $63.CorrectSentenceResponse())
+  $async.Future<$64.CorrectSentenceResponse> correctSentence($pb.ClientContext? ctx, $64.CorrectSentenceRequest request) =>
+    _client.invoke<$64.CorrectSentenceResponse>(ctx, 'glory_api', 'CorrectSentence', request, $64.CorrectSentenceResponse())
   ;
-  $async.Future<$63.GenArticleAIEvaluationResponse> genArticleAiEvaluation($pb.ClientContext? ctx, $63.GenArticleAIEvaluationRequest request) =>
-    _client.invoke<$63.GenArticleAIEvaluationResponse>(ctx, 'glory_api', 'GenArticleAiEvaluation', request, $63.GenArticleAIEvaluationResponse())
+  $async.Future<$64.GenArticleAIEvaluationResponse> genArticleAiEvaluation($pb.ClientContext? ctx, $64.GenArticleAIEvaluationRequest request) =>
+    _client.invoke<$64.GenArticleAIEvaluationResponse>(ctx, 'glory_api', 'GenArticleAiEvaluation', request, $64.GenArticleAIEvaluationResponse())
   ;
-  $async.Future<$63.GetArticleAIEvaluationResponse> getArticleAiEvaluation($pb.ClientContext? ctx, $63.GetArticleAIEvaluationRequest request) =>
-    _client.invoke<$63.GetArticleAIEvaluationResponse>(ctx, 'glory_api', 'GetArticleAiEvaluation', request, $63.GetArticleAIEvaluationResponse())
+  $async.Future<$64.GetArticleAIEvaluationResponse> getArticleAiEvaluation($pb.ClientContext? ctx, $64.GetArticleAIEvaluationRequest request) =>
+    _client.invoke<$64.GetArticleAIEvaluationResponse>(ctx, 'glory_api', 'GetArticleAiEvaluation', request, $64.GetArticleAIEvaluationResponse())
   ;
-  $async.Future<$63.ArticleAIChatResponse> articleAiChat($pb.ClientContext? ctx, $63.ArticleAIChatRequest request) =>
-    _client.invoke<$63.ArticleAIChatResponse>(ctx, 'glory_api', 'ArticleAiChat', request, $63.ArticleAIChatResponse())
+  $async.Future<$64.ArticleAIChatResponse> articleAiChat($pb.ClientContext? ctx, $64.ArticleAIChatRequest request) =>
+    _client.invoke<$64.ArticleAIChatResponse>(ctx, 'glory_api', 'ArticleAiChat', request, $64.ArticleAIChatResponse())
   ;
-  $async.Future<$63.GetChatConfigResponse> getChatConfig($pb.ClientContext? ctx, $63.GetChatConfigRequest request) =>
-    _client.invoke<$63.GetChatConfigResponse>(ctx, 'glory_api', 'GetChatConfig', request, $63.GetChatConfigResponse())
+  $async.Future<$64.GetChatConfigResponse> getChatConfig($pb.ClientContext? ctx, $64.GetChatConfigRequest request) =>
+    _client.invoke<$64.GetChatConfigResponse>(ctx, 'glory_api', 'GetChatConfig', request, $64.GetChatConfigResponse())
   ;
-  $async.Future<$63.UpdateModelPriceResponse> updateModelPrice($pb.ClientContext? ctx, $63.UpdateModelPriceRequest request) =>
-    _client.invoke<$63.UpdateModelPriceResponse>(ctx, 'glory_api', 'UpdateModelPrice', request, $63.UpdateModelPriceResponse())
+  $async.Future<$64.UpdateModelPriceResponse> updateModelPrice($pb.ClientContext? ctx, $64.UpdateModelPriceRequest request) =>
+    _client.invoke<$64.UpdateModelPriceResponse>(ctx, 'glory_api', 'UpdateModelPrice', request, $64.UpdateModelPriceResponse())
   ;
-  $async.Future<$63.UpdateTenantCourseDataResponse> updateArticleCreationTenantCourse($pb.ClientContext? ctx, $63.UpdateTenantCourseDataRequest request) =>
-    _client.invoke<$63.UpdateTenantCourseDataResponse>(ctx, 'glory_api', 'UpdateArticleCreationTenantCourse', request, $63.UpdateTenantCourseDataResponse())
+  $async.Future<$64.UpdateTenantCourseDataResponse> updateArticleCreationTenantCourse($pb.ClientContext? ctx, $64.UpdateTenantCourseDataRequest request) =>
+    _client.invoke<$64.UpdateTenantCourseDataResponse>(ctx, 'glory_api', 'UpdateArticleCreationTenantCourse', request, $64.UpdateTenantCourseDataResponse())
   ;
-  $async.Future<$63.GetArticleCreationTenantResponse> getArticleCreationTenant($pb.ClientContext? ctx, $63.GetArticleCreationTenantRequest request) =>
-    _client.invoke<$63.GetArticleCreationTenantResponse>(ctx, 'glory_api', 'GetArticleCreationTenant', request, $63.GetArticleCreationTenantResponse())
+  $async.Future<$64.GetArticleCreationTenantResponse> getArticleCreationTenant($pb.ClientContext? ctx, $64.GetArticleCreationTenantRequest request) =>
+    _client.invoke<$64.GetArticleCreationTenantResponse>(ctx, 'glory_api', 'GetArticleCreationTenant', request, $64.GetArticleCreationTenantResponse())
   ;
-  $async.Future<$63.ListArticleCreationTenantResponse> listArticleCreationTenant($pb.ClientContext? ctx, $63.ListArticleCreationTenantRequest request) =>
-    _client.invoke<$63.ListArticleCreationTenantResponse>(ctx, 'glory_api', 'ListArticleCreationTenant', request, $63.ListArticleCreationTenantResponse())
+  $async.Future<$64.ListArticleCreationTenantResponse> listArticleCreationTenant($pb.ClientContext? ctx, $64.ListArticleCreationTenantRequest request) =>
+    _client.invoke<$64.ListArticleCreationTenantResponse>(ctx, 'glory_api', 'ListArticleCreationTenant', request, $64.ListArticleCreationTenantResponse())
   ;
-  $async.Future<$63.ListArticleCreationTenantCostResponse> listArticleCreationTenantCost($pb.ClientContext? ctx, $63.ListArticleCreationTenantCostRequest request) =>
-    _client.invoke<$63.ListArticleCreationTenantCostResponse>(ctx, 'glory_api', 'ListArticleCreationTenantCost', request, $63.ListArticleCreationTenantCostResponse())
+  $async.Future<$64.ListArticleCreationTenantCostResponse> listArticleCreationTenantCost($pb.ClientContext? ctx, $64.ListArticleCreationTenantCostRequest request) =>
+    _client.invoke<$64.ListArticleCreationTenantCostResponse>(ctx, 'glory_api', 'ListArticleCreationTenantCost', request, $64.ListArticleCreationTenantCostResponse())
   ;
-  $async.Future<$63.GetArticleCreationTenantCostResponse> getArticleCreationTenantCost($pb.ClientContext? ctx, $63.GetArticleCreationTenantCostRequest request) =>
-    _client.invoke<$63.GetArticleCreationTenantCostResponse>(ctx, 'glory_api', 'GetArticleCreationTenantCost', request, $63.GetArticleCreationTenantCostResponse())
+  $async.Future<$64.GetArticleCreationTenantCostResponse> getArticleCreationTenantCost($pb.ClientContext? ctx, $64.GetArticleCreationTenantCostRequest request) =>
+    _client.invoke<$64.GetArticleCreationTenantCostResponse>(ctx, 'glory_api', 'GetArticleCreationTenantCost', request, $64.GetArticleCreationTenantCostResponse())
   ;
-  $async.Future<$63.GetSubTopicAiResultResponse> getSubTopicAiResult($pb.ClientContext? ctx, $63.GetSubTopicAiResultRequest request) =>
-    _client.invoke<$63.GetSubTopicAiResultResponse>(ctx, 'glory_api', 'GetSubTopicAiResult', request, $63.GetSubTopicAiResultResponse())
+  $async.Future<$64.GetSubTopicAiResultResponse> getSubTopicAiResult($pb.ClientContext? ctx, $64.GetSubTopicAiResultRequest request) =>
+    _client.invoke<$64.GetSubTopicAiResultResponse>(ctx, 'glory_api', 'GetSubTopicAiResult', request, $64.GetSubTopicAiResultResponse())
   ;
-  $async.Future<$63.CalcArticleCreationTenantResponse> calcArticleCreationTenant($pb.ClientContext? ctx, $63.CalcArticleCreationTenantRequest request) =>
-    _client.invoke<$63.CalcArticleCreationTenantResponse>(ctx, 'glory_api', 'CalcArticleCreationTenant', request, $63.CalcArticleCreationTenantResponse())
+  $async.Future<$64.CalcArticleCreationTenantResponse> calcArticleCreationTenant($pb.ClientContext? ctx, $64.CalcArticleCreationTenantRequest request) =>
+    _client.invoke<$64.CalcArticleCreationTenantResponse>(ctx, 'glory_api', 'CalcArticleCreationTenant', request, $64.CalcArticleCreationTenantResponse())
   ;
-  $async.Future<$63.InitArticleCreationTenantResponse> initArticleCreationTenant($pb.ClientContext? ctx, $63.InitArticleCreationTenantRequest request) =>
-    _client.invoke<$63.InitArticleCreationTenantResponse>(ctx, 'glory_api', 'InitArticleCreationTenant', request, $63.InitArticleCreationTenantResponse())
+  $async.Future<$64.InitArticleCreationTenantResponse> initArticleCreationTenant($pb.ClientContext? ctx, $64.InitArticleCreationTenantRequest request) =>
+    _client.invoke<$64.InitArticleCreationTenantResponse>(ctx, 'glory_api', 'InitArticleCreationTenant', request, $64.InitArticleCreationTenantResponse())
   ;
-  $async.Future<$63.CreateDigitalVideoResponse> createDigitalVideo($pb.ClientContext? ctx, $63.CreateDigitalVideoRequest request) =>
-    _client.invoke<$63.CreateDigitalVideoResponse>(ctx, 'glory_api', 'CreateDigitalVideo', request, $63.CreateDigitalVideoResponse())
+  $async.Future<$64.CreateDigitalVideoResponse> createDigitalVideo($pb.ClientContext? ctx, $64.CreateDigitalVideoRequest request) =>
+    _client.invoke<$64.CreateDigitalVideoResponse>(ctx, 'glory_api', 'CreateDigitalVideo', request, $64.CreateDigitalVideoResponse())
   ;
-  $async.Future<$63.ListDigitalVideoResponse> listDigitalVideo($pb.ClientContext? ctx, $63.ListDigitalVideoRequest request) =>
-    _client.invoke<$63.ListDigitalVideoResponse>(ctx, 'glory_api', 'ListDigitalVideo', request, $63.ListDigitalVideoResponse())
+  $async.Future<$64.ListDigitalVideoResponse> listDigitalVideo($pb.ClientContext? ctx, $64.ListDigitalVideoRequest request) =>
+    _client.invoke<$64.ListDigitalVideoResponse>(ctx, 'glory_api', 'ListDigitalVideo', request, $64.ListDigitalVideoResponse())
   ;
-  $async.Future<$63.GetDigitalVideoResponse> getDigitalVideo($pb.ClientContext? ctx, $63.GetDigitalVideoRequest request) =>
-    _client.invoke<$63.GetDigitalVideoResponse>(ctx, 'glory_api', 'GetDigitalVideo', request, $63.GetDigitalVideoResponse())
+  $async.Future<$64.GetDigitalVideoResponse> getDigitalVideo($pb.ClientContext? ctx, $64.GetDigitalVideoRequest request) =>
+    _client.invoke<$64.GetDigitalVideoResponse>(ctx, 'glory_api', 'GetDigitalVideo', request, $64.GetDigitalVideoResponse())
   ;
-  $async.Future<$63.ListDigitalCodeResponse> listDigitalCode($pb.ClientContext? ctx, $63.ListDigitalCodeRequest request) =>
-    _client.invoke<$63.ListDigitalCodeResponse>(ctx, 'glory_api', 'ListDigitalCode', request, $63.ListDigitalCodeResponse())
+  $async.Future<$64.ListDigitalCodeResponse> listDigitalCode($pb.ClientContext? ctx, $64.ListDigitalCodeRequest request) =>
+    _client.invoke<$64.ListDigitalCodeResponse>(ctx, 'glory_api', 'ListDigitalCode', request, $64.ListDigitalCodeResponse())
   ;
-  $async.Future<$63.DeleteDigitalVideoResponse> deleteDigitalVideo($pb.ClientContext? ctx, $63.DeleteDigitalVideoRequest request) =>
-    _client.invoke<$63.DeleteDigitalVideoResponse>(ctx, 'glory_api', 'DeleteDigitalVideo', request, $63.DeleteDigitalVideoResponse())
+  $async.Future<$64.DeleteDigitalVideoResponse> deleteDigitalVideo($pb.ClientContext? ctx, $64.DeleteDigitalVideoRequest request) =>
+    _client.invoke<$64.DeleteDigitalVideoResponse>(ctx, 'glory_api', 'DeleteDigitalVideo', request, $64.DeleteDigitalVideoResponse())
   ;
-  $async.Future<$63.ListDigitalAvatarResponse> listDigitalAvatar($pb.ClientContext? ctx, $63.ListDigitalAvatarRequest request) =>
-    _client.invoke<$63.ListDigitalAvatarResponse>(ctx, 'glory_api', 'ListDigitalAvatar', request, $63.ListDigitalAvatarResponse())
+  $async.Future<$64.ListDigitalAvatarResponse> listDigitalAvatar($pb.ClientContext? ctx, $64.ListDigitalAvatarRequest request) =>
+    _client.invoke<$64.ListDigitalAvatarResponse>(ctx, 'glory_api', 'ListDigitalAvatar', request, $64.ListDigitalAvatarResponse())
   ;
-  $async.Future<$64.SubmitApprovalFlowResponse> submitApprovalFlow($pb.ClientContext? ctx, $64.SubmitApprovalFlowRequest request) =>
-    _client.invoke<$64.SubmitApprovalFlowResponse>(ctx, 'glory_api', 'SubmitApprovalFlow', request, $64.SubmitApprovalFlowResponse())
+  $async.Future<$65.SubmitApprovalFlowResponse> submitApprovalFlow($pb.ClientContext? ctx, $65.SubmitApprovalFlowRequest request) =>
+    _client.invoke<$65.SubmitApprovalFlowResponse>(ctx, 'glory_api', 'SubmitApprovalFlow', request, $65.SubmitApprovalFlowResponse())
   ;
-  $async.Future<$64.ApproveFlowResponse> approveFlow($pb.ClientContext? ctx, $64.ApproveFlowRequest request) =>
-    _client.invoke<$64.ApproveFlowResponse>(ctx, 'glory_api', 'ApproveFlow', request, $64.ApproveFlowResponse())
+  $async.Future<$65.ApproveFlowResponse> approveFlow($pb.ClientContext? ctx, $65.ApproveFlowRequest request) =>
+    _client.invoke<$65.ApproveFlowResponse>(ctx, 'glory_api', 'ApproveFlow', request, $65.ApproveFlowResponse())
   ;
-  $async.Future<$64.ListApprovalFlowResponse> listApprovalFlow($pb.ClientContext? ctx, $64.ListApprovalFlowRequest request) =>
-    _client.invoke<$64.ListApprovalFlowResponse>(ctx, 'glory_api', 'ListApprovalFlow', request, $64.ListApprovalFlowResponse())
+  $async.Future<$65.ListApprovalFlowResponse> listApprovalFlow($pb.ClientContext? ctx, $65.ListApprovalFlowRequest request) =>
+    _client.invoke<$65.ListApprovalFlowResponse>(ctx, 'glory_api', 'ListApprovalFlow', request, $65.ListApprovalFlowResponse())
   ;
-  $async.Future<$64.GetApprovalFlowDetailResponse> getApprovalFlowDetail($pb.ClientContext? ctx, $64.GetApprovalFlowDetailRequest request) =>
-    _client.invoke<$64.GetApprovalFlowDetailResponse>(ctx, 'glory_api', 'GetApprovalFlowDetail', request, $64.GetApprovalFlowDetailResponse())
+  $async.Future<$65.GetApprovalFlowDetailResponse> getApprovalFlowDetail($pb.ClientContext? ctx, $65.GetApprovalFlowDetailRequest request) =>
+    _client.invoke<$65.GetApprovalFlowDetailResponse>(ctx, 'glory_api', 'GetApprovalFlowDetail', request, $65.GetApprovalFlowDetailResponse())
   ;
 }
 

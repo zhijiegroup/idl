@@ -54,6 +54,7 @@ import * as nmodule from "./course/nmodule";
 import * as course from "./course/course";
 import * as progress_stat from "./course/progress_stat";
 import * as progress_report from "./course/progress_report";
+import * as resource_stats from "./course/resource_stats";
 import * as graph from "./course/graph";
 import * as user_course from "./course/user_course";
 import * as teaching_plan from "./course/teaching_plan";
@@ -121,6 +122,7 @@ export {
   course,
   progress_stat,
   progress_report,
+  resource_stats,
   graph,
   user_course,
   teaching_plan,
@@ -2520,6 +2522,30 @@ export class glory_api {
 
   DeleteNmCourse(request) {
     const uri = `${this.uriPrefix}/api/course/delete_nm_course`;
+    const body = JSONbigint.stringify(request);
+    return fetch(uri, { method: "POST", headers, body, credentials }).then(
+      handleResponse
+    );
+  }
+
+  GetResourceStats(request) {
+    const uri = `${this.uriPrefix}/api/course/get_resource_stats`;
+    const body = JSONbigint.stringify(request);
+    return fetch(uri, { method: "POST", headers, body, credentials }).then(
+      handleResponse
+    );
+  }
+
+  StartResourceStatsTask(request) {
+    const uri = `${this.uriPrefix}/api/course/start_resource_stats_task`;
+    const body = JSONbigint.stringify(request);
+    return fetch(uri, { method: "POST", headers, body, credentials }).then(
+      handleResponse
+    );
+  }
+
+  ExportResourceStats(request) {
+    const uri = `${this.uriPrefix}/api/course/export_resource_stats`;
     const body = JSONbigint.stringify(request);
     return fetch(uri, { method: "POST", headers, body, credentials }).then(
       handleResponse

@@ -52,6 +52,7 @@ import * as nmodule from "./course/nmodule";
 import * as course from "./course/course";
 import * as progress_stat from "./course/progress_stat";
 import * as progress_report from "./course/progress_report";
+import * as resource_stats from "./course/resource_stats";
 import * as graph from "./course/graph";
 import * as user_course from "./course/user_course";
 import * as teaching_plan from "./course/teaching_plan";
@@ -119,6 +120,7 @@ export {
   course,
   progress_stat,
   progress_report,
+  resource_stats,
   graph,
   user_course,
   teaching_plan,
@@ -1430,6 +1432,22 @@ CreateLivePlanProduct create live plan product */
   DeleteNmCourse(
     request: nmodule.DeleteNmCourseRequest
   ): Promise<nmodule.DeleteNmCourseResponse>;
+
+  /** ===== 资源统计（平台后台 · 资源库管理 · 非模块化课程；仅平台管理员） =====
+读取统计快照（总览 / 课程汇总） */
+  GetResourceStats(
+    request: resource_stats.GetResourceStatsRequest
+  ): Promise<resource_stats.GetResourceStatsResponse>;
+
+  /** 手动触发统计任务（每日定时任务之外） */
+  StartResourceStatsTask(
+    request: resource_stats.StartResourceStatsTaskRequest
+  ): Promise<resource_stats.StartResourceStatsTaskResponse>;
+
+  /** 导出数据（快照 + 全量资源明细，前端生成 Excel） */
+  ExportResourceStats(
+    request: resource_stats.ExportResourceStatsRequest
+  ): Promise<resource_stats.ExportResourceStatsResponse>;
 
   /** 模块化课程
 创建模块化课程 */
