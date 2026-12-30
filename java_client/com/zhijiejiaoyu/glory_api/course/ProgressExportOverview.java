@@ -386,7 +386,7 @@ private static final long serialVersionUID = 0L;
   private int warnThreshold ;
   /**
    * <pre>
-   * 预警阈值（%），当前固定 40
+   * 预警阈值（%），当前固定 30
    * </pre>
    *
    * <code>int32 warn_threshold = 12;</code>
@@ -1543,7 +1543,7 @@ private static final long serialVersionUID = 0L;
     private int warnThreshold ;
     /**
      * <pre>
-     * 预警阈值（%），当前固定 40
+     * 预警阈值（%），当前固定 30
      * </pre>
      *
      * <code>int32 warn_threshold = 12;</code>
@@ -1555,7 +1555,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 预警阈值（%），当前固定 40
+     * 预警阈值（%），当前固定 30
      * </pre>
      *
      * <code>int32 warn_threshold = 12;</code>
@@ -1570,7 +1570,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 预警阈值（%），当前固定 40
+     * 预警阈值（%），当前固定 30
      * </pre>
      *
      * <code>int32 warn_threshold = 12;</code>

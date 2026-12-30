@@ -51,6 +51,8 @@ export interface ProgressClassItem {
   total_count?: string;
   /** 完成率 0-100 */
   rate?: number;
+  /** 预警人数（学生完成率 < 预警阈值 30%；课程维度取该课程进度），用于 KPI「待关注学生」 */
+  warn_count?: string;
 }
 
 /** 学生行(展开班级时返回) */
@@ -208,7 +210,7 @@ export interface ProgressExportOverview {
   warn_student_count?: string;
   /** 未开始学生数（有课程但进度均为 0） */
   not_started_student_count?: string;
-  /** 预警阈值（%），当前固定 40 */
+  /** 预警阈值（%），当前固定 30 */
   warn_threshold?: number;
   /** 导出时间 */
   generated_at?: string;

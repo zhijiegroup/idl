@@ -84,6 +84,11 @@ private static final long serialVersionUID = 0L;
             rate = input.readInt32();
             break;
           }
+          case 56: {
+
+            warnCount = input.readInt64();
+            break;
+          }
           default: {
             if (!parseUnknownField(
                 input, unknownFields, extensionRegistry, tag)) {
@@ -225,6 +230,21 @@ private static final long serialVersionUID = 0L;
     return rate ;
   }
 
+  public static final int WARN_COUNT_FIELD_NUMBER = 7;
+  private long warnCount ;
+  /**
+   * <pre>
+   * 预警人数（学生完成率 &lt; 预警阈值 30%；课程维度取该课程进度），用于 KPI「待关注学生」
+   * </pre>
+   *
+   * <code>int64 warn_count = 7;</code>
+   * @return The warnCount.
+   */
+  @java.lang.Override
+  public long getWarnCount() {
+    return warnCount ;
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -256,6 +276,9 @@ private static final long serialVersionUID = 0L;
     }
     if (rate != 0) {
       output.writeInt32(6, rate );
+    }
+    if (warnCount != 0L) {
+      output.writeInt64(7, warnCount );
     }
     unknownFields.writeTo(output);
   }
@@ -289,6 +312,10 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeInt32Size(6, rate );
     }
+    if (warnCount != 0L) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt64Size(7, warnCount );
+    }
     size += unknownFields.getSerializedSize();
     memoizedSize = size;
     return size;
@@ -316,6 +343,8 @@ private static final long serialVersionUID = 0L;
         != other.getTotalCount()) return false;
     if (getRate()
         != other.getRate()) return false;
+    if (getWarnCount()
+        != other.getWarnCount()) return false;
     if (!unknownFields.equals(other.unknownFields)) return false;
     return true;
   }
@@ -343,6 +372,9 @@ private static final long serialVersionUID = 0L;
         getTotalCount());
     hash = (37 * hash) + RATE_FIELD_NUMBER;
     hash = (53 * hash) + getRate();
+    hash = (37 * hash) + WARN_COUNT_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+        getWarnCount());
     hash = (29 * hash) + unknownFields.hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -492,6 +524,8 @@ private static final long serialVersionUID = 0L;
 
       rate = 0;
 
+      warnCount = 0L;
+
       return this;
     }
 
@@ -524,6 +558,7 @@ private static final long serialVersionUID = 0L;
       result.undoneCount = undoneCount ;
       result.totalCount = totalCount ;
       result.rate = rate ;
+      result.warnCount = warnCount ;
       onBuilt();
       return result;
     }
@@ -590,6 +625,9 @@ private static final long serialVersionUID = 0L;
       }
       if (other.getRate() != 0) {
         setRate(other.getRate());
+      }
+      if (other.getWarnCount() != 0L) {
+        setWarnCount(other.getWarnCount());
       }
       this.mergeUnknownFields(other.unknownFields);
       onChanged();
@@ -895,6 +933,49 @@ private static final long serialVersionUID = 0L;
     public Builder clearRate() {
       
       rate = 0;
+      onChanged();
+      return this;
+    }
+
+    private long warnCount ;
+    /**
+     * <pre>
+     * 预警人数（学生完成率 &lt; 预警阈值 30%；课程维度取该课程进度），用于 KPI「待关注学生」
+     * </pre>
+     *
+     * <code>int64 warn_count = 7;</code>
+     * @return The warnCount.
+     */
+    @java.lang.Override
+    public long getWarnCount() {
+      return warnCount ;
+    }
+    /**
+     * <pre>
+     * 预警人数（学生完成率 &lt; 预警阈值 30%；课程维度取该课程进度），用于 KPI「待关注学生」
+     * </pre>
+     *
+     * <code>int64 warn_count = 7;</code>
+     * @param value The warnCount to set.
+     * @return This builder for chaining.
+     */
+    public Builder setWarnCount(long value) {
+      
+      warnCount = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 预警人数（学生完成率 &lt; 预警阈值 30%；课程维度取该课程进度），用于 KPI「待关注学生」
+     * </pre>
+     *
+     * <code>int64 warn_count = 7;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearWarnCount() {
+      
+      warnCount = 0L;
       onChanged();
       return this;
     }

@@ -309,6 +309,7 @@ class ProgressClassItem extends $pb.GeneratedMessage {
     $fixnum.Int64? undoneCount,
     $fixnum.Int64? totalCount,
     $core.int? rate,
+    $fixnum.Int64? warnCount,
   }) {
     final $result = create();
     if (classId != null) {
@@ -329,6 +330,9 @@ class ProgressClassItem extends $pb.GeneratedMessage {
     if (rate != null) {
       $result.rate = rate;
     }
+    if (warnCount != null) {
+      $result.warnCount = warnCount;
+    }
     return $result;
   }
   ProgressClassItem._() : super();
@@ -342,6 +346,7 @@ class ProgressClassItem extends $pb.GeneratedMessage {
     ..aInt64(4, _omitFieldNames ? '' : 'undoneCount')
     ..aInt64(5, _omitFieldNames ? '' : 'totalCount')
     ..a<$core.int>(6, _omitFieldNames ? '' : 'rate', $pb.PbFieldType.O3)
+    ..aInt64(7, _omitFieldNames ? '' : 'warnCount')
     ..hasRequiredFields = false
   ;
 
@@ -419,6 +424,15 @@ class ProgressClassItem extends $pb.GeneratedMessage {
   $core.bool hasRate() => $_has(5);
   @$pb.TagNumber(6)
   void clearRate() => clearField(6);
+
+  @$pb.TagNumber(7)
+  $fixnum.Int64 get warnCount => $_getI64(6);
+  @$pb.TagNumber(7)
+  set warnCount($fixnum.Int64 v) { $_setInt64(6, v); }
+  @$pb.TagNumber(7)
+  $core.bool hasWarnCount() => $_has(6);
+  @$pb.TagNumber(7)
+  void clearWarnCount() => clearField(7);
 }
 
 /// 学生行(展开班级时返回)

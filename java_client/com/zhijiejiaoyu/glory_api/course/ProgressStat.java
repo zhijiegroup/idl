@@ -158,118 +158,118 @@ public final class ProgressStat {
       "\005\022\022\n\ncourse_ids\030\003 \003(\003\022\022\n\nmajor_code\030\004 \001(" +
       "\t\"q\n\034ProgressStatOverviewResponse\022%\n\tbas" +
       "e_resp\030\001 \001(\0132\022.base.BaseResponse\022*\n\005item" +
-      "s\030\002 \003(\0132\033.glory_api.ProgressStatItem\"\206\001\n" +
+      "s\030\002 \003(\0132\033.glory_api.ProgressStatItem\"\232\001\n" +
       "\021ProgressClassItem\022\020\n\010class_id\030\001 \001(\003\022\022\n\n" +
       "class_name\030\002 \001(\t\022\022\n\ndone_count\030\003 \001(\003\022\024\n\014" +
       "undone_count\030\004 \001(\003\022\023\n\013total_count\030\005 \001(\003\022" +
-      "\014\n\004rate\030\006 \001(\005\"\220\001\n\023ProgressStudentItem\022\022\n" +
-      "\nstudent_id\030\001 \001(\003\022\024\n\014student_name\030\002 \001(\t\022" +
-      "\022\n\ndone_count\030\003 \001(\003\022\024\n\014undone_count\030\004 \001(" +
-      "\003\022\023\n\013total_count\030\005 \001(\003\022\020\n\010progress\030\006 \001(\005" +
-      "\"\321\001\n\037ListProgressClassStudentRequest\022\'\n\014" +
-      "base_request\030\001 \001(\0132\021.base.BaseRequest\022\021\n" +
-      "\tdimension\030\002 \001(\005\022\022\n\nmajor_code\030\003 \001(\t\022\021\n\t" +
-      "course_id\030\004 \001(\003\022\020\n\010class_id\030\005 \001(\003\022\014\n\004nam" +
-      "e\030\006 \001(\t\022+\n\npagination\030d \001(\0132\027.base.Pagin" +
-      "ationRequest\"\252\001\n ListProgressClassStuden" +
-      "tResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Base" +
-      "Response\022-\n\007classes\030\002 \003(\0132\034.glory_api.Pr" +
-      "ogressClassItem\0220\n\010students\030\003 \003(\0132\036.glor" +
-      "y_api.ProgressStudentItem\"d\n\031StudentCour" +
-      "seProgressItem\022\021\n\tcourse_id\030\001 \001(\003\022\023\n\013cou" +
-      "rse_name\030\002 \001(\t\022\020\n\010progress\030\003 \001(\005\022\r\n\005stat" +
-      "e\030\004 \001(\005\"\216\001\n\025StudentCourseProgress\022\022\n\nstu" +
-      "dent_id\030\001 \001(\003\022\024\n\014student_name\030\002 \001(\t\022\024\n\014a" +
-      "vg_progress\030\003 \001(\005\0225\n\007courses\030\004 \003(\0132$.glo" +
-      "ry_api.StudentCourseProgressItem\"n\n\036List" +
-      "ClassCourseProgressRequest\022\'\n\014base_reque" +
-      "st\030\001 \001(\0132\021.base.BaseRequest\022\020\n\010class_id\030" +
-      "\002 \001(\003\022\021\n\tcourse_id\030\003 \001(\003\"|\n\037ListClassCou" +
-      "rseProgressResponse\022%\n\tbase_resp\030\001 \001(\0132\022" +
-      ".base.BaseResponse\0222\n\010students\030\002 \003(\0132 .g" +
-      "lory_api.StudentCourseProgress\"\270\001\n\022Lesso" +
-      "nProgressItem\022\023\n\013resource_id\030\001 \001(\003\022\025\n\rre" +
-      "source_name\030\002 \001(\t\022\025\n\rresource_type\030\003 \001(\005" +
-      "\022\020\n\010progress\030\004 \001(\005\022\020\n\010duration\030\005 \001(\003\022\030\n\020" +
-      "watched_duration\030\006 \001(\003\022\r\n\005state\030\007 \001(\005\022\022\n" +
-      "\nupdated_at\030\010 \001(\t\"q\n\025LessonChapterProgre" +
-      "ss\022\022\n\nchapter_id\030\001 \001(\003\022\024\n\014chapter_name\030\002" +
-      " \001(\t\022.\n\007lessons\030\003 \003(\0132\035.glory_api.Lesson" +
-      "ProgressItem\"\204\001\n\024CourseLessonProgress\022\021\n" +
-      "\tcourse_id\030\001 \001(\003\022\023\n\013course_name\030\002 \001(\t\022\020\n" +
-      "\010progress\030\003 \001(\005\0222\n\010chapters\030\004 \003(\0132 .glor" +
-      "y_api.LessonChapterProgress\"\204\001\n ListStud" +
-      "entLessonProgressRequest\022\'\n\014base_request" +
-      "\030\001 \001(\0132\021.base.BaseRequest\022\022\n\nstudent_id\030" +
-      "\002 \001(\003\022\021\n\tcourse_id\030\003 \001(\003\022\020\n\010class_id\030\004 \001" +
-      "(\003\"{\n!ListStudentLessonProgressResponse\022" +
-      "%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022/" +
-      "\n\006course\030\002 \001(\0132\037.glory_api.CourseLessonP" +
-      "rogress\"k\n\031ExportProgressStatRequest\022\'\n\014" +
-      "base_request\030\001 \001(\0132\021.base.BaseRequest\022\022\n" +
-      "\nmajor_code\030\002 \001(\t\022\021\n\tcourse_id\030\003 \001(\003\"\340\002\n" +
-      "\026ProgressExportOverview\022\022\n\nscope_name\030\001 " +
-      "\001(\t\022\026\n\016dimension_name\030\002 \001(\t\022\023\n\013class_cou" +
-      "nt\030\003 \001(\003\022\025\n\rstudent_count\030\004 \001(\003\022\024\n\014cours" +
-      "e_count\030\005 \001(\003\022\033\n\023teaching_task_count\030\006 \001" +
-      "(\003\022\020\n\010avg_rate\030\007 \001(\005\022\032\n\022done_student_cou" +
-      "nt\030\010 \001(\003\022 \n\030unfinished_student_count\030\t \001" +
-      "(\003\022\032\n\022warn_student_count\030\n \001(\003\022!\n\031not_st" +
-      "arted_student_count\030\013 \001(\003\022\026\n\016warn_thresh" +
-      "old\030\014 \001(\005\022\024\n\014generated_at\030\r \001(\t\"\345\001\n\026Prog" +
-      "ressExportClassRow\022\020\n\010class_id\030\001 \001(\003\022\022\n\n" +
-      "class_name\030\002 \001(\t\022\022\n\nmajor_name\030\003 \001(\t\022\025\n\r" +
-      "student_count\030\004 \001(\003\022\022\n\ndone_count\030\005 \001(\003\022" +
-      "\022\n\nwarn_count\030\006 \001(\003\022\014\n\004rate\030\007 \001(\005\022\033\n\023tea" +
-      "ching_task_count\030\010 \001(\003\022\031\n\021teaching_progr" +
-      "ess\030\t \001(\005\022\014\n\004rank\030\n \001(\005\"\342\001\n\030ProgressExpo" +
-      "rtStudentRow\022\022\n\nstudent_id\030\001 \001(\003\022\024\n\014stud" +
-      "ent_name\030\002 \001(\t\022\022\n\nclass_name\030\003 \001(\t\022\022\n\nma" +
-      "jor_name\030\004 \001(\t\022\024\n\014course_count\030\005 \001(\003\022\022\n\n" +
-      "done_count\030\006 \001(\003\022\014\n\004rate\030\007 \001(\005\022\016\n\006status" +
-      "\030\010 \001(\005\022\025\n\rlast_study_at\030\t \001(\t\022\025\n\rinactiv" +
-      "e_days\030\n \001(\005\"\211\002\n\027ProgressExportCourseRow" +
-      "\022\021\n\tcourse_id\030\001 \001(\003\022\023\n\013course_name\030\002 \001(\t" +
-      "\022\025\n\rlearner_count\030\003 \001(\003\022\022\n\ndone_count\030\004 " +
-      "\001(\003\022\022\n\nwarn_count\030\005 \001(\003\022\014\n\004rate\030\006 \001(\005\022\024\n" +
-      "\014avg_progress\030\007 \001(\005\022\026\n\016resource_count\030\010 " +
-      "\001(\005\022\023\n\013video_count\030\t \001(\005\022\030\n\020courseware_c" +
-      "ount\030\n \001(\005\022\034\n\024teaching_class_count\030\013 \001(\003" +
-      "\"\235\002\n\027ProgressExportLessonRow\022\021\n\tcourse_i" +
-      "d\030\001 \001(\003\022\023\n\013course_name\030\002 \001(\t\022\024\n\014chapter_" +
-      "name\030\003 \001(\t\022\023\n\013resource_id\030\004 \001(\003\022\025\n\rresou" +
-      "rce_name\030\005 \001(\t\022\025\n\rresource_type\030\006 \001(\005\022\025\n" +
-      "\rlearner_count\030\007 \001(\003\022\022\n\ndone_count\030\010 \001(\003" +
-      "\022\014\n\004rate\030\t \001(\005\022\024\n\014avg_progress\030\n \001(\005\022\024\n\014" +
-      "avg_duration\030\013 \001(\003\022\034\n\024avg_watched_durati" +
-      "on\030\014 \001(\003\"\304\002\n\036ProgressExportStudentLesson" +
-      "Row\022\022\n\nclass_name\030\001 \001(\t\022\022\n\nstudent_id\030\002 " +
-      "\001(\003\022\024\n\014student_name\030\003 \001(\t\022\023\n\013course_name" +
-      "\030\004 \001(\t\022\024\n\014chapter_name\030\005 \001(\t\022\023\n\013resource" +
-      "_id\030\006 \001(\003\022\025\n\rresource_name\030\007 \001(\t\022\025\n\rreso" +
-      "urce_type\030\010 \001(\005\022\020\n\010progress\030\t \001(\005\022\020\n\010dur" +
-      "ation\030\n \001(\003\022\030\n\020watched_duration\030\013 \001(\003\022\025\n" +
-      "\rplay_position\030\014 \001(\003\022\r\n\005state\030\r \001(\005\022\022\n\nu" +
-      "pdated_at\030\016 \001(\t\"\325\001\n\027ProgressExportSupply" +
-      "Row\022\021\n\tdimension\030\001 \001(\005\022\027\n\017dimension_labe" +
-      "l\030\002 \001(\t\022\023\n\013value_label\030\003 \001(\t\022\024\n\014course_c" +
-      "ount\030\004 \001(\003\022\026\n\016resource_count\030\005 \001(\005\022\023\n\013vi" +
-      "deo_count\030\006 \001(\005\022\030\n\020courseware_count\030\007 \001(" +
-      "\005\022\r\n\005hours\030\010 \001(\001\022\r\n\005value\030\t \001(\t\"\345\003\n\032Expo" +
-      "rtProgressStatResponse\022%\n\tbase_resp\030\001 \001(" +
-      "\0132\022.base.BaseResponse\0223\n\010overview\030\002 \001(\0132" +
-      "!.glory_api.ProgressExportOverview\0222\n\007cl" +
-      "asses\030\003 \003(\0132!.glory_api.ProgressExportCl" +
-      "assRow\0225\n\010students\030\004 \003(\0132#.glory_api.Pro" +
-      "gressExportStudentRow\0223\n\007courses\030\005 \003(\0132\"" +
-      ".glory_api.ProgressExportCourseRow\0223\n\007le" +
-      "ssons\030\006 \003(\0132\".glory_api.ProgressExportLe" +
-      "ssonRow\022B\n\017student_lessons\030\007 \003(\0132).glory" +
-      "_api.ProgressExportStudentLessonRow\022\034\n\024s" +
-      "tudent_lesson_total\030\010 \001(\003\0224\n\010supplies\030\t " +
-      "\003(\0132\".glory_api.ProgressExportSupplyRowB" +
-      "%\n!com.zhijiejiaoyu.glory_api.courseP\001b\006" +
-      "proto3"
+      "\014\n\004rate\030\006 \001(\005\022\022\n\nwarn_count\030\007 \001(\003\"\220\001\n\023Pr" +
+      "ogressStudentItem\022\022\n\nstudent_id\030\001 \001(\003\022\024\n" +
+      "\014student_name\030\002 \001(\t\022\022\n\ndone_count\030\003 \001(\003\022" +
+      "\024\n\014undone_count\030\004 \001(\003\022\023\n\013total_count\030\005 \001" +
+      "(\003\022\020\n\010progress\030\006 \001(\005\"\321\001\n\037ListProgressCla" +
+      "ssStudentRequest\022\'\n\014base_request\030\001 \001(\0132\021" +
+      ".base.BaseRequest\022\021\n\tdimension\030\002 \001(\005\022\022\n\n" +
+      "major_code\030\003 \001(\t\022\021\n\tcourse_id\030\004 \001(\003\022\020\n\010c" +
+      "lass_id\030\005 \001(\003\022\014\n\004name\030\006 \001(\t\022+\n\npaginatio" +
+      "n\030d \001(\0132\027.base.PaginationRequest\"\252\001\n Lis" +
+      "tProgressClassStudentResponse\022%\n\tbase_re" +
+      "sp\030\001 \001(\0132\022.base.BaseResponse\022-\n\007classes\030" +
+      "\002 \003(\0132\034.glory_api.ProgressClassItem\0220\n\010s" +
+      "tudents\030\003 \003(\0132\036.glory_api.ProgressStuden" +
+      "tItem\"d\n\031StudentCourseProgressItem\022\021\n\tco" +
+      "urse_id\030\001 \001(\003\022\023\n\013course_name\030\002 \001(\t\022\020\n\010pr" +
+      "ogress\030\003 \001(\005\022\r\n\005state\030\004 \001(\005\"\216\001\n\025StudentC" +
+      "ourseProgress\022\022\n\nstudent_id\030\001 \001(\003\022\024\n\014stu" +
+      "dent_name\030\002 \001(\t\022\024\n\014avg_progress\030\003 \001(\005\0225\n" +
+      "\007courses\030\004 \003(\0132$.glory_api.StudentCourse" +
+      "ProgressItem\"n\n\036ListClassCourseProgressR" +
+      "equest\022\'\n\014base_request\030\001 \001(\0132\021.base.Base" +
+      "Request\022\020\n\010class_id\030\002 \001(\003\022\021\n\tcourse_id\030\003" +
+      " \001(\003\"|\n\037ListClassCourseProgressResponse\022" +
+      "%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\0222" +
+      "\n\010students\030\002 \003(\0132 .glory_api.StudentCour" +
+      "seProgress\"\270\001\n\022LessonProgressItem\022\023\n\013res" +
+      "ource_id\030\001 \001(\003\022\025\n\rresource_name\030\002 \001(\t\022\025\n" +
+      "\rresource_type\030\003 \001(\005\022\020\n\010progress\030\004 \001(\005\022\020" +
+      "\n\010duration\030\005 \001(\003\022\030\n\020watched_duration\030\006 \001" +
+      "(\003\022\r\n\005state\030\007 \001(\005\022\022\n\nupdated_at\030\010 \001(\t\"q\n" +
+      "\025LessonChapterProgress\022\022\n\nchapter_id\030\001 \001" +
+      "(\003\022\024\n\014chapter_name\030\002 \001(\t\022.\n\007lessons\030\003 \003(" +
+      "\0132\035.glory_api.LessonProgressItem\"\204\001\n\024Cou" +
+      "rseLessonProgress\022\021\n\tcourse_id\030\001 \001(\003\022\023\n\013" +
+      "course_name\030\002 \001(\t\022\020\n\010progress\030\003 \001(\005\0222\n\010c" +
+      "hapters\030\004 \003(\0132 .glory_api.LessonChapterP" +
+      "rogress\"\204\001\n ListStudentLessonProgressReq" +
+      "uest\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseRe" +
+      "quest\022\022\n\nstudent_id\030\002 \001(\003\022\021\n\tcourse_id\030\003" +
+      " \001(\003\022\020\n\010class_id\030\004 \001(\003\"{\n!ListStudentLes" +
+      "sonProgressResponse\022%\n\tbase_resp\030\001 \001(\0132\022" +
+      ".base.BaseResponse\022/\n\006course\030\002 \001(\0132\037.glo" +
+      "ry_api.CourseLessonProgress\"k\n\031ExportPro" +
+      "gressStatRequest\022\'\n\014base_request\030\001 \001(\0132\021" +
+      ".base.BaseRequest\022\022\n\nmajor_code\030\002 \001(\t\022\021\n" +
+      "\tcourse_id\030\003 \001(\003\"\340\002\n\026ProgressExportOverv" +
+      "iew\022\022\n\nscope_name\030\001 \001(\t\022\026\n\016dimension_nam" +
+      "e\030\002 \001(\t\022\023\n\013class_count\030\003 \001(\003\022\025\n\rstudent_" +
+      "count\030\004 \001(\003\022\024\n\014course_count\030\005 \001(\003\022\033\n\023tea" +
+      "ching_task_count\030\006 \001(\003\022\020\n\010avg_rate\030\007 \001(\005" +
+      "\022\032\n\022done_student_count\030\010 \001(\003\022 \n\030unfinish" +
+      "ed_student_count\030\t \001(\003\022\032\n\022warn_student_c" +
+      "ount\030\n \001(\003\022!\n\031not_started_student_count\030" +
+      "\013 \001(\003\022\026\n\016warn_threshold\030\014 \001(\005\022\024\n\014generat" +
+      "ed_at\030\r \001(\t\"\345\001\n\026ProgressExportClassRow\022\020" +
+      "\n\010class_id\030\001 \001(\003\022\022\n\nclass_name\030\002 \001(\t\022\022\n\n" +
+      "major_name\030\003 \001(\t\022\025\n\rstudent_count\030\004 \001(\003\022" +
+      "\022\n\ndone_count\030\005 \001(\003\022\022\n\nwarn_count\030\006 \001(\003\022" +
+      "\014\n\004rate\030\007 \001(\005\022\033\n\023teaching_task_count\030\010 \001" +
+      "(\003\022\031\n\021teaching_progress\030\t \001(\005\022\014\n\004rank\030\n " +
+      "\001(\005\"\342\001\n\030ProgressExportStudentRow\022\022\n\nstud" +
+      "ent_id\030\001 \001(\003\022\024\n\014student_name\030\002 \001(\t\022\022\n\ncl" +
+      "ass_name\030\003 \001(\t\022\022\n\nmajor_name\030\004 \001(\t\022\024\n\014co" +
+      "urse_count\030\005 \001(\003\022\022\n\ndone_count\030\006 \001(\003\022\014\n\004" +
+      "rate\030\007 \001(\005\022\016\n\006status\030\010 \001(\005\022\025\n\rlast_study" +
+      "_at\030\t \001(\t\022\025\n\rinactive_days\030\n \001(\005\"\211\002\n\027Pro" +
+      "gressExportCourseRow\022\021\n\tcourse_id\030\001 \001(\003\022" +
+      "\023\n\013course_name\030\002 \001(\t\022\025\n\rlearner_count\030\003 " +
+      "\001(\003\022\022\n\ndone_count\030\004 \001(\003\022\022\n\nwarn_count\030\005 " +
+      "\001(\003\022\014\n\004rate\030\006 \001(\005\022\024\n\014avg_progress\030\007 \001(\005\022" +
+      "\026\n\016resource_count\030\010 \001(\005\022\023\n\013video_count\030\t" +
+      " \001(\005\022\030\n\020courseware_count\030\n \001(\005\022\034\n\024teachi" +
+      "ng_class_count\030\013 \001(\003\"\235\002\n\027ProgressExportL" +
+      "essonRow\022\021\n\tcourse_id\030\001 \001(\003\022\023\n\013course_na" +
+      "me\030\002 \001(\t\022\024\n\014chapter_name\030\003 \001(\t\022\023\n\013resour" +
+      "ce_id\030\004 \001(\003\022\025\n\rresource_name\030\005 \001(\t\022\025\n\rre" +
+      "source_type\030\006 \001(\005\022\025\n\rlearner_count\030\007 \001(\003" +
+      "\022\022\n\ndone_count\030\010 \001(\003\022\014\n\004rate\030\t \001(\005\022\024\n\014av" +
+      "g_progress\030\n \001(\005\022\024\n\014avg_duration\030\013 \001(\003\022\034" +
+      "\n\024avg_watched_duration\030\014 \001(\003\"\304\002\n\036Progres" +
+      "sExportStudentLessonRow\022\022\n\nclass_name\030\001 " +
+      "\001(\t\022\022\n\nstudent_id\030\002 \001(\003\022\024\n\014student_name\030" +
+      "\003 \001(\t\022\023\n\013course_name\030\004 \001(\t\022\024\n\014chapter_na" +
+      "me\030\005 \001(\t\022\023\n\013resource_id\030\006 \001(\003\022\025\n\rresourc" +
+      "e_name\030\007 \001(\t\022\025\n\rresource_type\030\010 \001(\005\022\020\n\010p" +
+      "rogress\030\t \001(\005\022\020\n\010duration\030\n \001(\003\022\030\n\020watch" +
+      "ed_duration\030\013 \001(\003\022\025\n\rplay_position\030\014 \001(\003" +
+      "\022\r\n\005state\030\r \001(\005\022\022\n\nupdated_at\030\016 \001(\t\"\325\001\n\027" +
+      "ProgressExportSupplyRow\022\021\n\tdimension\030\001 \001" +
+      "(\005\022\027\n\017dimension_label\030\002 \001(\t\022\023\n\013value_lab" +
+      "el\030\003 \001(\t\022\024\n\014course_count\030\004 \001(\003\022\026\n\016resour" +
+      "ce_count\030\005 \001(\005\022\023\n\013video_count\030\006 \001(\005\022\030\n\020c" +
+      "ourseware_count\030\007 \001(\005\022\r\n\005hours\030\010 \001(\001\022\r\n\005" +
+      "value\030\t \001(\t\"\345\003\n\032ExportProgressStatRespon" +
+      "se\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespons" +
+      "e\0223\n\010overview\030\002 \001(\0132!.glory_api.Progress" +
+      "ExportOverview\0222\n\007classes\030\003 \003(\0132!.glory_" +
+      "api.ProgressExportClassRow\0225\n\010students\030\004" +
+      " \003(\0132#.glory_api.ProgressExportStudentRo" +
+      "w\0223\n\007courses\030\005 \003(\0132\".glory_api.ProgressE" +
+      "xportCourseRow\0223\n\007lessons\030\006 \003(\0132\".glory_" +
+      "api.ProgressExportLessonRow\022B\n\017student_l" +
+      "essons\030\007 \003(\0132).glory_api.ProgressExportS" +
+      "tudentLessonRow\022\034\n\024student_lesson_total\030" +
+      "\010 \001(\003\0224\n\010supplies\030\t \003(\0132\".glory_api.Prog" +
+      "ressExportSupplyRowB%\n!com.zhijiejiaoyu." +
+      "glory_api.courseP\001b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -299,7 +299,7 @@ public final class ProgressStat {
     internal_static_glory_api_ProgressClassItem_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ProgressClassItem_descriptor,
-        new java.lang.String[] { "ClassId", "ClassName", "DoneCount", "UndoneCount", "TotalCount", "Rate", });
+        new java.lang.String[] { "ClassId", "ClassName", "DoneCount", "UndoneCount", "TotalCount", "Rate", "WarnCount", });
     internal_static_glory_api_ProgressStudentItem_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_glory_api_ProgressStudentItem_fieldAccessorTable = new

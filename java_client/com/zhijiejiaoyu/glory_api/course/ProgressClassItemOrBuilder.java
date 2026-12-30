@@ -64,4 +64,14 @@ public interface ProgressClassItemOrBuilder extends
    * @return The rate.
    */
   int getRate();
+
+  /**
+   * <pre>
+   * 预警人数（学生完成率 &lt; 预警阈值 30%；课程维度取该课程进度），用于 KPI「待关注学生」
+   * </pre>
+   *
+   * <code>int64 warn_count = 7;</code>
+   * @return The warnCount.
+   */
+  long getWarnCount();
 }

@@ -139,7 +139,7 @@ public interface ProgressExportOverviewOrBuilder extends
 
   /**
    * <pre>
-   * 预警阈值（%），当前固定 40
+   * 预警阈值（%），当前固定 30
    * </pre>
    *
    * <code>int32 warn_threshold = 12;</code>

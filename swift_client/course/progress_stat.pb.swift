@@ -128,6 +128,9 @@ nonisolated struct GloryApi_ProgressClassItem: Sendable {
   /// 完成率 0-100
   var rate: Int32 = 0
 
+  /// 预警人数（学生完成率 < 预警阈值 30%；课程维度取该课程进度），用于 KPI「待关注学生」
+  var warnCount: Int64 = 0
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
@@ -526,7 +529,7 @@ nonisolated struct GloryApi_ProgressExportOverview: Sendable {
   /// 未开始学生数（有课程但进度均为 0）
   var notStartedStudentCount: Int64 = 0
 
-  /// 预警阈值（%），当前固定 40
+  /// 预警阈值（%），当前固定 30
   var warnThreshold: Int32 = 0
 
   /// 导出时间
@@ -999,7 +1002,7 @@ nonisolated extension GloryApi_ProgressStatOverviewResponse: SwiftProtobuf.Messa
 
 nonisolated extension GloryApi_ProgressClassItem: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".ProgressClassItem"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}class_id\0\u{3}class_name\0\u{3}done_count\0\u{3}undone_count\0\u{3}total_count\0\u{1}rate\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}class_id\0\u{3}class_name\0\u{3}done_count\0\u{3}undone_count\0\u{3}total_count\0\u{1}rate\0\u{3}warn_count\0")
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
@@ -1013,6 +1016,7 @@ nonisolated extension GloryApi_ProgressClassItem: SwiftProtobuf.Message, SwiftPr
       case 4: try { try decoder.decodeSingularInt64Field(value: &self.undoneCount) }()
       case 5: try { try decoder.decodeSingularInt64Field(value: &self.totalCount) }()
       case 6: try { try decoder.decodeSingularInt32Field(value: &self.rate) }()
+      case 7: try { try decoder.decodeSingularInt64Field(value: &self.warnCount) }()
       default: break
       }
     }
@@ -1037,6 +1041,9 @@ nonisolated extension GloryApi_ProgressClassItem: SwiftProtobuf.Message, SwiftPr
     if self.rate != 0 {
       try visitor.visitSingularInt32Field(value: self.rate, fieldNumber: 6)
     }
+    if self.warnCount != 0 {
+      try visitor.visitSingularInt64Field(value: self.warnCount, fieldNumber: 7)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -1047,6 +1054,7 @@ nonisolated extension GloryApi_ProgressClassItem: SwiftProtobuf.Message, SwiftPr
     if lhs.undoneCount != rhs.undoneCount {return false}
     if lhs.totalCount != rhs.totalCount {return false}
     if lhs.rate != rhs.rate {return false}
+    if lhs.warnCount != rhs.warnCount {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

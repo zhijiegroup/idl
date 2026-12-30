@@ -77,6 +77,7 @@ const ProgressClassItem$json = {
     {'1': 'undone_count', '3': 4, '4': 1, '5': 3, '10': 'undoneCount'},
     {'1': 'total_count', '3': 5, '4': 1, '5': 3, '10': 'totalCount'},
     {'1': 'rate', '3': 6, '4': 1, '5': 5, '10': 'rate'},
+    {'1': 'warn_count', '3': 7, '4': 1, '5': 3, '10': 'warnCount'},
   ],
 };
 
@@ -85,7 +86,8 @@ final $typed_data.Uint8List progressClassItemDescriptor = $convert.base64Decode(
     'ChFQcm9ncmVzc0NsYXNzSXRlbRIZCghjbGFzc19pZBgBIAEoA1IHY2xhc3NJZBIdCgpjbGFzc1'
     '9uYW1lGAIgASgJUgljbGFzc05hbWUSHQoKZG9uZV9jb3VudBgDIAEoA1IJZG9uZUNvdW50EiEK'
     'DHVuZG9uZV9jb3VudBgEIAEoA1ILdW5kb25lQ291bnQSHwoLdG90YWxfY291bnQYBSABKANSCn'
-    'RvdGFsQ291bnQSEgoEcmF0ZRgGIAEoBVIEcmF0ZQ==');
+    'RvdGFsQ291bnQSEgoEcmF0ZRgGIAEoBVIEcmF0ZRIdCgp3YXJuX2NvdW50GAcgASgDUgl3YXJu'
+    'Q291bnQ=');
 
 @$core.Deprecated('Use progressStudentItemDescriptor instead')
 const ProgressStudentItem$json = {
