@@ -1,0 +1,132 @@
+syntax = "proto3";
+package glory_api;
+option java_package = "com.zhijiejiaoyu.glory_api.course";
+option java_multiple_files = true;
+
+import "base.proto";
+
+// ===================== 资源统计（平台后台 · 资源库管理 · 非模块化课程） =====================
+// 统计口径：course.course_module=2（非模块化课程）；章 = nm_course_charpter 顶级章节，小节 = 其子章节；
+// 资源 = nm_course_chapter_resource，按文件扩展名分类（mp4/mov=视频，ppt/pptx=PPT，pdf=PDF，其余=其它）。
+// 文件大小 / 视频时长 / PPT·PDF 页数来自 OSS 探测（每日定时任务 + 手动触发，结果缓存，快照供页面与导出读取）。
+
+// 统计任务状态
+message ResourceStatsStatus {
+  string status = 1;      // none 尚未统计 / running 统计中 / done 已完成 / failed 失败
+  int64 total = 2;        // 本轮需探测的对象总数（running 时有效）
+  int64 done = 3;         // 已完成对象数
+  string started_at = 4;  // 本轮开始时间（RFC3339）
+  string finished_at = 5; // 快照生成时间（RFC3339）
+  string message = 6;     // 失败原因 / 提示
+}
+
+// 语言维度（course.language 原始值）
+message ResourceStatsLanguage {
+  string code = 1;        // 语言代码（如 zh / thai）
+  string name = 2;        // 中文名称（如 中文 / 泰文），用于导出；页面展示由前端按 code 做多语言
+  int32 course_count = 3; // 课程数
+}
+
+// 总览指标行（按语言列 + 合计）
+message ResourceStatsMetric {
+  string key = 1;            // 指标键：course_count / chapter_count / section_count / resource_count / video_count / ppt_count / pdf_count / resource_size_gb / video_size_gb / video_duration_hours / ppt_size_gb / ppt_pages / pdf_size_gb / pdf_pages / avg_resources_per_course / avg_resource_size_gb / avg_video_duration_hours
+  string label = 2;          // 中文名称（导出用；页面展示由前端按 key 做多语言）
+  repeated double values = 3; // 与 languages 顺序一致
+  double total = 4;
+  string unit = 5;           // 单位键：course / chapter / section / item / gb / hour / page（导出用中文单位）
+  int32 decimals = 6;        // 展示小数位
+}
+
+// 课程汇总行 / 语言小计 / 合计共用数值
+message ResourceStatsNumbers {
+  int32 chapter_count = 1;          // 章节数
+  int32 section_count = 2;          // 小节数
+  int32 resource_count = 3;         // 资源数（含其它类型）
+  int32 video_count = 4;            // 视频数
+  int32 ppt_count = 5;              // PPT 数
+  int32 pdf_count = 6;              // PDF 数
+  double resource_size_mb = 7;      // 资源总大小（MB）
+  double video_size_mb = 8;         // 视频大小（MB）
+  double video_duration_hours = 9;  // 视频总时长（小时）
+  double ppt_size_mb = 10;          // PPT 大小（MB）
+  int32 ppt_pages = 11;             // PPT 总页数（未知不计）
+  double pdf_size_mb = 12;          // PDF 大小（MB）
+  int32 pdf_pages = 13;             // PDF 总页数（未知不计）
+}
+
+// 课程汇总行
+message ResourceStatsCourse {
+  string language = 1;              // 语言代码
+  int32 seq = 2;                    // 序号（全局连续）
+  int64 course_id = 3;
+  string course_name = 4;
+  ResourceStatsNumbers numbers = 5;
+  string video_duration_text = 6;   // 课程视频总时长 h:mm:ss（导出明细表用）
+}
+
+// 语言小计 / 合计
+message ResourceStatsSubtotal {
+  string language = 1;              // 语言代码；合计为空
+  string name = 2;                  // 中文名称（如「中文课程 76 门」/「93 门课程」）
+  int32 course_count = 3;
+  ResourceStatsNumbers numbers = 4;
+}
+
+// 资源明细行（导出「课程资源明细」Sheet 用）
+message ResourceStatsDetail {
+  int32 course_seq = 1;                 // 课程序号
+  string course_name = 2;
+  string language = 3;                  // 中文名称（中文 / 泰文）
+  string chapter_seq = 4;               // 章序号（字符串便于导出直接使用）
+  string chapter_name = 5;
+  string section_index = 6;             // 小节序号（如 1.1；无小节为空）
+  string section_name = 7;
+  string resource_type = 8;             // 视频 / PPT / PDF / 其它（导出直接使用）
+  string resource_name = 9;
+  double size_mb = 10;                  // 资源大小（MB）
+  string video_duration = 11;           // 视频时长 m:ss / h:mm:ss；非视频为 "-"
+  int32 ppt_pages = 12;                 // PPT 页数；-1 = 不适用或未知
+  int32 pdf_pages = 13;                 // PDF 页数；-1 = 不适用或未知
+}
+
+// 读取统计快照（页面）
+message GetResourceStatsRequest {
+  base.BaseRequest base_request = 1;
+}
+
+message GetResourceStatsResponse {
+  base.BaseResponse base_resp = 1;
+  ResourceStatsStatus status = 2;
+  repeated ResourceStatsLanguage languages = 3;
+  repeated ResourceStatsMetric overview = 4;
+  repeated ResourceStatsCourse courses = 5;
+  repeated ResourceStatsSubtotal subtotals = 6; // 按语言小计
+  ResourceStatsSubtotal grand_total = 7;
+}
+
+// 手动触发统计任务（每日定时任务之外；统计中重复触发返回当前进度）
+message StartResourceStatsTaskRequest {
+  base.BaseRequest base_request = 1;
+}
+
+message StartResourceStatsTaskResponse {
+  base.BaseResponse base_resp = 1;
+  ResourceStatsStatus status = 2;
+}
+
+// 导出数据（快照 + 全量资源明细，前端生成 Excel）
+message ExportResourceStatsRequest {
+  base.BaseRequest base_request = 1;
+}
+
+message ExportResourceStatsResponse {
+  base.BaseResponse base_resp = 1;
+  ResourceStatsStatus status = 2;
+  repeated ResourceStatsLanguage languages = 3;
+  repeated ResourceStatsMetric overview = 4;
+  repeated ResourceStatsCourse courses = 5;
+  repeated ResourceStatsSubtotal subtotals = 6;
+  ResourceStatsSubtotal grand_total = 7;
+  repeated ResourceStatsDetail details = 8;
+  int32 detail_total = 9;
+}
