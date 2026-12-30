@@ -37,6 +37,7 @@ message ProgressClassItem {
   int64 undone_count = 4; // 未完成人数
   int64 total_count = 5; // 总人数
   int32 rate = 6; // 完成率 0-100
+  int64 warn_count = 7; // 预警人数（学生完成率 < 预警阈值 30%；课程维度取该课程进度），用于 KPI「待关注学生」
 }
 
 // 学生行(展开班级时返回)
@@ -156,7 +157,7 @@ message ProgressExportOverview {
   int64 unfinished_student_count = 9; // 未完成全部课程学生数（页面「待关注学生」口径）
   int64 warn_student_count = 10; // 预警学生数（完成率 < 预警阈值）
   int64 not_started_student_count = 11; // 未开始学生数（有课程但进度均为 0）
-  int32 warn_threshold = 12; // 预警阈值（%），当前固定 40
+  int32 warn_threshold = 12; // 预警阈值（%），当前固定 30
   string generated_at = 13; // 导出时间
 }
 
