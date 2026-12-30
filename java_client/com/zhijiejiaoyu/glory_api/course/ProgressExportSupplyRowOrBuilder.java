@@ -39,7 +39,7 @@ public interface ProgressExportSupplyRowOrBuilder extends
 
   /**
    * <pre>
-   * 分组取值名称（按请求语言译文；专业无字典时为代码）
+   * 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
    * </pre>
    *
    * <code>string value_label = 3;</code>
@@ -48,7 +48,7 @@ public interface ProgressExportSupplyRowOrBuilder extends
   java.lang.String getValueLabel();
   /**
    * <pre>
-   * 分组取值名称（按请求语言译文；专业无字典时为代码）
+   * 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
    * </pre>
    *
    * <code>string value_label = 3;</code>
@@ -94,4 +94,24 @@ public interface ProgressExportSupplyRowOrBuilder extends
    * @return The hours.
    */
   double getHours();
+
+  /**
+   * <pre>
+   * 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+   * </pre>
+   *
+   * <code>string value = 9;</code>
+   * @return The value.
+   */
+  java.lang.String getValue();
+  /**
+   * <pre>
+   * 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+   * </pre>
+   *
+   * <code>string value = 9;</code>
+   * @return The bytes for value.
+   */
+  com.google.protobuf.ByteString
+      getValueBytes();
 }

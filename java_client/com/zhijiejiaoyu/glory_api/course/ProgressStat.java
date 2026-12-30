@@ -250,25 +250,26 @@ public final class ProgressStat {
       "urce_type\030\010 \001(\005\022\020\n\010progress\030\t \001(\005\022\020\n\010dur" +
       "ation\030\n \001(\003\022\030\n\020watched_duration\030\013 \001(\003\022\025\n" +
       "\rplay_position\030\014 \001(\003\022\r\n\005state\030\r \001(\005\022\022\n\nu" +
-      "pdated_at\030\016 \001(\t\"\306\001\n\027ProgressExportSupply" +
+      "pdated_at\030\016 \001(\t\"\325\001\n\027ProgressExportSupply" +
       "Row\022\021\n\tdimension\030\001 \001(\005\022\027\n\017dimension_labe" +
       "l\030\002 \001(\t\022\023\n\013value_label\030\003 \001(\t\022\024\n\014course_c" +
       "ount\030\004 \001(\003\022\026\n\016resource_count\030\005 \001(\005\022\023\n\013vi" +
       "deo_count\030\006 \001(\005\022\030\n\020courseware_count\030\007 \001(" +
-      "\005\022\r\n\005hours\030\010 \001(\001\"\345\003\n\032ExportProgressStatR" +
-      "esponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRe" +
-      "sponse\0223\n\010overview\030\002 \001(\0132!.glory_api.Pro" +
-      "gressExportOverview\0222\n\007classes\030\003 \003(\0132!.g" +
-      "lory_api.ProgressExportClassRow\0225\n\010stude" +
-      "nts\030\004 \003(\0132#.glory_api.ProgressExportStud" +
-      "entRow\0223\n\007courses\030\005 \003(\0132\".glory_api.Prog" +
-      "ressExportCourseRow\0223\n\007lessons\030\006 \003(\0132\".g" +
-      "lory_api.ProgressExportLessonRow\022B\n\017stud" +
-      "ent_lessons\030\007 \003(\0132).glory_api.ProgressEx" +
-      "portStudentLessonRow\022\034\n\024student_lesson_t" +
-      "otal\030\010 \001(\003\0224\n\010supplies\030\t \003(\0132\".glory_api" +
-      ".ProgressExportSupplyRowB%\n!com.zhijieji" +
-      "aoyu.glory_api.courseP\001b\006proto3"
+      "\005\022\r\n\005hours\030\010 \001(\001\022\r\n\005value\030\t \001(\t\"\345\003\n\032Expo" +
+      "rtProgressStatResponse\022%\n\tbase_resp\030\001 \001(" +
+      "\0132\022.base.BaseResponse\0223\n\010overview\030\002 \001(\0132" +
+      "!.glory_api.ProgressExportOverview\0222\n\007cl" +
+      "asses\030\003 \003(\0132!.glory_api.ProgressExportCl" +
+      "assRow\0225\n\010students\030\004 \003(\0132#.glory_api.Pro" +
+      "gressExportStudentRow\0223\n\007courses\030\005 \003(\0132\"" +
+      ".glory_api.ProgressExportCourseRow\0223\n\007le" +
+      "ssons\030\006 \003(\0132\".glory_api.ProgressExportLe" +
+      "ssonRow\022B\n\017student_lessons\030\007 \003(\0132).glory" +
+      "_api.ProgressExportStudentLessonRow\022\034\n\024s" +
+      "tudent_lesson_total\030\010 \001(\003\0224\n\010supplies\030\t " +
+      "\003(\0132\".glory_api.ProgressExportSupplyRowB" +
+      "%\n!com.zhijiejiaoyu.glory_api.courseP\001b\006" +
+      "proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -418,7 +419,7 @@ public final class ProgressStat {
     internal_static_glory_api_ProgressExportSupplyRow_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_ProgressExportSupplyRow_descriptor,
-        new java.lang.String[] { "Dimension", "DimensionLabel", "ValueLabel", "CourseCount", "ResourceCount", "VideoCount", "CoursewareCount", "Hours", });
+        new java.lang.String[] { "Dimension", "DimensionLabel", "ValueLabel", "CourseCount", "ResourceCount", "VideoCount", "CoursewareCount", "Hours", "Value", });
     internal_static_glory_api_ExportProgressStatResponse_descriptor =
       getDescriptor().getMessageTypes().get(24);
     internal_static_glory_api_ExportProgressStatResponse_fieldAccessorTable = new

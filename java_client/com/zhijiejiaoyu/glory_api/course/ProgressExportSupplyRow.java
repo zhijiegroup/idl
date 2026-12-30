@@ -22,6 +22,7 @@ private static final long serialVersionUID = 0L;
   private ProgressExportSupplyRow() {
     dimensionLabel = "";
     valueLabel = "";
+    value = "";
   }
 
   @java.lang.Override
@@ -94,6 +95,12 @@ private static final long serialVersionUID = 0L;
           case 65: {
 
             hours = input.readDouble();
+            break;
+          }
+          case 74: {
+            java.lang.String s = input.readStringRequireUtf8();
+
+            value = s;
             break;
           }
           default: {
@@ -193,7 +200,7 @@ private static final long serialVersionUID = 0L;
   private volatile java.lang.Object valueLabel ;
   /**
    * <pre>
-   * 分组取值名称（按请求语言译文；专业无字典时为代码）
+   * 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
    * </pre>
    *
    * <code>string value_label = 3;</code>
@@ -214,7 +221,7 @@ private static final long serialVersionUID = 0L;
   }
   /**
    * <pre>
-   * 分组取值名称（按请求语言译文；专业无字典时为代码）
+   * 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
    * </pre>
    *
    * <code>string value_label = 3;</code>
@@ -298,6 +305,52 @@ private static final long serialVersionUID = 0L;
     return hours ;
   }
 
+  public static final int VALUE_FIELD_NUMBER = 9;
+  private volatile java.lang.Object value ;
+  /**
+   * <pre>
+   * 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+   * </pre>
+   *
+   * <code>string value = 9;</code>
+   * @return The value.
+   */
+  @java.lang.Override
+  public java.lang.String getValue() {
+    java.lang.Object ref = value ;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      value = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+   * </pre>
+   *
+   * <code>string value = 9;</code>
+   * @return The bytes for value.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getValueBytes() {
+    java.lang.Object ref = value ;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      value = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -335,6 +388,9 @@ private static final long serialVersionUID = 0L;
     }
     if (hours != 0D) {
       output.writeDouble(8, hours );
+    }
+    if (!getValueBytes().isEmpty()) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 9, value );
     }
     unknownFields.writeTo(output);
   }
@@ -375,6 +431,9 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeDoubleSize(8, hours );
     }
+    if (!getValueBytes().isEmpty()) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(9, value );
+    }
     size += unknownFields.getSerializedSize();
     memoizedSize = size;
     return size;
@@ -407,6 +466,8 @@ private static final long serialVersionUID = 0L;
     if (java.lang.Double.doubleToLongBits(getHours())
         != java.lang.Double.doubleToLongBits(
             other.getHours())) return false;
+    if (!getValue()
+        .equals(other.getValue())) return false;
     if (!unknownFields.equals(other.unknownFields)) return false;
     return true;
   }
@@ -436,6 +497,8 @@ private static final long serialVersionUID = 0L;
     hash = (37 * hash) + HOURS_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
         java.lang.Double.doubleToLongBits(getHours()));
+    hash = (37 * hash) + VALUE_FIELD_NUMBER;
+    hash = (53 * hash) + getValue().hashCode();
     hash = (29 * hash) + unknownFields.hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -589,6 +652,8 @@ private static final long serialVersionUID = 0L;
 
       hours = 0D;
 
+      value = "";
+
       return this;
     }
 
@@ -623,6 +688,7 @@ private static final long serialVersionUID = 0L;
       result.videoCount = videoCount ;
       result.coursewareCount = coursewareCount ;
       result.hours = hours ;
+      result.value = value ;
       onBuilt();
       return result;
     }
@@ -696,6 +762,10 @@ private static final long serialVersionUID = 0L;
       }
       if (other.getHours() != 0D) {
         setHours(other.getHours());
+      }
+      if (!other.getValue().isEmpty()) {
+        value = other.value ;
+        onChanged();
       }
       this.mergeUnknownFields(other.unknownFields);
       onChanged();
@@ -868,7 +938,7 @@ private static final long serialVersionUID = 0L;
     private java.lang.Object valueLabel = "";
     /**
      * <pre>
-     * 分组取值名称（按请求语言译文；专业无字典时为代码）
+     * 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
      * </pre>
      *
      * <code>string value_label = 3;</code>
@@ -888,7 +958,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 分组取值名称（按请求语言译文；专业无字典时为代码）
+     * 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
      * </pre>
      *
      * <code>string value_label = 3;</code>
@@ -909,7 +979,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 分组取值名称（按请求语言译文；专业无字典时为代码）
+     * 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
      * </pre>
      *
      * <code>string value_label = 3;</code>
@@ -928,7 +998,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 分组取值名称（按请求语言译文；专业无字典时为代码）
+     * 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
      * </pre>
      *
      * <code>string value_label = 3;</code>
@@ -942,7 +1012,7 @@ private static final long serialVersionUID = 0L;
     }
     /**
      * <pre>
-     * 分组取值名称（按请求语言译文；专业无字典时为代码）
+     * 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
      * </pre>
      *
      * <code>string value_label = 3;</code>
@@ -1136,6 +1206,102 @@ private static final long serialVersionUID = 0L;
     public Builder clearHours() {
       
       hours = 0D;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object value = "";
+    /**
+     * <pre>
+     * 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+     * </pre>
+     *
+     * <code>string value = 9;</code>
+     * @return The value.
+     */
+    public java.lang.String getValue() {
+      java.lang.Object ref = value ;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        value = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+     * </pre>
+     *
+     * <code>string value = 9;</code>
+     * @return The bytes for value.
+     */
+    public com.google.protobuf.ByteString
+        getValueBytes() {
+      java.lang.Object ref = value ;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        value = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+     * </pre>
+     *
+     * <code>string value = 9;</code>
+     * @param value The value to set.
+     * @return This builder for chaining.
+     */
+    public Builder setValue(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      value = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+     * </pre>
+     *
+     * <code>string value = 9;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearValue() {
+      
+      value = getDefaultInstance().getValue();
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+     * </pre>
+     *
+     * <code>string value = 9;</code>
+     * @param value The bytes for value to set.
+     * @return This builder for chaining.
+     */
+    public Builder setValueBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+      
+      value = value;
       onChanged();
       return this;
     }

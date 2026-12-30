@@ -334,7 +334,7 @@ export interface ProgressExportSupplyRow {
   dimension?: number;
   /** 维度名称（按请求语言译文） */
   dimension_label?: string;
-  /** 分组取值名称（按请求语言译文；专业无字典时为代码） */
+  /** 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射） */
   value_label?: string;
   course_count?: string;
   /** 资源总数 */
@@ -343,6 +343,8 @@ export interface ProgressExportSupplyRow {
   courseware_count?: number;
   /** 学时合计（知识学时 + 技能学时） */
   hours?: number;
+  /** 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值） */
+  value?: string;
 }
 
 export interface ExportProgressStatResponse {

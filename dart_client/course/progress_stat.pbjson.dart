@@ -512,6 +512,7 @@ const ProgressExportSupplyRow$json = {
     {'1': 'video_count', '3': 6, '4': 1, '5': 5, '10': 'videoCount'},
     {'1': 'courseware_count', '3': 7, '4': 1, '5': 5, '10': 'coursewareCount'},
     {'1': 'hours', '3': 8, '4': 1, '5': 1, '10': 'hours'},
+    {'1': 'value', '3': 9, '4': 1, '5': 9, '10': 'value'},
   ],
 };
 
@@ -522,7 +523,7 @@ final $typed_data.Uint8List progressExportSupplyRowDescriptor = $convert.base64D
     'GAMgASgJUgp2YWx1ZUxhYmVsEiEKDGNvdXJzZV9jb3VudBgEIAEoA1ILY291cnNlQ291bnQSJQ'
     'oOcmVzb3VyY2VfY291bnQYBSABKAVSDXJlc291cmNlQ291bnQSHwoLdmlkZW9fY291bnQYBiAB'
     'KAVSCnZpZGVvQ291bnQSKQoQY291cnNld2FyZV9jb3VudBgHIAEoBVIPY291cnNld2FyZUNvdW'
-    '50EhQKBWhvdXJzGAggASgBUgVob3Vycw==');
+    '50EhQKBWhvdXJzGAggASgBUgVob3VycxIUCgV2YWx1ZRgJIAEoCVIFdmFsdWU=');
 
 @$core.Deprecated('Use exportProgressStatResponseDescriptor instead')
 const ExportProgressStatResponse$json = {

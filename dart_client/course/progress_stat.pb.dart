@@ -2836,6 +2836,7 @@ class ProgressExportSupplyRow extends $pb.GeneratedMessage {
     $core.int? videoCount,
     $core.int? coursewareCount,
     $core.double? hours,
+    $core.String? value,
   }) {
     final $result = create();
     if (dimension != null) {
@@ -2862,6 +2863,9 @@ class ProgressExportSupplyRow extends $pb.GeneratedMessage {
     if (hours != null) {
       $result.hours = hours;
     }
+    if (value != null) {
+      $result.value = value;
+    }
     return $result;
   }
   ProgressExportSupplyRow._() : super();
@@ -2877,6 +2881,7 @@ class ProgressExportSupplyRow extends $pb.GeneratedMessage {
     ..a<$core.int>(6, _omitFieldNames ? '' : 'videoCount', $pb.PbFieldType.O3)
     ..a<$core.int>(7, _omitFieldNames ? '' : 'coursewareCount', $pb.PbFieldType.O3)
     ..a<$core.double>(8, _omitFieldNames ? '' : 'hours', $pb.PbFieldType.OD)
+    ..aOS(9, _omitFieldNames ? '' : 'value')
     ..hasRequiredFields = false
   ;
 
@@ -2972,6 +2977,15 @@ class ProgressExportSupplyRow extends $pb.GeneratedMessage {
   $core.bool hasHours() => $_has(7);
   @$pb.TagNumber(8)
   void clearHours() => clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.String get value => $_getSZ(8);
+  @$pb.TagNumber(9)
+  set value($core.String v) { $_setString(8, v); }
+  @$pb.TagNumber(9)
+  $core.bool hasValue() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearValue() => clearField(9);
 }
 
 class ExportProgressStatResponse extends $pb.GeneratedMessage {

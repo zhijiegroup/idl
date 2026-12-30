@@ -755,7 +755,7 @@ nonisolated struct GloryApi_ProgressExportSupplyRow: Sendable {
   /// 维度名称（按请求语言译文）
   var dimensionLabel: String = String()
 
-  /// 分组取值名称（按请求语言译文；专业无字典时为代码）
+  /// 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
   var valueLabel: String = String()
 
   var courseCount: Int64 = 0
@@ -769,6 +769,9 @@ nonisolated struct GloryApi_ProgressExportSupplyRow: Sendable {
 
   /// 学时合计（知识学时 + 技能学时）
   var hours: Double = 0
+
+  /// 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
+  var value: String = String()
 
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -2169,7 +2172,7 @@ nonisolated extension GloryApi_ProgressExportStudentLessonRow: SwiftProtobuf.Mes
 
 nonisolated extension GloryApi_ProgressExportSupplyRow: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".ProgressExportSupplyRow"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}dimension\0\u{3}dimension_label\0\u{3}value_label\0\u{3}course_count\0\u{3}resource_count\0\u{3}video_count\0\u{3}courseware_count\0\u{1}hours\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}dimension\0\u{3}dimension_label\0\u{3}value_label\0\u{3}course_count\0\u{3}resource_count\0\u{3}video_count\0\u{3}courseware_count\0\u{1}hours\0\u{1}value\0")
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
@@ -2185,6 +2188,7 @@ nonisolated extension GloryApi_ProgressExportSupplyRow: SwiftProtobuf.Message, S
       case 6: try { try decoder.decodeSingularInt32Field(value: &self.videoCount) }()
       case 7: try { try decoder.decodeSingularInt32Field(value: &self.coursewareCount) }()
       case 8: try { try decoder.decodeSingularDoubleField(value: &self.hours) }()
+      case 9: try { try decoder.decodeSingularStringField(value: &self.value) }()
       default: break
       }
     }
@@ -2215,6 +2219,9 @@ nonisolated extension GloryApi_ProgressExportSupplyRow: SwiftProtobuf.Message, S
     if self.hours.bitPattern != 0 {
       try visitor.visitSingularDoubleField(value: self.hours, fieldNumber: 8)
     }
+    if !self.value.isEmpty {
+      try visitor.visitSingularStringField(value: self.value, fieldNumber: 9)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -2227,6 +2234,7 @@ nonisolated extension GloryApi_ProgressExportSupplyRow: SwiftProtobuf.Message, S
     if lhs.videoCount != rhs.videoCount {return false}
     if lhs.coursewareCount != rhs.coursewareCount {return false}
     if lhs.hours != rhs.hours {return false}
+    if lhs.value != rhs.value {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }
