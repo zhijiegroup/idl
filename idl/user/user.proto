@@ -41,6 +41,7 @@ message User {
   bool is_enter_tenant = 15; // 是否在管控状态
   bool weak_password = 16; // 密码较弱，建议修改密码
   bool need_change_password = 17; // 首次登录，请修改密码
+  string province = 19; // 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
 }
 
 message UserFollow {
