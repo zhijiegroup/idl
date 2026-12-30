@@ -133,3 +133,130 @@ message ListStudentLessonProgressResponse {
   base.BaseResponse base_resp = 1;
   CourseLessonProgress course = 2;
 }
+
+// ===================== 学情分析数据导出（多 Sheet 聚合，前端生成 Excel） =====================
+
+// 导出请求：范围 = 当前登录用户统计范围（教师所辖班级 / 管理员全校），可按专业与课程筛选
+message ExportProgressStatRequest {
+  base.BaseRequest base_request = 1;
+  string major_code = 2; // 专业筛选（空 = 全部专业）
+  int64 course_id = 3; // 课程筛选（0 = 全部课程；非 0 时按该课程维度导出）
+}
+
+// Sheet 1 概览
+message ProgressExportOverview {
+  string scope_name = 1; // 统计范围名称（专业名称 / 全部班级）
+  string dimension_name = 2; // 统计维度名称（按专业 / 课程名称）
+  int64 class_count = 3; // 覆盖班级数
+  int64 student_count = 4; // 在读学生数（按人去重）
+  int64 course_count = 5; // 有学习记录的课程数
+  int64 teaching_task_count = 6; // 授课任务数（范围内班级）
+  int32 avg_rate = 7; // 平均完成率 0-100（Σ班级已完成人数 / Σ班级人数，与页面 KPI 同口径）
+  int64 done_student_count = 8; // 已完成全部课程学生数
+  int64 unfinished_student_count = 9; // 未完成全部课程学生数（页面「待关注学生」口径）
+  int64 warn_student_count = 10; // 预警学生数（完成率 < 预警阈值）
+  int64 not_started_student_count = 11; // 未开始学生数（有课程但进度均为 0）
+  int32 warn_threshold = 12; // 预警阈值（%），当前固定 40
+  string generated_at = 13; // 导出时间
+}
+
+// Sheet 2 班级汇总
+message ProgressExportClassRow {
+  int64 class_id = 1;
+  string class_name = 2;
+  string major_name = 3;
+  int64 student_count = 4; // 在册学生数
+  int64 done_count = 5; // 已完成全部课程学生数
+  int64 warn_count = 6; // 预警学生数（完成率 < 阈值）
+  int32 rate = 7; // 完成率 0-100
+  int64 teaching_task_count = 8; // 授课任务数
+  int32 teaching_progress = 9; // 平均授课进度 0-100
+  int32 rank = 10; // 完成率排名
+}
+
+// Sheet 3 学生汇总
+message ProgressExportStudentRow {
+  int64 student_id = 1;
+  string student_name = 2;
+  string class_name = 3;
+  string major_name = 4;
+  int64 course_count = 5; // 已加入课程数（课程维度下为 1）
+  int64 done_count = 6; // 已完成课程数
+  int32 rate = 7; // 完成率 0-100（课程维度 = 该课程进度）
+  int32 status = 8; // 状态分层：1 优秀(≥80)；2 学习中；3 预警(<阈值)
+  string last_study_at = 9; // 最后学习时间（逐节进度最近更新时间；无记录为空）
+  int32 inactive_days = 10; // 距最后学习天数（无记录为 -1）
+}
+
+// Sheet 4 课程汇总
+message ProgressExportCourseRow {
+  int64 course_id = 1; // 平台课程为正数；老师分配的自建方案为负数（-scheme_id）
+  string course_name = 2;
+  int64 learner_count = 3; // 学习人数
+  int64 done_count = 4; // 完成人数
+  int64 warn_count = 5; // 预警人数（进度 < 阈值）
+  int32 rate = 6; // 完成率 0-100
+  int32 avg_progress = 7; // 平均进度 0-100
+  int32 resource_count = 8; // 资源总数（仅平台课程）
+  int32 video_count = 9; // 视频数
+  int32 courseware_count = 10; // 课件数
+  int64 teaching_class_count = 11; // 授课班级数
+}
+
+// Sheet 5 课节明细 / 卡点
+message ProgressExportLessonRow {
+  int64 course_id = 1;
+  string course_name = 2;
+  string chapter_name = 3;
+  int64 resource_id = 4;
+  string resource_name = 5;
+  int32 resource_type = 6; // 资源类型：1 视频；2 课件；3 习题；4 教案
+  int64 learner_count = 7; // 学习人数（有逐节记录）
+  int64 done_count = 8; // 完成人数
+  int32 rate = 9; // 完成率 0-100
+  int32 avg_progress = 10; // 平均进度 0-100
+  int64 avg_duration = 11; // 平均资源时长（毫秒）
+  int64 avg_watched_duration = 12; // 平均已观看时长（毫秒）
+}
+
+// Sheet 6 学生-课程-课节明细
+message ProgressExportStudentLessonRow {
+  string class_name = 1;
+  int64 student_id = 2;
+  string student_name = 3;
+  string course_name = 4;
+  string chapter_name = 5;
+  int64 resource_id = 6;
+  string resource_name = 7;
+  int32 resource_type = 8; // 资源类型
+  int32 progress = 9; // 进度 0-100
+  int64 duration = 10; // 资源时长（毫秒）
+  int64 watched_duration = 11; // 已观看时长（毫秒）
+  int64 play_position = 12; // 最近播放位置（毫秒）
+  int32 state = 13; // 状态：1 进行中；2 已完成
+  string updated_at = 14; // 最后学习时间
+}
+
+// Sheet 7 资源供给汇总行（按维度分组）
+message ProgressExportSupplyRow {
+  int32 dimension = 1; // 分组维度：1 专业；2 课程层次；3 课程属性；4 课程模块类型；5 推荐星级
+  string dimension_label = 2; // 维度名称（按请求语言译文）
+  string value_label = 3; // 分组取值名称（按请求语言译文；专业无字典时为代码）
+  int64 course_count = 4;
+  int32 resource_count = 5; // 资源总数
+  int32 video_count = 6;
+  int32 courseware_count = 7;
+  double hours = 8; // 学时合计（知识学时 + 技能学时）
+}
+
+message ExportProgressStatResponse {
+  base.BaseResponse base_resp = 1;
+  ProgressExportOverview overview = 2;
+  repeated ProgressExportClassRow classes = 3;
+  repeated ProgressExportStudentRow students = 4;
+  repeated ProgressExportCourseRow courses = 5;
+  repeated ProgressExportLessonRow lessons = 6;
+  repeated ProgressExportStudentLessonRow student_lessons = 7; // 学生-课程-课节明细，最多 20000 行
+  int64 student_lesson_total = 8; // 明细总行数（大于已返回行数表示已截断）
+  repeated ProgressExportSupplyRow supplies = 9;
+}
