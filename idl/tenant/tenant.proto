@@ -17,6 +17,7 @@ message Tenant {
   int32 course_total_count = 12;
   repeated string courses = 13;
   string expiry_date = 14; // 学校账户有效期截止时间
+  string province = 15; // 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
 }
 
 message CreateTenantRequest {
