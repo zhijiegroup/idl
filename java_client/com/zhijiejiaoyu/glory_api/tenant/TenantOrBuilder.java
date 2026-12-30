@@ -204,4 +204,24 @@ public interface TenantOrBuilder extends
    */
   com.google.protobuf.ByteString
       getExpiryDateBytes();
+
+  /**
+   * <pre>
+   * 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+   * </pre>
+   *
+   * <code>string province = 15;</code>
+   * @return The province.
+   */
+  java.lang.String getProvince();
+  /**
+   * <pre>
+   * 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+   * </pre>
+   *
+   * <code>string province = 15;</code>
+   * @return The bytes for province.
+   */
+  com.google.protobuf.ByteString
+      getProvinceBytes();
 }

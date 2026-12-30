@@ -54,6 +54,9 @@ nonisolated struct GloryApi_Tenant: Sendable {
   /// 学校账户有效期截止时间
   var expiryDate: String = String()
 
+  /// 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+  var province: String = String()
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
@@ -744,7 +747,7 @@ fileprivate nonisolated let _protobuf_package = "glory_api"
 
 nonisolated extension GloryApi_Tenant: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".Tenant"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}tenant_id\0\u{3}tenant_name\0\u{3}tenant_logo_url\0\u{3}tenant_overview\0\u{4}\u{4}admin_name\0\u{3}admin_phone\0\u{3}business_system\0\u{1}platform\0\u{3}course_total_count\0\u{1}courses\0\u{3}expiry_date\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{3}tenant_id\0\u{3}tenant_name\0\u{3}tenant_logo_url\0\u{3}tenant_overview\0\u{4}\u{4}admin_name\0\u{3}admin_phone\0\u{3}business_system\0\u{1}platform\0\u{3}course_total_count\0\u{1}courses\0\u{3}expiry_date\0\u{1}province\0")
 
   mutating func decodeMessage<D: SwiftProtobuf.Decoder>(decoder: inout D) throws {
     while let fieldNumber = try decoder.nextFieldNumber() {
@@ -763,6 +766,7 @@ nonisolated extension GloryApi_Tenant: SwiftProtobuf.Message, SwiftProtobuf._Mes
       case 12: try { try decoder.decodeSingularInt32Field(value: &self.courseTotalCount) }()
       case 13: try { try decoder.decodeRepeatedStringField(value: &self.courses) }()
       case 14: try { try decoder.decodeSingularStringField(value: &self.expiryDate) }()
+      case 15: try { try decoder.decodeSingularStringField(value: &self.province) }()
       default: break
       }
     }
@@ -802,6 +806,9 @@ nonisolated extension GloryApi_Tenant: SwiftProtobuf.Message, SwiftProtobuf._Mes
     if !self.expiryDate.isEmpty {
       try visitor.visitSingularStringField(value: self.expiryDate, fieldNumber: 14)
     }
+    if !self.province.isEmpty {
+      try visitor.visitSingularStringField(value: self.province, fieldNumber: 15)
+    }
     try unknownFields.traverse(visitor: &visitor)
   }
 
@@ -817,6 +824,7 @@ nonisolated extension GloryApi_Tenant: SwiftProtobuf.Message, SwiftProtobuf._Mes
     if lhs.courseTotalCount != rhs.courseTotalCount {return false}
     if lhs.courses != rhs.courses {return false}
     if lhs.expiryDate != rhs.expiryDate {return false}
+    if lhs.province != rhs.province {return false}
     if lhs.unknownFields != rhs.unknownFields {return false}
     return true
   }

@@ -28,6 +28,7 @@ const Tenant$json = {
     {'1': 'course_total_count', '3': 12, '4': 1, '5': 5, '10': 'courseTotalCount'},
     {'1': 'courses', '3': 13, '4': 3, '5': 9, '10': 'courses'},
     {'1': 'expiry_date', '3': 14, '4': 1, '5': 9, '10': 'expiryDate'},
+    {'1': 'province', '3': 15, '4': 1, '5': 9, '10': 'province'},
   ],
 };
 
@@ -40,7 +41,7 @@ final $typed_data.Uint8List tenantDescriptor = $convert.base64Decode(
     'aW5lc3Nfc3lzdGVtGAogAygJUg5idXNpbmVzc1N5c3RlbRIaCghwbGF0Zm9ybRgLIAEoCVIIcG'
     'xhdGZvcm0SLAoSY291cnNlX3RvdGFsX2NvdW50GAwgASgFUhBjb3Vyc2VUb3RhbENvdW50EhgK'
     'B2NvdXJzZXMYDSADKAlSB2NvdXJzZXMSHwoLZXhwaXJ5X2RhdGUYDiABKAlSCmV4cGlyeURhdG'
-    'U=');
+    'USGgoIcHJvdmluY2UYDyABKAlSCHByb3ZpbmNl');
 
 @$core.Deprecated('Use createTenantRequestDescriptor instead')
 const CreateTenantRequest$json = {

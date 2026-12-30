@@ -26,6 +26,7 @@ private static final long serialVersionUID = 0L;
     tenantDept = java.util.Collections.emptyList();
     roles = java.util.Collections.emptyList();
     pages = java.util.Collections.emptyList();
+    province = "";
   }
 
   @java.lang.Override
@@ -168,6 +169,12 @@ private static final long serialVersionUID = 0L;
           case 144: {
 
             tenantId = input.readInt64();
+            break;
+          }
+          case 154: {
+            java.lang.String s = input.readStringRequireUtf8();
+
+            province = s;
             break;
           }
           case 970: {
@@ -754,6 +761,52 @@ private static final long serialVersionUID = 0L;
     return needChangePassword ;
   }
 
+  public static final int PROVINCE_FIELD_NUMBER = 19;
+  private volatile java.lang.Object province ;
+  /**
+   * <pre>
+   * 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+   * </pre>
+   *
+   * <code>string province = 19;</code>
+   * @return The province.
+   */
+  @java.lang.Override
+  public java.lang.String getProvince() {
+    java.lang.Object ref = province ;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      province = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+   * </pre>
+   *
+   * <code>string province = 19;</code>
+   * @return The bytes for province.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getProvinceBytes() {
+    java.lang.Object ref = province ;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      province = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -818,6 +871,9 @@ private static final long serialVersionUID = 0L;
     }
     if (tenantId != 0L) {
       output.writeInt64(18, tenantId );
+    }
+    if (!getProvinceBytes().isEmpty()) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 19, province );
     }
     for (int i = 0; i < roles .size(); i++) {
       output.writeMessage(121, roles .get(i));
@@ -893,6 +949,9 @@ private static final long serialVersionUID = 0L;
       size += com.google.protobuf.CodedOutputStream
         .computeInt64Size(18, tenantId );
     }
+    if (!getProvinceBytes().isEmpty()) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(19, province );
+    }
     for (int i = 0; i < roles .size(); i++) {
       size += com.google.protobuf.CodedOutputStream
         .computeMessageSize(121, roles .get(i));
@@ -951,6 +1010,8 @@ private static final long serialVersionUID = 0L;
         != other.getWeakPassword()) return false;
     if (getNeedChangePassword()
         != other.getNeedChangePassword()) return false;
+    if (!getProvince()
+        .equals(other.getProvince())) return false;
     if (!unknownFields.equals(other.unknownFields)) return false;
     return true;
   }
@@ -1015,6 +1076,8 @@ private static final long serialVersionUID = 0L;
     hash = (37 * hash) + NEED_CHANGE_PASSWORD_FIELD_NUMBER;
     hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(
         getNeedChangePassword());
+    hash = (37 * hash) + PROVINCE_FIELD_NUMBER;
+    hash = (53 * hash) + getProvince().hashCode();
     hash = (29 * hash) + unknownFields.hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -1208,6 +1271,8 @@ private static final long serialVersionUID = 0L;
 
       needChangePassword = false;
 
+      province = "";
+
       return this;
     }
 
@@ -1289,6 +1354,7 @@ private static final long serialVersionUID = 0L;
       result.isEnterTenant = isEnterTenant ;
       result.weakPassword = weakPassword ;
       result.needChangePassword = needChangePassword ;
+      result.province = province ;
       onBuilt();
       return result;
     }
@@ -1488,6 +1554,10 @@ private static final long serialVersionUID = 0L;
       }
       if (other.getNeedChangePassword() != false) {
         setNeedChangePassword(other.getNeedChangePassword());
+      }
+      if (!other.getProvince().isEmpty()) {
+        province = other.province ;
+        onChanged();
       }
       this.mergeUnknownFields(other.unknownFields);
       onChanged();
@@ -3395,6 +3465,102 @@ private static final long serialVersionUID = 0L;
     public Builder clearNeedChangePassword() {
       
       needChangePassword = false;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object province = "";
+    /**
+     * <pre>
+     * 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+     * </pre>
+     *
+     * <code>string province = 19;</code>
+     * @return The province.
+     */
+    public java.lang.String getProvince() {
+      java.lang.Object ref = province ;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        province = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+     * </pre>
+     *
+     * <code>string province = 19;</code>
+     * @return The bytes for province.
+     */
+    public com.google.protobuf.ByteString
+        getProvinceBytes() {
+      java.lang.Object ref = province ;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        province = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+     * </pre>
+     *
+     * <code>string province = 19;</code>
+     * @param value The province to set.
+     * @return This builder for chaining.
+     */
+    public Builder setProvince(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      province = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+     * </pre>
+     *
+     * <code>string province = 19;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearProvince() {
+      
+      province = getDefaultInstance().getProvince();
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+     * </pre>
+     *
+     * <code>string province = 19;</code>
+     * @param value The bytes for province to set.
+     * @return This builder for chaining.
+     */
+    public Builder setProvinceBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+      
+      province = value;
       onChanged();
       return this;
     }

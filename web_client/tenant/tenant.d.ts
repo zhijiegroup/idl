@@ -24,6 +24,8 @@ export interface Tenant {
   courses?: Array<string>;
   /** 学校账户有效期截止时间 */
   expiry_date?: string;
+  /** 学校所在省（省级行政区划国标码，如 370000；为空表示未设置） */
+  province?: string;
 }
 
 export interface CreateTenantRequest {

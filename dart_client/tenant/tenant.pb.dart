@@ -29,6 +29,7 @@ class Tenant extends $pb.GeneratedMessage {
     $core.int? courseTotalCount,
     $core.Iterable<$core.String>? courses,
     $core.String? expiryDate,
+    $core.String? province,
   }) {
     final $result = create();
     if (tenantId != null) {
@@ -64,6 +65,9 @@ class Tenant extends $pb.GeneratedMessage {
     if (expiryDate != null) {
       $result.expiryDate = expiryDate;
     }
+    if (province != null) {
+      $result.province = province;
+    }
     return $result;
   }
   Tenant._() : super();
@@ -82,6 +86,7 @@ class Tenant extends $pb.GeneratedMessage {
     ..a<$core.int>(12, _omitFieldNames ? '' : 'courseTotalCount', $pb.PbFieldType.O3)
     ..pPS(13, _omitFieldNames ? '' : 'courses')
     ..aOS(14, _omitFieldNames ? '' : 'expiryDate')
+    ..aOS(15, _omitFieldNames ? '' : 'province')
     ..hasRequiredFields = false
   ;
 
@@ -192,6 +197,15 @@ class Tenant extends $pb.GeneratedMessage {
   $core.bool hasExpiryDate() => $_has(10);
   @$pb.TagNumber(14)
   void clearExpiryDate() => clearField(14);
+
+  @$pb.TagNumber(15)
+  $core.String get province => $_getSZ(11);
+  @$pb.TagNumber(15)
+  set province($core.String v) { $_setString(11, v); }
+  @$pb.TagNumber(15)
+  $core.bool hasProvince() => $_has(11);
+  @$pb.TagNumber(15)
+  void clearProvince() => clearField(15);
 }
 
 class CreateTenantRequest extends $pb.GeneratedMessage {

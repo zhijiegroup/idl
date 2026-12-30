@@ -44,6 +44,8 @@ export interface User {
   weak_password?: boolean;
   /** 首次登录，请修改密码 */
   need_change_password?: boolean;
+  /** 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空 */
+  province?: string;
 }
 
 export interface UserFollow {

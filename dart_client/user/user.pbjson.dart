@@ -58,6 +58,7 @@ const User$json = {
     {'1': 'is_enter_tenant', '3': 15, '4': 1, '5': 8, '10': 'isEnterTenant'},
     {'1': 'weak_password', '3': 16, '4': 1, '5': 8, '10': 'weakPassword'},
     {'1': 'need_change_password', '3': 17, '4': 1, '5': 8, '10': 'needChangePassword'},
+    {'1': 'province', '3': 19, '4': 1, '5': 9, '10': 'province'},
   ],
 };
 
@@ -74,7 +75,8 @@ final $typed_data.Uint8List userDescriptor = $convert.base64Decode(
     'LlJvbGVSBXJvbGVzEi8KBXBhZ2VzGA0gAygLMhkuZ2xvcnlfYXBpLlBhZ2VQZXJtaXNzaW9uUg'
     'VwYWdlcxIZCghpc19hZG1pbhgOIAEoCFIHaXNBZG1pbhImCg9pc19lbnRlcl90ZW5hbnQYDyAB'
     'KAhSDWlzRW50ZXJUZW5hbnQSIwoNd2Vha19wYXNzd29yZBgQIAEoCFIMd2Vha1Bhc3N3b3JkEj'
-    'AKFG5lZWRfY2hhbmdlX3Bhc3N3b3JkGBEgASgIUhJuZWVkQ2hhbmdlUGFzc3dvcmQ=');
+    'AKFG5lZWRfY2hhbmdlX3Bhc3N3b3JkGBEgASgIUhJuZWVkQ2hhbmdlUGFzc3dvcmQSGgoIcHJv'
+    'dmluY2UYEyABKAlSCHByb3ZpbmNl');
 
 @$core.Deprecated('Use userFollowDescriptor instead')
 const UserFollow$json = {

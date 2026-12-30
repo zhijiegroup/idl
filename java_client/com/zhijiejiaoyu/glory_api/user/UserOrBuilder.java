@@ -271,4 +271,24 @@ public interface UserOrBuilder extends
    * @return The needChangePassword.
    */
   boolean getNeedChangePassword();
+
+  /**
+   * <pre>
+   * 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+   * </pre>
+   *
+   * <code>string province = 19;</code>
+   * @return The province.
+   */
+  java.lang.String getProvince();
+  /**
+   * <pre>
+   * 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+   * </pre>
+   *
+   * <code>string province = 19;</code>
+   * @return The bytes for province.
+   */
+  com.google.protobuf.ByteString
+      getProvinceBytes();
 }

@@ -180,6 +180,7 @@ class User extends $pb.GeneratedMessage {
     $core.bool? weakPassword,
     $core.bool? needChangePassword,
     $fixnum.Int64? tenantId,
+    $core.String? province,
     $core.Iterable<Role>? roles,
   }) {
     final $result = create();
@@ -234,6 +235,9 @@ class User extends $pb.GeneratedMessage {
     if (tenantId != null) {
       $result.tenantId = tenantId;
     }
+    if (province != null) {
+      $result.province = province;
+    }
     if (roles != null) {
       $result.roles.addAll(roles);
     }
@@ -261,6 +265,7 @@ class User extends $pb.GeneratedMessage {
     ..aOB(16, _omitFieldNames ? '' : 'weakPassword')
     ..aOB(17, _omitFieldNames ? '' : 'needChangePassword')
     ..aInt64(18, _omitFieldNames ? '' : 'tenantId')
+    ..aOS(19, _omitFieldNames ? '' : 'province')
     ..pc<Role>(121, _omitFieldNames ? '' : 'roles', $pb.PbFieldType.PM, subBuilder: Role.create)
     ..hasRequiredFields = false
   ;
@@ -424,8 +429,17 @@ class User extends $pb.GeneratedMessage {
   @$pb.TagNumber(18)
   void clearTenantId() => clearField(18);
 
+  @$pb.TagNumber(19)
+  $core.String get province => $_getSZ(17);
+  @$pb.TagNumber(19)
+  set province($core.String v) { $_setString(17, v); }
+  @$pb.TagNumber(19)
+  $core.bool hasProvince() => $_has(17);
+  @$pb.TagNumber(19)
+  void clearProvince() => clearField(19);
+
   @$pb.TagNumber(121)
-  $core.List<Role> get roles => $_getList(17);
+  $core.List<Role> get roles => $_getList(18);
 }
 
 class UserFollow extends $pb.GeneratedMessage {

@@ -25,6 +25,7 @@ private static final long serialVersionUID = 0L;
     platform = "";
     courses = com.google.protobuf.LazyStringArrayList.EMPTY;
     expiryDate = "";
+    province = "";
   }
 
   @java.lang.Override
@@ -126,6 +127,12 @@ private static final long serialVersionUID = 0L;
             java.lang.String s = input.readStringRequireUtf8();
 
             expiryDate = s;
+            break;
+          }
+          case 122: {
+            java.lang.String s = input.readStringRequireUtf8();
+
+            province = s;
             break;
           }
           default: {
@@ -576,6 +583,52 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int PROVINCE_FIELD_NUMBER = 15;
+  private volatile java.lang.Object province ;
+  /**
+   * <pre>
+   * 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+   * </pre>
+   *
+   * <code>string province = 15;</code>
+   * @return The province.
+   */
+  @java.lang.Override
+  public java.lang.String getProvince() {
+    java.lang.Object ref = province ;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = 
+          (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      province = s;
+      return s;
+    }
+  }
+  /**
+   * <pre>
+   * 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+   * </pre>
+   *
+   * <code>string province = 15;</code>
+   * @return The bytes for province.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString
+      getProvinceBytes() {
+    java.lang.Object ref = province ;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b = 
+          com.google.protobuf.ByteString.copyFromUtf8(
+              (java.lang.String) ref);
+      province = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -622,6 +675,9 @@ private static final long serialVersionUID = 0L;
     }
     if (!getExpiryDateBytes().isEmpty()) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 14, expiryDate );
+    }
+    if (!getProvinceBytes().isEmpty()) {
+      com.google.protobuf.GeneratedMessageV3.writeString(output, 15, province );
     }
     unknownFields.writeTo(output);
   }
@@ -677,6 +733,9 @@ private static final long serialVersionUID = 0L;
     if (!getExpiryDateBytes().isEmpty()) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(14, expiryDate );
     }
+    if (!getProvinceBytes().isEmpty()) {
+      size += com.google.protobuf.GeneratedMessageV3.computeStringSize(15, province );
+    }
     size += unknownFields.getSerializedSize();
     memoizedSize = size;
     return size;
@@ -714,6 +773,8 @@ private static final long serialVersionUID = 0L;
         .equals(other.getCoursesList())) return false;
     if (!getExpiryDate()
         .equals(other.getExpiryDate())) return false;
+    if (!getProvince()
+        .equals(other.getProvince())) return false;
     if (!unknownFields.equals(other.unknownFields)) return false;
     return true;
   }
@@ -752,6 +813,8 @@ private static final long serialVersionUID = 0L;
     }
     hash = (37 * hash) + EXPIRY_DATE_FIELD_NUMBER;
     hash = (53 * hash) + getExpiryDate().hashCode();
+    hash = (37 * hash) + PROVINCE_FIELD_NUMBER;
+    hash = (53 * hash) + getProvince().hashCode();
     hash = (29 * hash) + unknownFields.hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -907,6 +970,8 @@ private static final long serialVersionUID = 0L;
       bitField0 = (bitField0 & ~0x00000002);
       expiryDate = "";
 
+      province = "";
+
       return this;
     }
 
@@ -953,6 +1018,7 @@ private static final long serialVersionUID = 0L;
       }
       result.courses = courses ;
       result.expiryDate = expiryDate ;
+      result.province = province ;
       onBuilt();
       return result;
     }
@@ -1053,6 +1119,10 @@ private static final long serialVersionUID = 0L;
       }
       if (!other.getExpiryDate().isEmpty()) {
         expiryDate = other.expiryDate ;
+        onChanged();
+      }
+      if (!other.getProvince().isEmpty()) {
+        province = other.province ;
         onChanged();
       }
       this.mergeUnknownFields(other.unknownFields);
@@ -2027,6 +2097,102 @@ private static final long serialVersionUID = 0L;
   checkByteStringIsUtf8(value);
       
       expiryDate = value;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object province = "";
+    /**
+     * <pre>
+     * 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+     * </pre>
+     *
+     * <code>string province = 15;</code>
+     * @return The province.
+     */
+    public java.lang.String getProvince() {
+      java.lang.Object ref = province ;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs =
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        province = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+     * </pre>
+     *
+     * <code>string province = 15;</code>
+     * @return The bytes for province.
+     */
+    public com.google.protobuf.ByteString
+        getProvinceBytes() {
+      java.lang.Object ref = province ;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        province = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+    /**
+     * <pre>
+     * 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+     * </pre>
+     *
+     * <code>string province = 15;</code>
+     * @param value The province to set.
+     * @return This builder for chaining.
+     */
+    public Builder setProvince(
+        java.lang.String value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  
+      province = value;
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+     * </pre>
+     *
+     * <code>string province = 15;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearProvince() {
+      
+      province = getDefaultInstance().getProvince();
+      onChanged();
+      return this;
+    }
+    /**
+     * <pre>
+     * 学校所在省（省级行政区划国标码，如 370000；为空表示未设置）
+     * </pre>
+     *
+     * <code>string province = 15;</code>
+     * @param value The bytes for province to set.
+     * @return This builder for chaining.
+     */
+    public Builder setProvinceBytes(
+        com.google.protobuf.ByteString value) {
+      if (value == null) {
+    throw new NullPointerException();
+  }
+  checkByteStringIsUtf8(value);
+      
+      province = value;
       onChanged();
       return this;
     }

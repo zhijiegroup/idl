@@ -460,7 +460,7 @@ public final class UserOuterClass {
       "\t\022\021\n\tdept_type\030\003 \001(\t\022\021\n\tdept_code\030\004 \001(\t\022" +
       "\025\n\rdept_overview\030\005 \001(\t\022\021\n\ttenant_id\030\006 \001(" +
       "\003\022\021\n\tparent_id\030\007 \001(\003\022)\n\nchild_dept\030\010 \003(\013" +
-      "2\025.glory_api.TenantDept\"\322\003\n\004User\022\n\n\002id\030\001" +
+      "2\025.glory_api.TenantDept\"\344\003\n\004User\022\n\n\002id\030\001" +
       " \001(\003\022\r\n\005phone\030\002 \001(\t\022\r\n\005token\030\003 \001(\t\022\024\n\014to" +
       "ken_expiry\030\004 \001(\t\022\022\n\ncreated_at\030\005 \001(\t\022\014\n\004" +
       "name\030\006 \001(\t\022\034\n\024avatar_attachment_id\030\007 \001(\003" +
@@ -472,242 +472,242 @@ public final class UserOuterClass {
       "ges\030\r \003(\0132\031.glory_api.PagePermission\022\020\n\010" +
       "is_admin\030\016 \001(\010\022\027\n\017is_enter_tenant\030\017 \001(\010\022" +
       "\025\n\rweak_password\030\020 \001(\010\022\034\n\024need_change_pa" +
-      "ssword\030\021 \001(\010\"\203\001\n\nUserFollow\022\017\n\007user_id\030\001" +
-      " \001(\003\022\021\n\tuser_name\030\002 \001(\t\022\022\n\navatar_url\030\003 " +
-      "\001(\t\022\024\n\014is_following\030\004 \001(\010\022\023\n\013is_follower" +
-      "\030\005 \001(\010\022\022\n\ncreated_at\030\006 \001(\t\"{\n\021UserSocial" +
-      "Summary\022\026\n\016my_liked_count\030\001 \001(\003\022\027\n\017my_fr" +
-      "iend_count\030\002 \001(\003\022\032\n\022my_following_count\030\003" +
-      " \001(\003\022\031\n\021my_follower_count\030\004 \001(\003\"T\n\014Login" +
-      "Request\022\'\n\014base_request\030\001 \001(\0132\021.base.Bas" +
-      "eRequest\022\r\n\005phone\030\002 \001(\t\022\014\n\004code\030\003 \001(\t\"U\n" +
-      "\rLoginResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base" +
-      ".BaseResponse\022\035\n\004data\030\002 \001(\0132\017.glory_api." +
-      "User\"8\n\rLogoutRequest\022\'\n\014base_request\030\001 " +
-      "\001(\0132\021.base.BaseRequest\"7\n\016LogoutResponse" +
-      "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\"" +
-      "N\n\024GetVerifyCodeRequest\022\'\n\014base_request\030" +
-      "\001 \001(\0132\021.base.BaseRequest\022\r\n\005phone\030\002 \001(\t\"" +
-      ">\n\025GetVerifyCodeResponse\022%\n\tbase_resp\030\001 " +
-      "\001(\0132\022.base.BaseResponse\"^\n\026CheckVerifyCo" +
-      "deRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.B" +
-      "aseRequest\022\r\n\005phone\030\002 \001(\t\022\014\n\004code\030\003 \001(\t\"" +
-      "s\n\027CheckVerifyCodeResponse\022%\n\tbase_resp\030" +
-      "\001 \001(\0132\022.base.BaseResponse\022\r\n\005token\030\002 \001(\t" +
-      "\022\014\n\004pass\030\003 \001(\010\022\024\n\014reset_ticket\030\004 \001(\t\"v\n\024" +
-      "ResetPasswordRequest\022\'\n\014base_request\030\001 \001" +
-      "(\0132\021.base.BaseRequest\022\r\n\005phone\030\002 \001(\t\022\024\n\014" +
-      "reset_ticket\030\003 \001(\t\022\020\n\010password\030\004 \001(\t\">\n\025" +
-      "ResetPasswordResponse\022%\n\tbase_resp\030\001 \001(\013" +
-      "2\022.base.BaseResponse\"d\n\030LoginWithPasswor" +
-      "dRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.Ba" +
-      "seRequest\022\r\n\005phone\030\002 \001(\t\022\020\n\010password\030\003 \001" +
-      "(\t\"a\n\031LoginWithPasswordResponse\022%\n\tbase_" +
-      "resp\030\001 \001(\0132\022.base.BaseResponse\022\035\n\004data\030\002" +
-      " \001(\0132\017.glory_api.User\"z\n\025UpdatePasswordR" +
-      "equest\022\'\n\014base_request\030\001 \001(\0132\021.base.Base" +
-      "Request\022\r\n\005phone\030\002 \001(\t\022\027\n\017origin_passwor" +
-      "d\030\003 \001(\t\022\020\n\010password\030\004 \001(\t\"?\n\026UpdatePassw" +
-      "ordResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Ba" +
-      "seResponse\"K\n\016GetUserRequest\022\'\n\014base_req" +
-      "uest\030\001 \001(\0132\021.base.BaseRequest\022\020\n\010languag" +
-      "e\030\002 \001(\t\"\237\001\n\017GetUserResponse\022%\n\tbase_resp" +
-      "\030\001 \001(\0132\022.base.BaseResponse\022\035\n\004data\030\002 \001(\013" +
-      "2\017.glory_api.User\022!\n\006tenant\030\003 \001(\0132\021.glor" +
-      "y_api.Tenant\022\023\n\013dept_detail\030\004 \003(\t\022\016\n\006not" +
-      "ify\030\005 \003(\005\"{\n\025GetUserByPhoneRequest\022\'\n\014ba" +
-      "se_request\030\001 \001(\0132\021.base.BaseRequest\0229\n\005p" +
-      "hone\030\002 \001(\tB*\332\273\030&@:len($)>0;msg:\'\346\211\213\346\234\272\345\217" +
-      "\267\344\270\215\350\203\275\344\270\272\347\251\272\'\"m\n\026GetUserByPhoneResponse" +
-      "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022" +
-      "\r\n\005found\030\002 \001(\010\022\035\n\004user\030\003 \001(\0132\017.glory_api" +
-      ".User\"[\n\021UpdateUserRequest\022\'\n\014base_reque" +
-      "st\030\001 \001(\0132\021.base.BaseRequest\022\035\n\004data\030\002 \001(" +
-      "\0132\017.glory_api.User\";\n\022UpdateUserResponse" +
-      "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\"" +
-      "Z\n\022UpdatePhoneRequest\022\'\n\014base_request\030\001 " +
-      "\001(\0132\021.base.BaseRequest\022\r\n\005phone\030\002 \001(\t\022\014\n" +
-      "\004code\030\003 \001(\t\"<\n\023UpdatePhoneResponse\022%\n\tba" +
-      "se_resp\030\001 \001(\0132\022.base.BaseResponse\"i\n\016Pag" +
-      "ePermission\022\027\n\017business_system\030\001 \001(\t\022\014\n\004" +
-      "page\030\002 \001(\t\022\n\n\002id\030\003 \001(\003\022\014\n\004name\030\004 \001(\t\022\026\n\016" +
-      "has_permission\030\005 \001(\010\"l\n\034GetUserPagePermi" +
-      "ssionRequest\022\'\n\014base_request\030\001 \001(\0132\021.bas" +
-      "e.BaseRequest\022\021\n\ttenant_id\030\002 \001(\003\022\020\n\010lang" +
-      "uage\030\003 \001(\t\"z\n\035GetUserPagePermissionRespo" +
-      "nse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespon" +
-      "se\0222\n\017page_permission\030\002 \003(\0132\031.glory_api." +
-      "PagePermission\"\321\001\n\037CreateRolePagePermiss" +
-      "ionRequest\022\'\n\014base_request\030\001 \001(\0132\021.base." +
-      "BaseRequest\022\021\n\ttenant_id\030\002 \001(\003\022\021\n\trole_n" +
-      "ame\030\003 \001(\t\022\021\n\trole_type\030\004 \001(\t\022\030\n\020role_des" +
-      "cription\030\005 \001(\t\0222\n\017page_permission\030\006 \003(\0132" +
-      "\031.glory_api.PagePermission\"Z\n CreateRole" +
-      "PagePermissionResponse\022%\n\tbase_resp\030\001 \001(" +
-      "\0132\022.base.BaseResponse\022\017\n\007role_id\030\002 \001(\003\"}" +
-      "\n\034GetRolePagePermissionRequest\022\'\n\014base_r" +
-      "equest\030\001 \001(\0132\021.base.BaseRequest\022\017\n\007role_" +
-      "id\030\002 \001(\003\022\021\n\ttenant_id\030\003 \001(\003\022\020\n\010language\030" +
-      "\004 \001(\t\"\365\001\n\035GetRolePagePermissionResponse\022" +
-      "%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022\021" +
-      "\n\ttenant_id\030\002 \001(\003\022\017\n\007role_id\030\003 \001(\003\022\021\n\tro" +
-      "le_name\030\004 \001(\t\022\021\n\trole_type\030\005 \001(\t\022\030\n\020role" +
-      "_description\030\006 \001(\t\022\025\n\rrole_readonly\030\007 \001(" +
-      "\010\0222\n\017page_permission\030\010 \003(\0132\031.glory_api.P" +
-      "agePermission\"\342\001\n\037UpdateRolePagePermissi" +
-      "onRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.B" +
-      "aseRequest\022\021\n\ttenant_id\030\002 \001(\003\022\017\n\007role_id" +
-      "\030\003 \001(\003\022\021\n\trole_name\030\004 \001(\t\022\021\n\trole_type\030\005" +
-      " \001(\t\022\030\n\020role_description\030\006 \001(\t\0222\n\017page_p" +
-      "ermission\030\007 \003(\0132\031.glory_api.PagePermissi" +
-      "on\"I\n UpdateRolePagePermissionResponse\022%" +
-      "\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\"\215\001" +
-      "\n\nPermission\022\025\n\rpermission_id\030\001 \001(\003\022\027\n\017p" +
-      "ermission_name\030\002 \001(\t\022\023\n\013resource_id\030\003 \001(" +
-      "\003\022\022\n\npermission\030\004 \001(\t\022\023\n\013description\030\005 \001" +
-      "(\t\022\021\n\ttenant_id\030\006 \001(\003\"\331\001\n\025ListPermission" +
-      "Request\022\'\n\014base_request\030\001 \001(\0132\021.base.Bas" +
-      "eRequest\022\025\n\rpermission_id\030\002 \001(\003\022\027\n\017permi" +
-      "ssion_name\030\003 \001(\t\022\023\n\013resource_id\030\004 \001(\003\022\022\n" +
-      "\npermission\030\005 \001(\t\022\021\n\ttenant_id\030\006 \001(\003\022+\n\n" +
-      "pagination\030d \001(\0132\027.base.PaginationReques" +
-      "t\"\230\001\n\026ListPermissionResponse\022%\n\tbase_res" +
-      "p\030\001 \001(\0132\022.base.BaseResponse\022)\n\npermissio" +
-      "n\030\002 \003(\0132\025.glory_api.Permission\022,\n\npagina" +
-      "tion\030d \001(\0132\030.base.PaginationResponse\"(\n\010" +
-      "RoleType\022\r\n\005label\030\001 \001(\t\022\r\n\005value\030\002 \001(\t\"a" +
-      "\n\022GetRoleTypeRequest\022\'\n\014base_request\030\001 \001" +
-      "(\0132\021.base.BaseRequest\022\020\n\010category\030\002 \001(\t\022" +
-      "\020\n\010language\030\003 \001(\t\"`\n\023GetRoleTypeResponse" +
-      "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022" +
-      "\"\n\005types\030\002 \003(\0132\023.glory_api.RoleType\"\332\001\n\004" +
-      "Role\022\017\n\007role_id\030\001 \001(\003\022\021\n\trole_name\030\002 \001(\t" +
-      "\022\021\n\trole_type\030\003 \001(\t\022\026\n\016role_type_name\030\004 " +
-      "\001(\t\022\023\n\013description\030\005 \001(\t\022\020\n\010readonly\030\006 \001" +
-      "(\010\0222\n\017role_permission\030\007 \003(\0132\031.glory_api." +
-      "RolePermission\022(\n\005pages\030\010 \003(\0132\031.glory_ap" +
-      "i.PagePermission\"\177\n\016RolePermission\022\032\n\022ro" +
-      "le_permission_id\030\001 \001(\003\022\017\n\007role_id\030\002 \001(\003\022" +
-      "\025\n\rpermission_id\030\003 \001(\003\022)\n\npermission\030\004 \003" +
-      "(\0132\025.glory_api.Permission\"\303\001\n\017ListRoleRe" +
-      "quest\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseR" +
-      "equest\022\017\n\007role_id\030\002 \001(\003\022\021\n\trole_name\030\003 \001" +
-      "(\t\022\021\n\trole_type\030\004 \001(\t\022\020\n\010language\030\005 \001(\t\022" +
-      "\021\n\ttenant_id\030\007 \001(\003\022+\n\npagination\030d \001(\0132\027" +
-      ".base.PaginationRequest\"\206\001\n\020ListRoleResp" +
-      "onse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespo" +
-      "nse\022\035\n\004role\030\002 \003(\0132\017.glory_api.Role\022,\n\npa" +
-      "gination\030d \001(\0132\030.base.PaginationResponse" +
-      "\"[\n\021CreateRoleRequest\022\'\n\014base_request\030\001 " +
-      "\001(\0132\021.base.BaseRequest\022\035\n\004role\030\002 \001(\0132\017.g" +
-      "lory_api.Role\"L\n\022CreateRoleResponse\022%\n\tb" +
-      "ase_resp\030\001 \001(\0132\022.base.BaseResponse\022\017\n\007ro" +
-      "le_id\030\002 \001(\003\"l\n\031GiveRolePermissionRequest" +
-      "\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReques" +
-      "t\022\017\n\007role_id\030\002 \001(\003\022\025\n\rpermission_id\030\003 \003(" +
-      "\003\"C\n\032GiveRolePermissionResponse\022%\n\tbase_" +
-      "resp\030\001 \001(\0132\022.base.BaseResponse\"b\n\033Remove" +
-      "RolePermissionRequest\022\'\n\014base_request\030\001 " +
-      "\001(\0132\021.base.BaseRequest\022\032\n\022role_permissio" +
-      "n_id\030\003 \003(\003\"E\n\034RemoveRolePermissionRespon" +
-      "se\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespons" +
-      "e\"M\n\021DeleteRoleRequest\022\'\n\014base_request\030\001" +
-      " \001(\0132\021.base.BaseRequest\022\017\n\007role_id\030\002 \003(\003" +
-      "\";\n\022DeleteRoleResponse\022%\n\tbase_resp\030\001 \001(" +
-      "\0132\022.base.BaseResponse\"\203\001\n\010Resource\022\023\n\013re" +
-      "source_id\030\002 \001(\003\022\025\n\rresource_name\030\003 \001(\t\022\025" +
-      "\n\rresource_type\030\004 \001(\t\022\016\n\006source\030\005 \001(\t\022\021\n" +
-      "\tsource_id\030\006 \001(\003\022\021\n\ttenant_id\030\007 \001(\003\"\222\001\n\023" +
-      "ListResourceRequest\022\'\n\014base_request\030\001 \001(" +
-      "\0132\021.base.BaseRequest\022%\n\010resource\030\002 \001(\0132\023" +
-      ".glory_api.Resource\022+\n\npagination\030d \001(\0132" +
-      "\027.base.PaginationRequest\"\222\001\n\024ListResourc" +
-      "eResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Base" +
-      "Response\022%\n\010resource\030\002 \003(\0132\023.glory_api.R" +
-      "esource\022,\n\npagination\030d \001(\0132\030.base.Pagin" +
-      "ationResponse\"\230\001\n\016ListUserByRole\022\017\n\007user" +
-      "_id\030\001 \001(\003\022\r\n\005phone\030\002 \001(\t\022\021\n\tuser_name\030\003 " +
-      "\001(\t\022\021\n\ttenant_id\030\004 \001(\003\022\014\n\004role\030\005 \001(\t\022\022\n\n" +
-      "created_at\030\006 \001(\t\022\036\n\005roles\030\007 \003(\0132\017.glory_" +
-      "api.Role\"\241\001\n\025ListUserByRoleRequest\022\'\n\014ba" +
-      "se_request\030\001 \001(\0132\021.base.BaseRequest\022\021\n\tr" +
-      "ole_name\030\002 \001(\t\022\014\n\004name\030\003 \001(\t\022\021\n\ttenant_i" +
-      "d\030\004 \001(\003\022+\n\npagination\030d \001(\0132\027.base.Pagin" +
-      "ationRequest\"\226\001\n\026ListUserByRoleResponse\022" +
-      "%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022\'" +
-      "\n\004user\030\002 \003(\0132\031.glory_api.ListUserByRole\022" +
-      ",\n\npagination\030d \001(\0132\030.base.PaginationRes" +
-      "ponse\"b\n\021FollowUserRequest\022\'\n\014base_reque" +
-      "st\030\001 \001(\0132\021.base.BaseRequest\022\024\n\014following" +
-      "_id\030\002 \001(\003\022\016\n\006follow\030\003 \001(\010\";\n\022FollowUserR" +
-      "esponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRe" +
-      "sponse\"n\n\026ListMyFollowingRequest\022\'\n\014base" +
-      "_request\030\001 \001(\0132\021.base.BaseRequest\022+\n\npag" +
-      "ination\030d \001(\0132\027.base.PaginationRequest\"\235" +
-      "\001\n\027ListMyFollowingResponse\022%\n\tbase_resp\030" +
-      "\001 \001(\0132\022.base.BaseResponse\022-\n\016following_l" +
-      "ist\030\002 \003(\0132\025.glory_api.UserFollow\022,\n\npagi" +
-      "nation\030d \001(\0132\030.base.PaginationResponse\"m" +
-      "\n\025ListMyFollowerRequest\022\'\n\014base_request\030" +
-      "\001 \001(\0132\021.base.BaseRequest\022+\n\npagination\030d" +
-      " \001(\0132\027.base.PaginationRequest\"\233\001\n\026ListMy" +
-      "FollowerResponse\022%\n\tbase_resp\030\001 \001(\0132\022.ba" +
-      "se.BaseResponse\022,\n\rfollower_list\030\002 \003(\0132\025" +
-      ".glory_api.UserFollow\022,\n\npagination\030d \001(" +
-      "\0132\030.base.PaginationResponse\"k\n\023ListMyFri" +
-      "endRequest\022\'\n\014base_request\030\001 \001(\0132\021.base." +
-      "BaseRequest\022+\n\npagination\030d \001(\0132\027.base.P" +
-      "aginationRequest\"\227\001\n\024ListMyFriendRespons" +
-      "e\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse" +
-      "\022*\n\013friend_list\030\002 \003(\0132\025.glory_api.UserFo" +
-      "llow\022,\n\npagination\030d \001(\0132\030.base.Paginati" +
-      "onResponse\"D\n\031GetMySocialSummaryRequest\022" +
+      "ssword\030\021 \001(\010\022\020\n\010province\030\023 \001(\t\"\203\001\n\nUserF" +
+      "ollow\022\017\n\007user_id\030\001 \001(\003\022\021\n\tuser_name\030\002 \001(" +
+      "\t\022\022\n\navatar_url\030\003 \001(\t\022\024\n\014is_following\030\004 " +
+      "\001(\010\022\023\n\013is_follower\030\005 \001(\010\022\022\n\ncreated_at\030\006" +
+      " \001(\t\"{\n\021UserSocialSummary\022\026\n\016my_liked_co" +
+      "unt\030\001 \001(\003\022\027\n\017my_friend_count\030\002 \001(\003\022\032\n\022my" +
+      "_following_count\030\003 \001(\003\022\031\n\021my_follower_co" +
+      "unt\030\004 \001(\003\"T\n\014LoginRequest\022\'\n\014base_reques" +
+      "t\030\001 \001(\0132\021.base.BaseRequest\022\r\n\005phone\030\002 \001(" +
+      "\t\022\014\n\004code\030\003 \001(\t\"U\n\rLoginResponse\022%\n\tbase" +
+      "_resp\030\001 \001(\0132\022.base.BaseResponse\022\035\n\004data\030" +
+      "\002 \001(\0132\017.glory_api.User\"8\n\rLogoutRequest\022" +
       "\'\n\014base_request\030\001 \001(\0132\021.base.BaseRequest" +
-      "\"y\n\032GetMySocialSummaryResponse\022%\n\tbase_r" +
-      "esp\030\001 \001(\0132\022.base.BaseResponse\0224\n\016social_" +
-      "summary\030\002 \001(\0132\034.glory_api.UserSocialSumm" +
-      "ary\"\210\001\n\027UpdateUserTenantRequest\022\'\n\014base_" +
-      "request\030\001 \001(\0132\021.base.BaseRequest\022\017\n\007user" +
-      "_id\030\002 \001(\003\022\021\n\ttenant_id\030\003 \001(\003\022\017\n\007role_id\030" +
-      "\004 \001(\003\022\017\n\007dept_id\030\005 \001(\003\"A\n\030UpdateUserTena" +
-      "ntResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Bas" +
-      "eResponse\"L\n\017ListUserRequest\022\'\n\014base_req" +
-      "uest\030\001 \001(\0132\021.base.BaseRequest\022\020\n\010user_id" +
-      "s\030\002 \003(\003\"Y\n\020ListUserResponse\022%\n\tbase_resp" +
-      "\030\001 \001(\0132\022.base.BaseResponse\022\036\n\005users\030\002 \003(" +
-      "\0132\017.glory_api.User\"N\n\025UserBindWechatRequ" +
-      "est\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReq" +
-      "uest\022\014\n\004code\030\003 \001(\t\"o\n\026UserBindWechatResp" +
+      "\"7\n\016LogoutResponse\022%\n\tbase_resp\030\001 \001(\0132\022." +
+      "base.BaseResponse\"N\n\024GetVerifyCodeReques" +
+      "t\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReque" +
+      "st\022\r\n\005phone\030\002 \001(\t\">\n\025GetVerifyCodeRespon" +
+      "se\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespons" +
+      "e\"^\n\026CheckVerifyCodeRequest\022\'\n\014base_requ" +
+      "est\030\001 \001(\0132\021.base.BaseRequest\022\r\n\005phone\030\002 " +
+      "\001(\t\022\014\n\004code\030\003 \001(\t\"s\n\027CheckVerifyCodeResp" +
       "onse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespo" +
-      "nse\022\014\n\004bind\030\002 \001(\010\022\020\n\010nickname\030\003 \001(\t\022\016\n\006a" +
-      "vatar\030\004 \001(\t\"B\n\027UserUnbindWechatRequest\022\'" +
-      "\n\014base_request\030\001 \001(\0132\021.base.BaseRequest\"" +
-      "A\n\030UserUnbindWechatResponse\022%\n\tbase_resp" +
-      "\030\001 \001(\0132\022.base.BaseResponse\"<\n\021DeleteUser" +
-      "Request\022\'\n\014base_request\030\001 \001(\0132\021.base.Bas" +
-      "eRequest\";\n\022DeleteUserResponse\022%\n\tbase_r" +
-      "esp\030\001 \001(\0132\022.base.BaseResponse\")\n\tUserMaj" +
-      "or\022\r\n\005label\030\001 \001(\t\022\r\n\005value\030\002 \001(\003\">\n\023GetU" +
-      "serMajorRequest\022\'\n\014base_request\030\001 \001(\0132\021." +
-      "base.BaseRequest\"g\n\024GetUserMajorResponse" +
+      "nse\022\r\n\005token\030\002 \001(\t\022\014\n\004pass\030\003 \001(\010\022\024\n\014rese" +
+      "t_ticket\030\004 \001(\t\"v\n\024ResetPasswordRequest\022\'" +
+      "\n\014base_request\030\001 \001(\0132\021.base.BaseRequest\022" +
+      "\r\n\005phone\030\002 \001(\t\022\024\n\014reset_ticket\030\003 \001(\t\022\020\n\010" +
+      "password\030\004 \001(\t\">\n\025ResetPasswordResponse\022" +
+      "%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\"d" +
+      "\n\030LoginWithPasswordRequest\022\'\n\014base_reque" +
+      "st\030\001 \001(\0132\021.base.BaseRequest\022\r\n\005phone\030\002 \001" +
+      "(\t\022\020\n\010password\030\003 \001(\t\"a\n\031LoginWithPasswor" +
+      "dResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Base" +
+      "Response\022\035\n\004data\030\002 \001(\0132\017.glory_api.User\"" +
+      "z\n\025UpdatePasswordRequest\022\'\n\014base_request" +
+      "\030\001 \001(\0132\021.base.BaseRequest\022\r\n\005phone\030\002 \001(\t" +
+      "\022\027\n\017origin_password\030\003 \001(\t\022\020\n\010password\030\004 " +
+      "\001(\t\"?\n\026UpdatePasswordResponse\022%\n\tbase_re" +
+      "sp\030\001 \001(\0132\022.base.BaseResponse\"K\n\016GetUserR" +
+      "equest\022\'\n\014base_request\030\001 \001(\0132\021.base.Base" +
+      "Request\022\020\n\010language\030\002 \001(\t\"\237\001\n\017GetUserRes" +
+      "ponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResp" +
+      "onse\022\035\n\004data\030\002 \001(\0132\017.glory_api.User\022!\n\006t" +
+      "enant\030\003 \001(\0132\021.glory_api.Tenant\022\023\n\013dept_d" +
+      "etail\030\004 \003(\t\022\016\n\006notify\030\005 \003(\005\"{\n\025GetUserBy" +
+      "PhoneRequest\022\'\n\014base_request\030\001 \001(\0132\021.bas" +
+      "e.BaseRequest\0229\n\005phone\030\002 \001(\tB*\332\273\030&@:len(" +
+      "$)>0;msg:\'\346\211\213\346\234\272\345\217\267\344\270\215\350\203\275\344\270\272\347\251\272\'\"m\n\026GetU" +
+      "serByPhoneResponse\022%\n\tbase_resp\030\001 \001(\0132\022." +
+      "base.BaseResponse\022\r\n\005found\030\002 \001(\010\022\035\n\004user" +
+      "\030\003 \001(\0132\017.glory_api.User\"[\n\021UpdateUserReq" +
+      "uest\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseRe" +
+      "quest\022\035\n\004data\030\002 \001(\0132\017.glory_api.User\";\n\022" +
+      "UpdateUserResponse\022%\n\tbase_resp\030\001 \001(\0132\022." +
+      "base.BaseResponse\"Z\n\022UpdatePhoneRequest\022" +
+      "\'\n\014base_request\030\001 \001(\0132\021.base.BaseRequest" +
+      "\022\r\n\005phone\030\002 \001(\t\022\014\n\004code\030\003 \001(\t\"<\n\023UpdateP" +
+      "honeResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.B" +
+      "aseResponse\"i\n\016PagePermission\022\027\n\017busines" +
+      "s_system\030\001 \001(\t\022\014\n\004page\030\002 \001(\t\022\n\n\002id\030\003 \001(\003" +
+      "\022\014\n\004name\030\004 \001(\t\022\026\n\016has_permission\030\005 \001(\010\"l" +
+      "\n\034GetUserPagePermissionRequest\022\'\n\014base_r" +
+      "equest\030\001 \001(\0132\021.base.BaseRequest\022\021\n\ttenan" +
+      "t_id\030\002 \001(\003\022\020\n\010language\030\003 \001(\t\"z\n\035GetUserP" +
+      "agePermissionResponse\022%\n\tbase_resp\030\001 \001(\013" +
+      "2\022.base.BaseResponse\0222\n\017page_permission\030" +
+      "\002 \003(\0132\031.glory_api.PagePermission\"\321\001\n\037Cre" +
+      "ateRolePagePermissionRequest\022\'\n\014base_req" +
+      "uest\030\001 \001(\0132\021.base.BaseRequest\022\021\n\ttenant_" +
+      "id\030\002 \001(\003\022\021\n\trole_name\030\003 \001(\t\022\021\n\trole_type" +
+      "\030\004 \001(\t\022\030\n\020role_description\030\005 \001(\t\0222\n\017page" +
+      "_permission\030\006 \003(\0132\031.glory_api.PagePermis" +
+      "sion\"Z\n CreateRolePagePermissionResponse" +
       "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\022" +
-      "(\n\nuser_major\030\002 \003(\0132\024.glory_api.UserMajo" +
-      "r\"\235\001\n\tOwnAccess\022\n\n\002id\030\001 \001(\003\022\014\n\004name\030\002 \001(" +
-      "\t\022\014\n\004logo\030\003 \001(\t\022\016\n\006remark\030\004 \001(\t\022\014\n\004type\030" +
-      "\005 \001(\t\022\022\n\ncreated_at\030\006 \001(\t\022\022\n\nupdated_at\030" +
-      "\007 \001(\t\022\017\n\007shop_id\030\010 \001(\003\022\021\n\tshop_name\030\t \001(" +
-      "\t\"-\n\017OwnAccessHeader\022\r\n\005label\030\001 \001(\t\022\013\n\003k" +
-      "ey\030\002 \001(\t\"\215\001\n\024ListOwnAccessRequest\022\'\n\014bas" +
-      "e_request\030\001 \001(\0132\021.base.BaseRequest\022\016\n\006ac" +
-      "cess\030\002 \001(\t\022\017\n\007task_id\030\003 \001(\003\022+\n\npaginatio" +
-      "n\030\004 \001(\0132\027.base.PaginationRequest\"\312\001\n\025Lis" +
-      "tOwnAccessResponse\022%\n\tbase_resp\030\001 \001(\0132\022." +
-      "base.BaseResponse\022,\n\npagination\030\002 \001(\0132\030." +
-      "base.PaginationResponse\0221\n\raccess_header" +
-      "\030\003 \003(\0132\032.glory_api.OwnAccessHeader\022)\n\013ac" +
-      "cess_list\030\004 \003(\0132\024.glory_api.OwnAccessB#\n" +
-      "\037com.zhijiejiaoyu.glory_api.userP\001b\006prot" +
-      "o3"
+      "\017\n\007role_id\030\002 \001(\003\"}\n\034GetRolePagePermissio" +
+      "nRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.Ba" +
+      "seRequest\022\017\n\007role_id\030\002 \001(\003\022\021\n\ttenant_id\030" +
+      "\003 \001(\003\022\020\n\010language\030\004 \001(\t\"\365\001\n\035GetRolePageP" +
+      "ermissionResponse\022%\n\tbase_resp\030\001 \001(\0132\022.b" +
+      "ase.BaseResponse\022\021\n\ttenant_id\030\002 \001(\003\022\017\n\007r" +
+      "ole_id\030\003 \001(\003\022\021\n\trole_name\030\004 \001(\t\022\021\n\trole_" +
+      "type\030\005 \001(\t\022\030\n\020role_description\030\006 \001(\t\022\025\n\r" +
+      "role_readonly\030\007 \001(\010\0222\n\017page_permission\030\010" +
+      " \003(\0132\031.glory_api.PagePermission\"\342\001\n\037Upda" +
+      "teRolePagePermissionRequest\022\'\n\014base_requ" +
+      "est\030\001 \001(\0132\021.base.BaseRequest\022\021\n\ttenant_i" +
+      "d\030\002 \001(\003\022\017\n\007role_id\030\003 \001(\003\022\021\n\trole_name\030\004 " +
+      "\001(\t\022\021\n\trole_type\030\005 \001(\t\022\030\n\020role_descripti" +
+      "on\030\006 \001(\t\0222\n\017page_permission\030\007 \003(\0132\031.glor" +
+      "y_api.PagePermission\"I\n UpdateRolePagePe" +
+      "rmissionResponse\022%\n\tbase_resp\030\001 \001(\0132\022.ba" +
+      "se.BaseResponse\"\215\001\n\nPermission\022\025\n\rpermis" +
+      "sion_id\030\001 \001(\003\022\027\n\017permission_name\030\002 \001(\t\022\023" +
+      "\n\013resource_id\030\003 \001(\003\022\022\n\npermission\030\004 \001(\t\022" +
+      "\023\n\013description\030\005 \001(\t\022\021\n\ttenant_id\030\006 \001(\003\"" +
+      "\331\001\n\025ListPermissionRequest\022\'\n\014base_reques" +
+      "t\030\001 \001(\0132\021.base.BaseRequest\022\025\n\rpermission" +
+      "_id\030\002 \001(\003\022\027\n\017permission_name\030\003 \001(\t\022\023\n\013re" +
+      "source_id\030\004 \001(\003\022\022\n\npermission\030\005 \001(\t\022\021\n\tt" +
+      "enant_id\030\006 \001(\003\022+\n\npagination\030d \001(\0132\027.bas" +
+      "e.PaginationRequest\"\230\001\n\026ListPermissionRe" +
+      "sponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRes" +
+      "ponse\022)\n\npermission\030\002 \003(\0132\025.glory_api.Pe" +
+      "rmission\022,\n\npagination\030d \001(\0132\030.base.Pagi" +
+      "nationResponse\"(\n\010RoleType\022\r\n\005label\030\001 \001(" +
+      "\t\022\r\n\005value\030\002 \001(\t\"a\n\022GetRoleTypeRequest\022\'" +
+      "\n\014base_request\030\001 \001(\0132\021.base.BaseRequest\022" +
+      "\020\n\010category\030\002 \001(\t\022\020\n\010language\030\003 \001(\t\"`\n\023G" +
+      "etRoleTypeResponse\022%\n\tbase_resp\030\001 \001(\0132\022." +
+      "base.BaseResponse\022\"\n\005types\030\002 \003(\0132\023.glory" +
+      "_api.RoleType\"\332\001\n\004Role\022\017\n\007role_id\030\001 \001(\003\022" +
+      "\021\n\trole_name\030\002 \001(\t\022\021\n\trole_type\030\003 \001(\t\022\026\n" +
+      "\016role_type_name\030\004 \001(\t\022\023\n\013description\030\005 \001" +
+      "(\t\022\020\n\010readonly\030\006 \001(\010\0222\n\017role_permission\030" +
+      "\007 \003(\0132\031.glory_api.RolePermission\022(\n\005page" +
+      "s\030\010 \003(\0132\031.glory_api.PagePermission\"\177\n\016Ro" +
+      "lePermission\022\032\n\022role_permission_id\030\001 \001(\003" +
+      "\022\017\n\007role_id\030\002 \001(\003\022\025\n\rpermission_id\030\003 \001(\003" +
+      "\022)\n\npermission\030\004 \003(\0132\025.glory_api.Permiss" +
+      "ion\"\303\001\n\017ListRoleRequest\022\'\n\014base_request\030" +
+      "\001 \001(\0132\021.base.BaseRequest\022\017\n\007role_id\030\002 \001(" +
+      "\003\022\021\n\trole_name\030\003 \001(\t\022\021\n\trole_type\030\004 \001(\t\022" +
+      "\020\n\010language\030\005 \001(\t\022\021\n\ttenant_id\030\007 \001(\003\022+\n\n" +
+      "pagination\030d \001(\0132\027.base.PaginationReques" +
+      "t\"\206\001\n\020ListRoleResponse\022%\n\tbase_resp\030\001 \001(" +
+      "\0132\022.base.BaseResponse\022\035\n\004role\030\002 \003(\0132\017.gl" +
+      "ory_api.Role\022,\n\npagination\030d \001(\0132\030.base." +
+      "PaginationResponse\"[\n\021CreateRoleRequest\022" +
+      "\'\n\014base_request\030\001 \001(\0132\021.base.BaseRequest" +
+      "\022\035\n\004role\030\002 \001(\0132\017.glory_api.Role\"L\n\022Creat" +
+      "eRoleResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base." +
+      "BaseResponse\022\017\n\007role_id\030\002 \001(\003\"l\n\031GiveRol" +
+      "ePermissionRequest\022\'\n\014base_request\030\001 \001(\013" +
+      "2\021.base.BaseRequest\022\017\n\007role_id\030\002 \001(\003\022\025\n\r" +
+      "permission_id\030\003 \003(\003\"C\n\032GiveRolePermissio" +
+      "nResponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.Base" +
+      "Response\"b\n\033RemoveRolePermissionRequest\022" +
+      "\'\n\014base_request\030\001 \001(\0132\021.base.BaseRequest" +
+      "\022\032\n\022role_permission_id\030\003 \003(\003\"E\n\034RemoveRo" +
+      "lePermissionResponse\022%\n\tbase_resp\030\001 \001(\0132" +
+      "\022.base.BaseResponse\"M\n\021DeleteRoleRequest" +
+      "\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReques" +
+      "t\022\017\n\007role_id\030\002 \003(\003\";\n\022DeleteRoleResponse" +
+      "\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResponse\"" +
+      "\203\001\n\010Resource\022\023\n\013resource_id\030\002 \001(\003\022\025\n\rres" +
+      "ource_name\030\003 \001(\t\022\025\n\rresource_type\030\004 \001(\t\022" +
+      "\016\n\006source\030\005 \001(\t\022\021\n\tsource_id\030\006 \001(\003\022\021\n\tte" +
+      "nant_id\030\007 \001(\003\"\222\001\n\023ListResourceRequest\022\'\n" +
+      "\014base_request\030\001 \001(\0132\021.base.BaseRequest\022%" +
+      "\n\010resource\030\002 \001(\0132\023.glory_api.Resource\022+\n" +
+      "\npagination\030d \001(\0132\027.base.PaginationReque" +
+      "st\"\222\001\n\024ListResourceResponse\022%\n\tbase_resp" +
+      "\030\001 \001(\0132\022.base.BaseResponse\022%\n\010resource\030\002" +
+      " \003(\0132\023.glory_api.Resource\022,\n\npagination\030" +
+      "d \001(\0132\030.base.PaginationResponse\"\230\001\n\016List" +
+      "UserByRole\022\017\n\007user_id\030\001 \001(\003\022\r\n\005phone\030\002 \001" +
+      "(\t\022\021\n\tuser_name\030\003 \001(\t\022\021\n\ttenant_id\030\004 \001(\003" +
+      "\022\014\n\004role\030\005 \001(\t\022\022\n\ncreated_at\030\006 \001(\t\022\036\n\005ro" +
+      "les\030\007 \003(\0132\017.glory_api.Role\"\241\001\n\025ListUserB" +
+      "yRoleRequest\022\'\n\014base_request\030\001 \001(\0132\021.bas" +
+      "e.BaseRequest\022\021\n\trole_name\030\002 \001(\t\022\014\n\004name" +
+      "\030\003 \001(\t\022\021\n\ttenant_id\030\004 \001(\003\022+\n\npagination\030" +
+      "d \001(\0132\027.base.PaginationRequest\"\226\001\n\026ListU" +
+      "serByRoleResponse\022%\n\tbase_resp\030\001 \001(\0132\022.b" +
+      "ase.BaseResponse\022\'\n\004user\030\002 \003(\0132\031.glory_a" +
+      "pi.ListUserByRole\022,\n\npagination\030d \001(\0132\030." +
+      "base.PaginationResponse\"b\n\021FollowUserReq" +
+      "uest\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseRe" +
+      "quest\022\024\n\014following_id\030\002 \001(\003\022\016\n\006follow\030\003 " +
+      "\001(\010\";\n\022FollowUserResponse\022%\n\tbase_resp\030\001" +
+      " \001(\0132\022.base.BaseResponse\"n\n\026ListMyFollow" +
+      "ingRequest\022\'\n\014base_request\030\001 \001(\0132\021.base." +
+      "BaseRequest\022+\n\npagination\030d \001(\0132\027.base.P" +
+      "aginationRequest\"\235\001\n\027ListMyFollowingResp" +
+      "onse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseRespo" +
+      "nse\022-\n\016following_list\030\002 \003(\0132\025.glory_api." +
+      "UserFollow\022,\n\npagination\030d \001(\0132\030.base.Pa" +
+      "ginationResponse\"m\n\025ListMyFollowerReques" +
+      "t\022\'\n\014base_request\030\001 \001(\0132\021.base.BaseReque" +
+      "st\022+\n\npagination\030d \001(\0132\027.base.Pagination" +
+      "Request\"\233\001\n\026ListMyFollowerResponse\022%\n\tba" +
+      "se_resp\030\001 \001(\0132\022.base.BaseResponse\022,\n\rfol" +
+      "lower_list\030\002 \003(\0132\025.glory_api.UserFollow\022" +
+      ",\n\npagination\030d \001(\0132\030.base.PaginationRes" +
+      "ponse\"k\n\023ListMyFriendRequest\022\'\n\014base_req" +
+      "uest\030\001 \001(\0132\021.base.BaseRequest\022+\n\npaginat" +
+      "ion\030d \001(\0132\027.base.PaginationRequest\"\227\001\n\024L" +
+      "istMyFriendResponse\022%\n\tbase_resp\030\001 \001(\0132\022" +
+      ".base.BaseResponse\022*\n\013friend_list\030\002 \003(\0132" +
+      "\025.glory_api.UserFollow\022,\n\npagination\030d \001" +
+      "(\0132\030.base.PaginationResponse\"D\n\031GetMySoc" +
+      "ialSummaryRequest\022\'\n\014base_request\030\001 \001(\0132" +
+      "\021.base.BaseRequest\"y\n\032GetMySocialSummary" +
+      "Response\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseR" +
+      "esponse\0224\n\016social_summary\030\002 \001(\0132\034.glory_" +
+      "api.UserSocialSummary\"\210\001\n\027UpdateUserTena" +
+      "ntRequest\022\'\n\014base_request\030\001 \001(\0132\021.base.B" +
+      "aseRequest\022\017\n\007user_id\030\002 \001(\003\022\021\n\ttenant_id" +
+      "\030\003 \001(\003\022\017\n\007role_id\030\004 \001(\003\022\017\n\007dept_id\030\005 \001(\003" +
+      "\"A\n\030UpdateUserTenantResponse\022%\n\tbase_res" +
+      "p\030\001 \001(\0132\022.base.BaseResponse\"L\n\017ListUserR" +
+      "equest\022\'\n\014base_request\030\001 \001(\0132\021.base.Base" +
+      "Request\022\020\n\010user_ids\030\002 \003(\003\"Y\n\020ListUserRes" +
+      "ponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResp" +
+      "onse\022\036\n\005users\030\002 \003(\0132\017.glory_api.User\"N\n\025" +
+      "UserBindWechatRequest\022\'\n\014base_request\030\001 " +
+      "\001(\0132\021.base.BaseRequest\022\014\n\004code\030\003 \001(\t\"o\n\026" +
+      "UserBindWechatResponse\022%\n\tbase_resp\030\001 \001(" +
+      "\0132\022.base.BaseResponse\022\014\n\004bind\030\002 \001(\010\022\020\n\010n" +
+      "ickname\030\003 \001(\t\022\016\n\006avatar\030\004 \001(\t\"B\n\027UserUnb" +
+      "indWechatRequest\022\'\n\014base_request\030\001 \001(\0132\021" +
+      ".base.BaseRequest\"A\n\030UserUnbindWechatRes" +
+      "ponse\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseResp" +
+      "onse\"<\n\021DeleteUserRequest\022\'\n\014base_reques" +
+      "t\030\001 \001(\0132\021.base.BaseRequest\";\n\022DeleteUser" +
+      "Response\022%\n\tbase_resp\030\001 \001(\0132\022.base.BaseR" +
+      "esponse\")\n\tUserMajor\022\r\n\005label\030\001 \001(\t\022\r\n\005v" +
+      "alue\030\002 \001(\003\">\n\023GetUserMajorRequest\022\'\n\014bas" +
+      "e_request\030\001 \001(\0132\021.base.BaseRequest\"g\n\024Ge" +
+      "tUserMajorResponse\022%\n\tbase_resp\030\001 \001(\0132\022." +
+      "base.BaseResponse\022(\n\nuser_major\030\002 \003(\0132\024." +
+      "glory_api.UserMajor\"\235\001\n\tOwnAccess\022\n\n\002id\030" +
+      "\001 \001(\003\022\014\n\004name\030\002 \001(\t\022\014\n\004logo\030\003 \001(\t\022\016\n\006rem" +
+      "ark\030\004 \001(\t\022\014\n\004type\030\005 \001(\t\022\022\n\ncreated_at\030\006 " +
+      "\001(\t\022\022\n\nupdated_at\030\007 \001(\t\022\017\n\007shop_id\030\010 \001(\003" +
+      "\022\021\n\tshop_name\030\t \001(\t\"-\n\017OwnAccessHeader\022\r" +
+      "\n\005label\030\001 \001(\t\022\013\n\003key\030\002 \001(\t\"\215\001\n\024ListOwnAc" +
+      "cessRequest\022\'\n\014base_request\030\001 \001(\0132\021.base" +
+      ".BaseRequest\022\016\n\006access\030\002 \001(\t\022\017\n\007task_id\030" +
+      "\003 \001(\003\022+\n\npagination\030\004 \001(\0132\027.base.Paginat" +
+      "ionRequest\"\312\001\n\025ListOwnAccessResponse\022%\n\t" +
+      "base_resp\030\001 \001(\0132\022.base.BaseResponse\022,\n\np" +
+      "agination\030\002 \001(\0132\030.base.PaginationRespons" +
+      "e\0221\n\raccess_header\030\003 \003(\0132\032.glory_api.Own" +
+      "AccessHeader\022)\n\013access_list\030\004 \003(\0132\024.glor" +
+      "y_api.OwnAccessB#\n\037com.zhijiejiaoyu.glor" +
+      "y_api.userP\001b\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -729,7 +729,7 @@ public final class UserOuterClass {
     internal_static_glory_api_User_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_glory_api_User_descriptor,
-        new java.lang.String[] { "Id", "Phone", "Token", "TokenExpiry", "CreatedAt", "Name", "AvatarAttachmentId", "AvatarUrl", "Seller", "TenantId", "ShopAccess", "TenantDept", "Roles", "Pages", "IsAdmin", "IsEnterTenant", "WeakPassword", "NeedChangePassword", });
+        new java.lang.String[] { "Id", "Phone", "Token", "TokenExpiry", "CreatedAt", "Name", "AvatarAttachmentId", "AvatarUrl", "Seller", "TenantId", "ShopAccess", "TenantDept", "Roles", "Pages", "IsAdmin", "IsEnterTenant", "WeakPassword", "NeedChangePassword", "Province", });
     internal_static_glory_api_UserFollow_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_glory_api_UserFollow_fieldAccessorTable = new

@@ -150,6 +150,12 @@ nonisolated struct GloryApi_User: @unchecked Sendable {
     set {_uniqueStorage()._needChangePassword = newValue}
   }
 
+  /// 登录账户所属省份：继承所属学校（tenant.province）的省级行政区划国标码；学校未设置或平台账号为空
+  var province: String {
+    get {_storage._province}
+    set {_uniqueStorage()._province = newValue}
+  }
+
   var unknownFields = SwiftProtobuf.UnknownStorage()
 
   init() {}
@@ -2480,7 +2486,7 @@ nonisolated extension GloryApi_TenantDept: SwiftProtobuf.Message, SwiftProtobuf.
 
 nonisolated extension GloryApi_User: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   static let protoMessageName: String = _protobuf_package + ".User"
-  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}id\0\u{1}phone\0\u{1}token\0\u{3}token_expiry\0\u{3}created_at\0\u{1}name\0\u{3}avatar_attachment_id\0\u{3}avatar_url\0\u{1}seller\0\u{3}shop_access\0\u{3}tenant_dept\0\u{2}\u{2}pages\0\u{3}is_admin\0\u{3}is_enter_tenant\0\u{3}weak_password\0\u{3}need_change_password\0\u{3}tenant_id\0\u{2}g\u{1}roles\0")
+  static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}id\0\u{1}phone\0\u{1}token\0\u{3}token_expiry\0\u{3}created_at\0\u{1}name\0\u{3}avatar_attachment_id\0\u{3}avatar_url\0\u{1}seller\0\u{3}shop_access\0\u{3}tenant_dept\0\u{2}\u{2}pages\0\u{3}is_admin\0\u{3}is_enter_tenant\0\u{3}weak_password\0\u{3}need_change_password\0\u{3}tenant_id\0\u{1}province\0\u{2}f\u{1}roles\0")
 
   fileprivate class _StorageClass {
     var _id: Int64 = 0
@@ -2501,6 +2507,7 @@ nonisolated extension GloryApi_User: SwiftProtobuf.Message, SwiftProtobuf._Messa
     var _isEnterTenant: Bool = false
     var _weakPassword: Bool = false
     var _needChangePassword: Bool = false
+    var _province: String = String()
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.
@@ -2529,6 +2536,7 @@ nonisolated extension GloryApi_User: SwiftProtobuf.Message, SwiftProtobuf._Messa
       _isEnterTenant = source._isEnterTenant
       _weakPassword = source._weakPassword
       _needChangePassword = source._needChangePassword
+      _province = source._province
     }
   }
 
@@ -2564,6 +2572,7 @@ nonisolated extension GloryApi_User: SwiftProtobuf.Message, SwiftProtobuf._Messa
         case 16: try { try decoder.decodeSingularBoolField(value: &_storage._weakPassword) }()
         case 17: try { try decoder.decodeSingularBoolField(value: &_storage._needChangePassword) }()
         case 18: try { try decoder.decodeSingularInt64Field(value: &_storage._tenantID) }()
+        case 19: try { try decoder.decodeSingularStringField(value: &_storage._province) }()
         case 121: try { try decoder.decodeRepeatedMessageField(value: &_storage._roles) }()
         default: break
         }
@@ -2628,6 +2637,9 @@ nonisolated extension GloryApi_User: SwiftProtobuf.Message, SwiftProtobuf._Messa
       if _storage._tenantID != 0 {
         try visitor.visitSingularInt64Field(value: _storage._tenantID, fieldNumber: 18)
       }
+      if !_storage._province.isEmpty {
+        try visitor.visitSingularStringField(value: _storage._province, fieldNumber: 19)
+      }
       if !_storage._roles.isEmpty {
         try visitor.visitRepeatedMessageField(value: _storage._roles, fieldNumber: 121)
       }
@@ -2658,6 +2670,7 @@ nonisolated extension GloryApi_User: SwiftProtobuf.Message, SwiftProtobuf._Messa
         if _storage._isEnterTenant != rhs_storage._isEnterTenant {return false}
         if _storage._weakPassword != rhs_storage._weakPassword {return false}
         if _storage._needChangePassword != rhs_storage._needChangePassword {return false}
+        if _storage._province != rhs_storage._province {return false}
         return true
       }
       if !storagesAreEqual {return false}
