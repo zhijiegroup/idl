@@ -54,6 +54,7 @@ import "course/nmodule.proto";
 import "course/course.proto";
 import "course/progress_stat.proto";
 import "course/progress_report.proto";
+import "course/resource_stats.proto";
 import "course/graph.proto";
 import "course/user_course.proto";
 import "course/teaching_plan.proto";
@@ -1256,6 +1257,20 @@ service glory_api {
    // 删除课程
    rpc DeleteNmCourse(DeleteNmCourseRequest) returns (DeleteNmCourseResponse) {
     option (api.post) = '/api/course/delete_nm_course';
+  }
+
+  // ===== 资源统计（平台后台 · 资源库管理 · 非模块化课程；仅平台管理员） =====
+  // 读取统计快照（总览 / 课程汇总）
+  rpc GetResourceStats(GetResourceStatsRequest) returns (GetResourceStatsResponse) {
+    option (api.post) = '/api/course/get_resource_stats';
+  }
+  // 手动触发统计任务（每日定时任务之外）
+  rpc StartResourceStatsTask(StartResourceStatsTaskRequest) returns (StartResourceStatsTaskResponse) {
+    option (api.post) = '/api/course/start_resource_stats_task';
+  }
+  // 导出数据（快照 + 全量资源明细，前端生成 Excel）
+  rpc ExportResourceStats(ExportResourceStatsRequest) returns (ExportResourceStatsResponse) {
+    option (api.post) = '/api/course/export_resource_stats';
   }
 
   // 模块化课程
