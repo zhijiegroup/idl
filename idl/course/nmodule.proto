@@ -143,6 +143,7 @@ message ListNmCourseRequest {
     base.BaseRequest base_request = 1;
     int32 classification = 2;
     string value = 3;
+    string key = 4; // 课程名称模糊搜索（平台后台非模块化课程列表）
     base.PaginationRequest pagination = 100;
 }
 
