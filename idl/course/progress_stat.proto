@@ -241,12 +241,13 @@ message ProgressExportStudentLessonRow {
 message ProgressExportSupplyRow {
   int32 dimension = 1; // 分组维度：1 专业；2 课程层次；3 课程属性；4 课程模块类型；5 推荐星级
   string dimension_label = 2; // 维度名称（按请求语言译文）
-  string value_label = 3; // 分组取值名称（按请求语言译文；专业无字典时为代码）
+  string value_label = 3; // 分组取值名称（按请求语言译文；无字典译文时为空，由前端按 value 映射）
   int64 course_count = 4;
   int32 resource_count = 5; // 资源总数
   int32 video_count = 6;
   int32 courseware_count = 7;
   double hours = 8; // 学时合计（知识学时 + 技能学时）
+  string value = 9; // 分组原始值（专业代码 / 层数值 / 属性数值 / 模块类型 / 星级数值）
 }
 
 message ExportProgressStatResponse {
