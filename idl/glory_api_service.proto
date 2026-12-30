@@ -1357,6 +1357,10 @@ service glory_api {
   rpc ListStudentLessonProgress(ListStudentLessonProgressRequest) returns (ListStudentLessonProgressResponse) {
     option (api.post) = '/api/course/list_student_lesson_progress';
   }
+  // 学情分析数据导出（多 Sheet 聚合数据，前端生成 Excel）
+  rpc ExportProgressStat(ExportProgressStatRequest) returns (ExportProgressStatResponse) {
+    option (api.post) = '/api/course/export_progress_stat';
+  }
 
   // 教案管理
   rpc ListTeachingPlan(ListTeachingPlanRequest) returns (ListTeachingPlanResponse) {
